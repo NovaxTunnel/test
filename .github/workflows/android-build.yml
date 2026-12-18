@@ -21,6 +21,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-33
+            build-tools;33.0.2
+            cmdline-tools;latest
+            cmake;3.10.2.4988404
+            ndk;23.2.8568313
+
       - name: Download Godot
         run: |
           set -euo pipefail
@@ -31,32 +42,51 @@ jobs:
           unzip -q godot.zip
           chmod +x Godot_v4.2.1-stable_linux.x86_64
 
-      - name: Download Export Templates
+      - name: Download and Install Export Templates
         run: |
           set -euo pipefail
           URL="https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz"
           curl --fail --location --retry 5 --retry-all-errors --retry-delay 5 \
             --connect-timeout 30 --max-time 300 "$URL" --output templates.tpz
           unzip -tq templates.tpz
-          mkdir -p "$HOME/.local/share/godot/export_templates/4.2.1.stable"
-          unzip -q templates.tpz -d "$HOME/.local/share/godot/export_templates/4.2.1.stable"
-          ls -la "$HOME/.local/share/godot/export_templates/4.2.1.stable"
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.2.1.stable"
+          mkdir -p "$TEMPLATE_DIR"
+          unzip -q templates.tpz -d "$TEMPLATE_DIR"
+          if [ -d "$TEMPLATE_DIR/templates" ]; then
+            cp -a "$TEMPLATE_DIR/templates/." "$TEMPLATE_DIR/"
+            rm -rf "$TEMPLATE_DIR/templates"
+          fi
+          test -s "$TEMPLATE_DIR/android_debug.apk"
+          test -s "$TEMPLATE_DIR/android_release.apk"
+          test -s "$TEMPLATE_DIR/version.txt"
 
-      - name: Generate Debug Keystore
+      - name: Configure Godot Android Settings
         run: |
-          keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey \
+          set -euo pipefail
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+[gd_resource type="EditorSettings" format=3]
+
+[resource]
+export/android/android_sdk_path = "$ANDROID_HOME"
+export/android/java_sdk_path = "$JAVA_HOME"
+EOF
+          keytool -genkeypair -v -keystore "$GITHUB_WORKSPACE/debug.keystore" -alias androiddebugkey \
             -keypass android -storepass android -keyalg RSA -keysize 2048 \
             -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
-      - name: Import Project
-        run: ./Godot_v4.2.1-stable_linux.x86_64 --headless --editor --quit
+      - name: Import and Validate Project
+        run: |
+          set -euo pipefail
+          ./Godot_v4.2.1-stable_linux.x86_64 --headless --editor --path . --quit
 
       - name: Build Android APK
         run: |
           set -euo pipefail
           mkdir -p build/android/bin
-          ./Godot_v4.2.1-stable_linux.x86_64 --headless --export-debug Android build/android/bin/game.apk
+          ./Godot_v4.2.1-stable_linux.x86_64 --headless --path . --export-debug Android build/android/bin/game.apk
           test -s build/android/bin/game.apk
+          file build/android/bin/game.apk
 
       - name: Create GitHub Release and Upload APK
         uses: softprops/action-gh-release@v2

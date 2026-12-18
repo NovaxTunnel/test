@@ -1,4 +1,4 @@
-name: Android Build (Robust v3)
+name: Android Build (Robust v4)
 
 on:
   push:
@@ -20,9 +20,10 @@ jobs:
 
       - name: Download Godot
         run: |
-          echo "Downloading Godot..."
-          # Using the corrected link with -L to follow redirects
-          wget -L https://downloads.tuxfamily.org/godotengine/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip -O godot.zip
+          echo "Downloading Godot from GitHub..."
+          # Using GitHub Release direct link - much more stable
+          curl -L https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip -o godot.zip
+          
           if [ ! -f godot.zip ] || [ $(stat -c%s "godot.zip") -lt 1000000 ]; then
             echo "Error: Godot download failed or file too small!"
             exit 1

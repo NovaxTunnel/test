@@ -8,9 +8,14 @@ on:
 env:
   GODOT_VERSION: "4.2.1"
 
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -60,9 +65,6 @@ jobs:
             -keypass android -storepass android -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
-      - name: Import project
-        run: ./godot --headless --import || true
-
       - name: Build Android APK
         env:
           GODOT_ANDROID_KEYSTORE_RELEASE_PATH: ${{ github.workspace }}/release.keystore
@@ -70,7 +72,8 @@ jobs:
           GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: android
         run: |
           mkdir -p build/android
-          ./godot --headless --export-release "Android" build/android/game.apk
+          timeout 15m ./godot --headless --path . --export-release "Android" build/android/game.apk
+          test -s build/android/game.apk
           ls -lh build/android/game.apk
 
       - name: Upload artifact

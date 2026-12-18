@@ -1,4 +1,4 @@
-name: Android Build (Final Robust)
+name: Android Build (Robust v8)
 
 on:
   push:
@@ -31,9 +31,21 @@ jobs:
         run: |
           echo "Downloading Export Templates..."
           curl -L https://github.com/godotengine/godot-builds/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz -o templates.tpz
+          if [ ! -f templates.tpz ] || [ $(stat -c%s "templates.tpz") -lt 1000000 ]; then
+            echo "Error: Templates download failed!"
+            exit 1
+          fi
+          echo "Unzipping Templates..."
           mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable/
           unzip templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable/
-          echo "Verifying templates..."
+          
+          echo "Moving templates out of subfolder if they are nested..."
+          if [ -d ~/.local/share/godot/export_templates/4.2.1.stable/templates ]; then
+            mv ~/.local/share/godot/export_templates/4.2.1.stable/templates/* ~/.local/share/godot/export_templates/4.2.1.stable/
+            rmdir ~/.local/share/godot/export_templates/4.2.1.stable/templates
+          fi
+          
+          echo "Final template check:"
           ls -R ~/.local/share/godot/export_templates/4.2.1.stable/
 
       - name: Generate Debug Keystore

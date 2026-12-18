@@ -1,4 +1,4 @@
-name: Android Build (Final Robust)
+name: Android Build (Final Robust Clean)
 
 on:
   push:
@@ -48,7 +48,7 @@ jobs:
 
       - name: Create Release and Upload APK
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: \${ secrets.GITHUB_TOKEN }
         run: |
-          TAG="v$(date +'%Y%m%d-%H%M%S')"
-          gh release create "$TAG" build/android/bin/game.apk --title "Build $TAG" --notes "Automated build with fixed configurations"
+          TAG="v\$(date +'%Y%m%d-%H%M%S')"
+          gh release create "\$TAG" build/android/bin/game.apk --title "Build \$TAG" --notes "Automated build with fixed configurations"

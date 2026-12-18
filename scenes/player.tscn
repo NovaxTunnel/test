@@ -1,14 +1,18 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scenes/player.gd" id="1_script"]
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
+[sub_resource type="CapsuleShape3D" id="__resource_1"]
+[sub_resource type="CapsuleMesh" id="__resource_2"]
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_script")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("CapsuleShape3D_1")
+shape = SubResource("__resource_1")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("__resource_2")
+
+[sub_resource type="CapsuleShape3D" id="__resource_1"]
+[sub_resource type="CapsuleMesh" id="__resource_2"]

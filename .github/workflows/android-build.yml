@@ -35,14 +35,14 @@ jobs:
 
       - name: Download Godot
         run: |
-          curl -fL "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o godot.zip
+          curl --fail --location --show-error --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 600 "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o godot.zip
           unzip -q godot.zip
           chmod +x "Godot_v${GODOT_VERSION}-stable_linux.x86_64"
           mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
 
       - name: Download Export Templates
         run: |
-          curl -fL "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o templates.tpz
+          curl --fail --location --show-error --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 600 "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o templates.tpz
           mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
           unzip -q -j templates.tpz -d ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
           ls ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable | grep android

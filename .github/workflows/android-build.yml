@@ -1,4 +1,4 @@
-name: Android Build (Manual)
+name: Android Build (Robust)
 
 on:
   push:
@@ -20,15 +20,20 @@ jobs:
 
       - name: Download Godot
         run: |
-          wget https://downloads.tuxfamily.org/godotengine/4.2.1/Godot_v4.2.1-stable_linux.x86_64.zip
-          unzip Godot_v4.2.1-stable_linux.x86_64.zip
+          curl -L https://downloads.tuxfamily.org/godotengine/4.2.1/Godot_v4.2.1-stable_linux.x86_64.zip -o godot.zip
+          unzip godot.zip
           chmod +x Godot_v4.2.1-stable_linux.x86_64
+          ls -l Godot_v4.2.1-stable_linux.x86_64
 
-      - name: Import Project (Headless)
+      - name: Generate Debug Keystore
+        run: |
+          keytool -genkey -v -keystore debug.keystore -alias androiddebugkey -keypass android -storepass android -keyalg RSA -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Import Project
         run: |
           ./Godot_v4.2.1-stable_linux.x86_64 --headless --editor --quit
 
-      - name: Build Android APK
+      - name: Export Android APK
         run: |
           mkdir -p build/android/bin
           ./Godot_v4.2.1-stable_linux.x86_64 --headless --export-release "Android" build/android/bin/game.apk

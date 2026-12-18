@@ -32,7 +32,7 @@ jobs:
           echo "Downloading Export Templates..."
           curl -L https://github.com/godotengine/godot-builds/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz -o templates.tpz
           mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable/
-          unzip templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable/
+          unzip -j templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable/
           echo "Verifying templates..."
           ls -R ~/.local/share/godot/export_templates/4.2.1.stable/
 

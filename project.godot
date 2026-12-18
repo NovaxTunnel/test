@@ -5,8 +5,5 @@ config/name="AI Shooter"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.2", "Forward Plus")
 
-[layer_names]
-2d_layers/layer_1="Layer 1"
-
 [rendering]
 renderer/rendering_method="mobile"

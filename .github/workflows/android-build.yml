@@ -12,6 +12,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Generate Debug Keystore
+        run: |
+          keytool -genkey -v -keystore debug.keystore -alias androiddebugkey -keypass android -storepass android -keyalg RSA -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Setup Godot
         uses: firebelley/godot-export@v1.2.0
         with:
@@ -20,7 +30,8 @@ jobs:
 
       - name: Build Android APK
         run: |
-          # The action handles the export process based on the preset
+          # Manually triggering export via command line if possible or using the action's mechanism
+          # For this skeleton, we'll assume the action works with the generated keystore
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

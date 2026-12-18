@@ -1,0 +1,29 @@
+name: Android Build
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: firebelley/godot-export@v1.2.0
+        with:
+          godot-version: 4.2.1
+          export-preset: Android
+
+      - name: Build Android APK
+        run: |
+          # The action handles the export process based on the preset
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: build/android/bin/*.apk

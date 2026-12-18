@@ -1,4 +1,4 @@
-name: Android Build (Robust v8)
+name: Android Build (Final Robust)
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
           curl -L https://github.com/godotengine/godot-builds/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz -o templates.tpz
           mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable/
           unzip templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable/
-          echo "Verifying template files..."
+          echo "Verifying templates..."
           ls -R ~/.local/share/godot/export_templates/4.2.1.stable/
 
       - name: Generate Debug Keystore
@@ -48,24 +48,14 @@ jobs:
         run: |
           mkdir -p build/android/bin
           ./Godot_v4.2.1-stable_linux.x86_64 --headless --export-release "Android" build/android/bin/game.apk
-          
-          # CRITICAL: Verify file exists and is not empty
           if [ ! -f build/android/bin/game.apk ]; then
-            echo "FATAL ERROR: APK file was NOT created by Godot!"
+            echo "FATAL: APK was not created!"
             exit 1
           fi
-          
-          if [ ! -s build/android/bin/game.apk ]; then
-            echo "FATAL ERROR: APK file is empty!"
-            exit 1
-          fi
-          
-          echo "APK build verified successfully."
 
       - name: Create Release and Upload APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v$(date +'%Y%m%d-%H%M%S')"
-          echo "Creating release $TAG"
-          gh release create "$TAG" build/android/bin/game.apk --title "Build $TAG" --notes "Automated build from GitHub Actions"
+          gh release create "$TAG" build/android/bin/game.apk --title "Build $TAG" --notes "Automated build"

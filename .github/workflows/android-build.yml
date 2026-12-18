@@ -34,7 +34,7 @@ jobs:
       - name: Download Export Templates
         run: |
           set -euo pipefail
-          URL="https://downloads.tuxfamily.org/godotengine/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz"
+          URL="https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz"
           curl --fail --location --retry 5 --retry-all-errors --retry-delay 5 \
             --connect-timeout 30 --max-time 300 "$URL" --output templates.tpz
           unzip -tq templates.tpz

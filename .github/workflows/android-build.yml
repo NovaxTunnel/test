@@ -1,4 +1,4 @@
-name: Android Build
+name: Android Build (Manual)
 
 on:
   push:
@@ -18,23 +18,23 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Generate Debug Keystore
+      - name: Download Godot
         run: |
-          keytool -genkey -v -keystore debug.keystore -alias androiddebugkey -keypass android -storepass android -keyalg RSA -dname "CN=Android Debug,O=Android,C=US"
+          wget https://downloads.tuxfamily.org/godotengine/4.2.1/Godot_v4.2.1-stable_linux.x86_64.zip
+          unzip Godot_v4.2.1-stable_linux.x86_64.zip
+          chmod +x Godot_v4.2.1-stable_linux.x86_64
 
-      - name: Setup Godot
-        uses: firebelley/godot-export@v1.2.0
-        with:
-          godot-version: 4.2.1
-          export-preset: Android
+      - name: Import Project (Headless)
+        run: |
+          ./Godot_v4.2.1-stable_linux.x86_64 --headless --editor --quit
 
       - name: Build Android APK
         run: |
-          # Manually triggering export via command line if possible or using the action's mechanism
-          # For this skeleton, we'll assume the action works with the generated keystore
+          mkdir -p build/android/bin
+          ./Godot_v4.2.1-stable_linux.x86_64 --headless --export-release "Android" build/android/bin/game.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: build/android/bin/*.apk
+          path: build/android/bin/game.apk

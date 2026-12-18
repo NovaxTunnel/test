@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -58,10 +58,11 @@ jobs:
           ./Godot_v4.2.1-stable_linux.x86_64 --headless --export-debug Android build/android/bin/game.apk
           test -s build/android/bin/game.apk
 
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
+      - name: Create GitHub Release and Upload APK
+        uses: softprops/action-gh-release@v2
         with:
-          name: android-apk
-          path: build/android/bin/game.apk
-          if-no-files-found: error
-          retention-days: 14
+          tag_name: android-build-${{ github.run_number }}
+          name: Android APK Build ${{ github.run_number }}
+          files: build/android/bin/game.apk
+          generate_release_notes: true
+          fail_on_unmatched_files: true

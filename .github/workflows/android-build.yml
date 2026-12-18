@@ -32,33 +32,23 @@ jobs:
           echo "Downloading Export Templates..."
           curl -L https://github.com/godotengine/godot-builds/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz -o templates.tpz
           mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable/
-          # Clean any pre-existing subfolders
-          rm -rf ~/.local/share/godot/export_templates/4.2.1.stable/templates
-          # Extract templates directly into the correct folder
-          unzip -j templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable/
+          unzip -q -j templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable/
           echo "Verifying templates..."
-          ls -R ~/.local/share/godot/export_templates/4.2.1.stable/
+          ls ~/.local/share/godot/export_templates/4.2.1.stable/*.apk
 
       - name: Generate Debug Keystore
         run: |
           keytool -genkey -v -keystore debug.keystore -alias androiddebugkey -keypass android -storepass android -keyalg RSA -dname "CN=Android Debug,O=Android,C=US"
 
-      - name: Import Project
-        run: |
-          ./Godot_v4.2.1-stable_linux.x86_64 --headless --editor --quit
-
       - name: Build Android APK
         run: |
           mkdir -p build/android/bin
           ./Godot_v4.2.1-stable_linux.x86_64 --headless --export-release "Android" build/android/bin/game.apk
-          if [ ! -f build/android/bin/game.apk ]; then
-            echo "FATAL: APK was not created!"
-            exit 1
-          fi
+          ls -lh build/android/bin/game.apk
 
       - name: Create Release and Upload APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v$(date +'%Y%m%d-%H%M%S')"
-          gh release create "$TAG" build/android/bin/game.apk --title "Build $TAG" --notes "Automated build"
+          gh release create "$TAG" build/android/bin/game.apk --title "Build $TAG" --notes "Automated build with fixed configurations"

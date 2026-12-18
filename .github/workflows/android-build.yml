@@ -1,4 +1,4 @@
-name: Android Build (Robust v7)
+name: Android Build (Robust v8)
 
 on:
   push:
@@ -22,27 +22,19 @@ jobs:
 
       - name: Download Godot
         run: |
-          echo "Downloading Godot from GitHub..."
+          echo "Downloading Godot..."
           curl -L https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip -o godot.zip
-          if [ ! -f godot.zip ] || [ $(stat -c%s "godot.zip") -lt 1000000 ]; then
-            echo "Error: Godot download failed or file too small!"
-            exit 1
-          fi
-          echo "Unzipping Godot..."
           unzip godot.zip
           chmod +x Godot_v4.2.1-stable_linux.x86_64
 
       - name: Download Export Templates
         run: |
-          echo "Downloading Export Templates from GitHub..."
+          echo "Downloading Export Templates..."
           curl -L https://github.com/godotengine/godot-builds/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz -o templates.tpz
-          if [ ! -f templates.tpz ] || [ $(stat -c%s "templates.tpz") -lt 1000000 ]; then
-            echo "Error: Templates download failed or file too small!"
-            exit 1
-          fi
-          echo "Unzipping Templates..."
           mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable/
           unzip templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable/
+          echo "Verifying template files..."
+          ls -R ~/.local/share/godot/export_templates/4.2.1.stable/
 
       - name: Generate Debug Keystore
         run: |
@@ -56,6 +48,19 @@ jobs:
         run: |
           mkdir -p build/android/bin
           ./Godot_v4.2.1-stable_linux.x86_64 --headless --export-release "Android" build/android/bin/game.apk
+          
+          # CRITICAL: Verify file exists and is not empty
+          if [ ! -f build/android/bin/game.apk ]; then
+            echo "FATAL ERROR: APK file was NOT created by Godot!"
+            exit 1
+          fi
+          
+          if [ ! -s build/android/bin/game.apk ]; then
+            echo "FATAL ERROR: APK file is empty!"
+            exit 1
+          fi
+          
+          echo "APK build verified successfully."
 
       - name: Create Release and Upload APK
         env:

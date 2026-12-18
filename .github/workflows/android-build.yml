@@ -1,4 +1,4 @@
-name: Android Build (Auto-Release)
+name: Android Build (Robust v5)
 
 on:
   push:
@@ -24,13 +24,15 @@ jobs:
         run: |
           echo "Downloading Godot..."
           curl -L https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip -o godot.zip
-          if [ ! -f godot.zip ] || [ $(stat -c%s "godot.zip") -lt 1000000 ]; then
-            echo "Error: Godot download failed or file too small!"
-            exit 1
-          fi
-          echo "Unzipping Godot..."
           unzip godot.zip
           chmod +x Godot_v4.2.1-stable_linux.x86_64
+
+      - name: Download Export Templates
+        run: |
+          echo "Downloading Export Templates..."
+          curl -L https://downloads.tuxfamily.org/godotengine/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz -o templates.tpz
+          mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable
+          unzip templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable/
 
       - name: Generate Debug Keystore
         run: |
@@ -49,7 +51,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Generate a unique tag based on timestamp
           TAG="v$(date +'%Y%m%d-%H%M%S')"
           echo "Creating release $TAG"
           gh release create "$TAG" build/android/bin/game.apk --title "Build $TAG" --notes "Automated build from GitHub Actions"

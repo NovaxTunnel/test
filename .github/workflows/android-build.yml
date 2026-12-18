@@ -40,7 +40,6 @@ jobs:
           unzip -tq templates.tpz
           mkdir -p "$HOME/.local/share/godot/export_templates/4.2.1.stable"
           unzip -q templates.tpz -d "$HOME/.local/share/godot/export_templates/4.2.1.stable"
-          test -f "$HOME/.local/share/godot/export_templates/4.2.1.stable/android版.apk" || true
           ls -la "$HOME/.local/share/godot/export_templates/4.2.1.stable"
 
       - name: Generate Debug Keystore

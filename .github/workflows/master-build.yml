@@ -24,12 +24,15 @@ jobs:
       - name: Install Godot Manually
         run: |
           wget https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip
-          unzip Godot_v4.2.1-stable_linux.x86_64.zip
+          unzip -q Godot_v4.2.1-stable_linux.x86_64.zip
           mv Godot_v4.2.1-stable_linux.x86_64 godot
           chmod +x godot
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Verify Android SDK
+        run: |
+          echo "Checking pre-installed Android SDK..."
+          ls $ANDROID_HOME/cmdline-tools
+          echo "SDK Home: $ANDROID_HOME"
 
       - name: Download Godot Export Templates
         run: |

@@ -83,5 +83,5 @@ def main():
     bpy.ops.export_scene.gltf(filepath="house.glb", export_format='GLB')
     print("Procedural House Generation Complete.")
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

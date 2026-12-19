@@ -15,18 +15,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender
 
-      - name: Prepare Scripts
+      - name: Verify Scripts and Run Generation
         run: |
-          # This step ensures that even if files were in wrong places, they are now in scripts/
+          ls -R
+          # Force copying scripts from the checked-out repo to a local working folder
           mkdir -p scripts
           cp scripts/generate_house.py scripts/ || true
           cp scripts/bootstrap_godot.py scripts/ || true
-          # If files are in the root, move them to scripts
-          [ -f generate_house.py ] && mv generate_house.py scripts/ || true
-          [ -f bootstrap_godot.py ] && mv bootstrap_godot.py scripts/ || true
-
-      - name: Run Procedural Generation
-        run: |
           blender --background --python scripts/generate_house.py
 
       - name: Setup Godot and Android

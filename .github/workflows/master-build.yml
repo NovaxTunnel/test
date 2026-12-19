@@ -6,35 +6,47 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
       - name: Install Blender
         run: |
           sudo apt-get update
           sudo apt-get install -y blender
-      - name: Run Generation
+
+      - name: Prepare Scripts
         run: |
           mkdir -p scripts
           cp scripts/generate_house.py scripts/ || true
           cp scripts/bootstrap_godot.py scripts/ || true
           blender --background --python scripts/generate_house.py
-      - name: Setup Godot
-        uses: srush/setup-godot@v2
-        with:
-          godot-version: 4.2.1
-      - name: Setup Android
+
+      - name: Install Godot Manually
+        run: |
+          wget https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip
+          unzip Godot_v4.2.1-stable_linux.x86_64.zip
+          mv Godot_v4.2.1-stable_linux.x86_64 godot
+          chmod +x godot
+
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-      - name: Download Templates
+
+      - name: Download Godot Export Templates
         run: |
           mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable
           wget -q https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz
           unzip -q Godot_v4.2.1-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable
-      - name: Bootstrap
-        run: python3 scripts/bootstrap_godot.py
-      - name: Export APK
+
+      - name: Bootstrap Godot Project
+        run: |
+          python3 scripts/bootstrap_godot.py
+
+      - name: Export Android APK
         run: |
           mkdir -p build
-          godot --headless --export-release "Android" build/game.apk
-      - name: Upload
+          ./godot --headless --export-release "Android" build/game.apk
+
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: android-game-apk

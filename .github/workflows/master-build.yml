@@ -47,3 +47,5 @@ jobs:
         with:
           name: android-game-apk
           path: build/game.apk
+
+# trigger re-index

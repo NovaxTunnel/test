@@ -17,8 +17,6 @@ jobs:
 
       - name: Generate 3D Assets (Blender)
         run: |
-          # اطمینان از اینکه اسکریپت‌ها در پوشه scripts هستند
-          ls -R
           blender --background --python scripts/generate_house.py
 
       - name: Setup Godot and Android
@@ -33,7 +31,7 @@ jobs:
         run: |
           mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable
           wget https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz
-          unzip Godot_v4.2.1-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable
+          unzip -q Godot_v4.2.1-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable
 
       - name: Bootstrap Godot Project
         run: |

@@ -1,8 +1,9 @@
 import os
 
 def create_file(path, content):
-    # اگر مسیر شامل پوشه باشد آن را بساز، در غیر این صورت فقط فایل را بساز
+    # Get the directory part of the path
     directory = os.path.dirname(path)
+    # Only attempt to create directory if it's not an empty string
     if directory and not os.path.exists(directory):
         os.makedirs(directory, exist_ok=True)
     

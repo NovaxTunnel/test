@@ -1,53 +1,40 @@
-name: Master Build: Blender to Android APK
-
+name: Master Build
 on:
   workflow_dispatch:
 
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Install Blender
         run: |
           sudo apt-get update
           sudo apt-get install -y blender
-
-      - name: Verify Scripts and Run Generation
+      - name: Run Generation
         run: |
-          ls -R
-          # Force copying scripts from the checked-out repo to a local working folder
           mkdir -p scripts
           cp scripts/generate_house.py scripts/ || true
           cp scripts/bootstrap_godot.py scripts/ || true
           blender --background --python scripts/generate_house.py
-
-      - name: Setup Godot and Android
+      - name: Setup Godot
         uses: srush/setup-godot@v2
         with:
           godot-version: 4.2.1
-
-      - name: Setup Android SDK
+      - name: Setup Android
         uses: android-actions/setup-android@v3
-
-      - name: Download Godot Export Templates
+      - name: Download Templates
         run: |
           mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable
           wget -q https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz
           unzip -q Godot_v4.2.1-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable
-
-      - name: Bootstrap Godot Project
-        run: |
-          python3 scripts/bootstrap_godot.py
-
-      - name: Export Android APK
+      - name: Bootstrap
+        run: python3 scripts/bootstrap_godot.py
+      - name: Export APK
         run: |
           mkdir -p build
           godot --headless --export-release "Android" build/game.apk
-
-      - name: Upload APK Artifact
+      - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: android-game-apk

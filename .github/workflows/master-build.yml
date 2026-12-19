@@ -49,3 +49,5 @@ jobs:
           path: build/game.apk
 
 # trigger re-index
+
+# force re-sync for github actions index

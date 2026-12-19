@@ -1,7 +1,11 @@
 import os
 
 def create_file(path, content):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    # اگر مسیر شامل پوشه باشد آن را بساز، در غیر این صورت فقط فایل را بساز
+    directory = os.path.dirname(path)
+    if directory and not os.path.exists(directory):
+        os.makedirs(directory, exist_ok=True)
+    
     with open(path, 'w') as f:
         f.write(content)
 

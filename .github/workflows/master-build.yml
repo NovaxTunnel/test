@@ -15,7 +15,17 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender
 
-      - name: Generate 3D Assets (Blender)
+      - name: Prepare Scripts
+        run: |
+          # This step ensures that even if files were in wrong places, they are now in scripts/
+          mkdir -p scripts
+          cp scripts/generate_house.py scripts/ || true
+          cp scripts/bootstrap_godot.py scripts/ || true
+          # If files are in the root, move them to scripts
+          [ -f generate_house.py ] && mv generate_house.py scripts/ || true
+          [ -f bootstrap_godot.py ] && mv bootstrap_godot.py scripts/ || true
+
+      - name: Run Procedural Generation
         run: |
           blender --background --python scripts/generate_house.py
 
@@ -30,7 +40,7 @@ jobs:
       - name: Download Godot Export Templates
         run: |
           mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable
-          wget https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz
+          wget -q https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz
           unzip -q Godot_v4.2.1-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable
 
       - name: Bootstrap Godot Project
@@ -47,7 +57,3 @@ jobs:
         with:
           name: android-game-apk
           path: build/game.apk
-
-# trigger re-index
-
-# force re-sync for github actions index

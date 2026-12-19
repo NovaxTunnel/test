@@ -1,0 +1,49 @@
+name: Master Build: Blender to Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+
+      - name: Generate 3D Assets (Blender)
+        run: |
+          mkdir -p scripts
+          blender --background --python scripts/generate_house.py
+
+      - name: Setup Godot and Android
+        uses: srush/setup-godot@v2
+        with:
+          godot-version: 4.2.1
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Download Godot Export Templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.2.1.stable
+          wget https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz
+          unzip Godot_v4.2.1-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/4.2.1.stable
+
+      - name: Bootstrap Godot Project
+        run: |
+          python3 scripts/bootstrap_godot.py
+
+      - name: Export Android APK
+        run: |
+          godot --headless --export-release "Android" build/game.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-game-apk
+          path: build/game.apk

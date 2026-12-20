@@ -7,9 +7,7 @@ def create_file(path, content):
     with open(path, 'w') as f:
         f.write(content)
 
-# 1. project.godot
-create_file("project.godot", """
-config_version=5
+create_file("project.godot", """config_version=5
 [application]
 config/name="Pro Procedural World"
 run/main_scene="res://main.tscn"
@@ -25,9 +23,7 @@ renderer/rendering_method="mobile"
 3d/layers/1="World"
 """)
 
-# 2. main.tscn
-create_file("main.tscn", """
-[gd_scene load_steps=5 format=3]
+create_file("main.tscn", """[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://world.glb" id="1_world"]
 [ext_resource type="Script" path="res://player.gd" id="2_player"]
@@ -48,9 +44,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 5)
 current = true
 """)
 
-# 3. player.gd
-create_file("player.gd", """
-extends CharacterBody3D
+create_file("player.gd", """extends CharacterBody3D
 
 const SPEED = 10.0
 const SENSITIVITY = 0.003
@@ -78,9 +72,7 @@ func _physics_process(delta):
     move_and_slide()
 """)
 
-# 4. environment.tscn (WorldEnvironment setup)
-create_file("environment.tscn", """
-[gd_scene load_steps=2 format=3]
+create_file("environment.tscn", """[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Environment" path="res://env_data.tres" id="1_env"]
 
@@ -90,9 +82,7 @@ create_file("environment.tscn", """
 environment = ExtResource("1_env")
 """)
 
-# 5. env_data.tres
-create_file("env_data.tres", """
-[resource]
+create_file("env_data.tres", """[resource]
 background_mode=3
 glow_enabled=true
 glow_bloom=0.5
@@ -101,4 +91,3 @@ tonemap_mode=2
 """)
 
 print("Godot Project Upgraded Successfully.")
-""")

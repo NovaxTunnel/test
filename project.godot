@@ -1,12 +1,14 @@
 config_version=5
-
 [application]
-
-config/name="AI Shooter"
-run/main_scene="res://scenes/main.tscn"
-config/features=PackedStringArray("4.2", "Mobile")
-
+config/name="Pro Procedural World"
+run/main_scene="res://main.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 [rendering]
-
 renderer/rendering_method="mobile"
-textures/vram_compression/import_etc2_astc=true
+[layer_names]
+2d/layers/1="Ground"
+3d/layers/1="World"

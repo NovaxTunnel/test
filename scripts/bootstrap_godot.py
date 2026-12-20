@@ -30,13 +30,11 @@ create_file("main.tscn", """[gd_scene load_steps=5 format=3]
 [ext_resource type="PackedScene" path="res://environment.tscn" id="3_env"]
 
 [node name="Main" type="Node3D"]
-instance: world_glb = ExtResource("1_world")
 
-[node name="Environment" type="Node3D" parent="."]
-instance: env_scene = ExtResource("3_env")
+[node name="World" parent="." instance=ExtResource("1_world")]
+[node name="Environment" parent="." instance=ExtResource("3_env")]
 
 [node name="Player" type="CharacterBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("2_player")
 
 [node name="Camera3D" type="Camera3D" parent="Player"]
@@ -82,7 +80,9 @@ create_file("environment.tscn", """[gd_scene load_steps=2 format=3]
 environment = ExtResource("1_env")
 """)
 
-create_file("env_data.tres", """[resource]
+create_file("env_data.tres", """[gd_resource type="Environment" id="Environment_1"]
+
+[resource]
 background_mode=3
 glow_enabled=true
 glow_bloom=0.5

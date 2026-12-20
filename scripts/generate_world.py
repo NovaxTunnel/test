@@ -4,11 +4,23 @@ import math
 import random
 
 def clear_scene():
+    # Select and delete all objects
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete()
-    for block in [bpy.data.meshes, bpy.data.materials, bpy.data.textures, bpy.data.images, bpy.data.worlds, bpy.data.lights]:
-        for item in block:
-            bpy.data.objects.remove(item, do_unlink=True)
+    
+    # Correct way to clear data blocks: remove from their respective collections
+    for mesh in bpy.data.meshes:
+        bpy.data.meshes.remove(mesh)
+    for mat in bpy.data.materials:
+        bpy.data.materials.remove(mat)
+    for tex in bpy.data.textures:
+        bpy.data.textures.remove(tex)
+    for img in bpy.data.images:
+        bpy.data.images.remove(img)
+    for w in bpy.data.worlds:
+        bpy.data.worlds.remove(w)
+    for l in bpy.data.lights:
+        bpy.data.lights.remove(l)
 
 def create_pbr_material(name, color, roughness, metallic=0.0, noise_scale=10.0, pattern='NOISE'):
     mat = bpy.data.materials.new(name=name)

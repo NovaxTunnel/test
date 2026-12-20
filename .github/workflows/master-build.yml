@@ -43,9 +43,11 @@ jobs:
         run: |
           mkdir -p build
           ./godot --headless --export-release "Android" build/game.apk
+          ls -l build/game.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: android-game-apk
           path: build/game.apk
+          if-no-files-found: error

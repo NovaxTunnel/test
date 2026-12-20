@@ -91,3 +91,6 @@ tonemap_mode=2
 """)
 
 print("Godot Project Upgraded Successfully.")
+""")
+
+print("All files rewritten correctly.")

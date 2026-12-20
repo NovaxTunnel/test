@@ -39,7 +39,7 @@ def create_pbr_material(name, color, roughness, metallic=0.0, noise_scale=10.0, 
         links.new(tex_coord.outputs['Generated'], noise.inputs['Vector'])
         links.new(noise.outputs['Fac'], bump.inputs['Height'])
         links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
-        color_ramp = nodes.new('ShaderNodeValToColorRamp')
+        color_ramp = nodes.new('ShaderNodeColorRamp')
         color_ramp.color_ramp.elements[0].color = [c*0.5 for c in color]
         color_ramp.color_ramp.elements[1].color = [c*1.1 for c in color]
         links.new(noise.outputs['Fac'], color_ramp.inputs['Fac'])

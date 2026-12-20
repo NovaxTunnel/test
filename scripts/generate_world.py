@@ -19,31 +19,51 @@ def clear_scene():
     for l in bpy.data.lights:
         bpy.data.lights.remove(l)
 
+def find_ramp_node_type():
+    # Dynamic search for ColorRamp node type to avoid version mismatch
+    for node_type in bpy.types.Node:
+        if "Ramp" in node_type.__name__ and "Color" in node_type.__name__:
+            return node_type.__name__
+    # Fallback to common names
+    for name in ["ShaderNodeValToColorRamp", "ShaderNodeColorRamp", "ShaderNodeRamp"]:
+        if hasattr(bpy.types, name):
+            return name
+    return None
+
 def create_pbr_material(name, color, roughness, metallic=0.0, noise_scale=10.0, pattern='NOISE'):
     mat = bpy.data.materials.new(name=name)
     mat.use_nodes = True
     nodes = mat.node_tree.nodes
     links = mat.node_tree.links
     for n in nodes: nodes.remove(n)
+    
     output = nodes.new('ShaderNodeOutputMaterial')
     bsdf = nodes.new('ShaderNodeBsdfPrincipled')
     bsdf.inputs['Base Color'].default_value = color
     bsdf.inputs['Roughness'].default_value = roughness
     bsdf.inputs['Metallic'].default_value = metallic
+    
     if pattern == 'NOISE':
         tex_coord = nodes.new('ShaderNodeTexCoord')
         noise = nodes.new('ShaderNodeTexNoise')
         noise.inputs['Scale'].default_value = noise_scale
         bump = nodes.new('ShaderNodeBump')
         bump.inputs['Strength'].default_value = 0.1
+        
         links.new(tex_coord.outputs['Generated'], noise.inputs['Vector'])
         links.new(noise.outputs['Fac'], bump.inputs['Height'])
         links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
-        color_ramp = nodes.new('ShaderNodeColorRamp')
-        color_ramp.color_ramp.elements[0].color = [c*0.5 for c in color]
-        color_ramp.color_ramp.elements[1].color = [c*1.1 for c in color]
-        links.new(noise.outputs['Fac'], color_ramp.inputs['Fac'])
-        links.new(color_ramp.outputs['Color'], bsdf.inputs['Base Color'])
+        
+        ramp_type = find_ramp_node_type()
+        if ramp_type:
+            color_ramp = nodes.new(ramp_type)
+            color_ramp.color_ramp.elements[0].color = [c*0.5 for c in color]
+            color_ramp.color_ramp.elements[1].color = [c*1.1 for c in color]
+            links.new(noise.outputs['Fac'], color_ramp.inputs['Fac'])
+            links.new(color_ramp.outputs['Color'], bsdf.inputs['Base Color'])
+        else:
+            print("WARNING: ColorRamp node not found. Using flat color.")
+            
     links.new(bsdf.outputs['BSDF'], output.inputs['Surface'])
     return mat
 

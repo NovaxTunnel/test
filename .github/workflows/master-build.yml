@@ -1,4 +1,5 @@
 name: Master Build
+
 on:
   workflow_dispatch:
 
@@ -14,25 +15,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender
 
-      - name: Prepare Scripts
+      - name: Generate Procedural World
         run: |
-          mkdir -p scripts
-          cp scripts/generate_house.py scripts/ || true
-          cp scripts/bootstrap_godot.py scripts/ || true
-          blender --background --python scripts/generate_house.py
+          blender --background --python scripts/generate_world.py
 
-      - name: Install Godot Manually
+      - name: Install Godot
         run: |
           wget https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip
           unzip -q Godot_v4.2.1-stable_linux.x86_64.zip
           mv Godot_v4.2.1-stable_linux.x86_64 godot
           chmod +x godot
-
-      - name: Verify Android SDK
-        run: |
-          echo "Checking pre-installed Android SDK..."
-          ls $ANDROID_HOME/cmdline-tools
-          echo "SDK Home: $ANDROID_HOME"
 
       - name: Download Godot Export Templates
         run: |
@@ -44,7 +36,7 @@ jobs:
         run: |
           python3 scripts/bootstrap_godot.py
 
-      - name: Export Android APK
+      - name: Export Android APK (ARM64)
         run: |
           mkdir -p build
           ./godot --headless --export-release "Android" build/game.apk

@@ -1,14 +1,17 @@
 config_version=5
+
 [application]
 config/name="Pro Procedural World"
 run/main_scene="res://main.tscn"
+
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
 [rendering]
 renderer/rendering_method="mobile"
+
 [layer_names]
-2d/layers/1="Ground"
 3d/layers/1="World"

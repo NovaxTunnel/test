@@ -1,17 +1,35 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://world.glb" id="1_world"]
 [ext_resource type="Script" path="res://player.gd" id="2_player"]
 [ext_resource type="PackedScene" path="res://environment.tscn" id="3_env"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="BoxShape3D" id="BoxShape_ground"]
+size = Vector3(60, 0.4, 60)
+
 [node name="Main" type="Node3D"]
 
 [node name="World" parent="." instance=ExtResource("1_world")]
+
 [node name="Environment" parent="." instance=ExtResource("3_env")]
 
+[node name="GroundCollision" type="StaticBody3D" parent="."]
+position = Vector3(0, -2.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundCollision"]
+shape = SubResource("BoxShape_ground")
+
 [node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 3, 0)
 script = ExtResource("2_player")
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape_player")
+
 [node name="Camera3D" type="Camera3D" parent="Player"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 5)
+position = Vector3(0, 0.55, 0)
 current = true

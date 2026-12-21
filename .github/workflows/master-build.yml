@@ -24,30 +24,27 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender
 
-      - name: Configure Android SDK
+      - name: Setup Android SDK Manually
         run: |
-          # Find where sdkmanager is
-          SDK_DIR="/usr/local/lib/android/sdk"
-          echo "SDK Dir: $SDK_DIR"
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk android-sdk-platform-tools android-sdk-build-tools
           
-          # Find the correct bin directory (it might be under cmdline-tools/latest/bin or cmdline-tools/tools/bin)
-          if [ -d "$SDK_DIR/cmdline-tools/latest/bin" ]; then
-            export SDK_BIN="$SDK_DIR/cmdline-tools/latest/bin"
-          elif [ -d "$SDK_DIR/cmdline-tools/tools/bin" ]; then
-            export SDK_BIN="$SDK_DIR/cmdline-tools/tools/bin"
-          else
-            # Fallback: search for it
-            export SDK_BIN=$(find $SDK_DIR -name sdkmanager | head -n 1 | xargs dirname)
-          fi
+          # Define SDK root
+          export SDK_ROOT="/usr/lib/android-sdk"
+          mkdir -p $SDK_ROOT/cmdline-tools
           
-          echo "Using SDK Bin: $SDK_BIN"
+          # Download and setup cmdline-tools to follow the 'latest' convention
+          wget https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -O cmdline.zip
+          unzip -q cmdline.zip -d $SDK_ROOT/cmdline-tools
+          mv $SDK_ROOT/cmdline-tools/cmdline-tools $SDK_ROOT/cmdline-tools/latest
+          rm cmdline.zip
           
-          # Install exactly what's needed to avoid 'tools' errors and satisfy Godot
-          $SDK_BIN --sdk_root=$SDK_DIR "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          # Accept all licenses
+          yes | $SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_ROOT --licenses
           
-          # Set environment variables for subsequent steps
-          echo "ANDROID_HOME=$SDK_DIR" >> $GITHUB_ENV
-          echo "PATH=$SDK_DIR/platform-tools:$SDK_DIR/cmdline-tools/latest/bin:$PATH" >> $GITHUB_ENV
+          # Set environment variables for the rest of the workflow
+          echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
+          echo "PATH=$SDK_ROOT/platform-tools:$SDK_ROOT/cmdline-tools/latest/bin:$PATH" >> $GITHUB_ENV
 
       - name: Generate Procedural World
         run: |
@@ -57,7 +54,8 @@ jobs:
         run: |
           wget https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip
           unzip -q Godot_v4.2.1-stable_linux.x86_64.zip
-          mv Godot_v4.2.1-stable_linux.x86_64 godot
+          # Find the binary regardless of exact zip structure
+          find . -name "Godot_v4.2.1-stable_linux.x86_64" -exec mv {} godot \;
           chmod +x godot
 
       - name: Download Godot Export Templates

@@ -24,28 +24,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender
 
-      - name: Setup Android SDK Manually
-        run: |
-          export SDK_ROOT="/usr/local/lib/android/sdk"
-          mkdir -p $SDK_ROOT/cmdline-tools
-          
-          # Download cmdline-tools
-          wget https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -O cmdline.zip
-          unzip -q cmdline.zip -d $SDK_ROOT/cmdline-tools
-          mv $SDK_ROOT/cmdline-tools/cmdline-tools $SDK_ROOT/cmdline-tools/latest
-          rm cmdline.zip
-          
-          # Accept licenses and install exactly what Godot needs
-          $SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_ROOT --licenses <<EOF
-          y
-          EOF
-          
-          $SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_ROOT "platform-tools" "platforms;android-34" "build-tools;34.0.0"
-          
-          # Set environment variables
-          echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
-          echo "PATH=$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/platform-tools:$SDK_ROOT/build-tools/34.0.0:$PATH" >> $GITHUB_ENV
-
       - name: Generate Procedural World
         run: |
           blender --background --python scripts/generate_world.py
@@ -69,6 +47,9 @@ jobs:
           python3 scripts/bootstrap_godot.py
 
       - name: Export Android APK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          PATH: /usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:$PATH
         run: |
           mkdir -p build
           ./godot --headless --export-release "Android" build/game.apk

@@ -19,17 +19,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Install Blender
         run: |
           sudo apt-get update
           sudo apt-get install -y blender
-
-      - name: Install Android SDK & Build Tools
-        run: |
-          sudo apt-get install -y android-sdk
-          # Force install specific build-tools if needed, but standard apt should suffice for most
-          # We will set the environment variable for Godot
-          echo "ANDROID_HOME=/usr/lib/android-sdk" >> $GITHUB_ENV
 
       - name: Generate Procedural World
         run: |

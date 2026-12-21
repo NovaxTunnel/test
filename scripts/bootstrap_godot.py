@@ -21,6 +21,7 @@ window/stretch/aspect="expand"
 
 [rendering]
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
 
 [layer_names]
 3d/layers/1="World"

@@ -24,28 +24,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender
 
-      - name: Setup Android SDK Manually
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y openjdk-17-jdk android-sdk-platform-tools android-sdk-build-tools
-          
-          # Define SDK root
-          export SDK_ROOT="/usr/lib/android-sdk"
-          mkdir -p $SDK_ROOT/cmdline-tools
-          
-          # Download and setup cmdline-tools to follow the 'latest' convention
-          wget https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -O cmdline.zip
-          unzip -q cmdline.zip -d $SDK_ROOT/cmdline-tools
-          mv $SDK_ROOT/cmdline-tools/cmdline-tools $SDK_ROOT/cmdline-tools/latest
-          rm cmdline.zip
-          
-          # Accept all licenses
-          yes | $SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_ROOT --licenses
-          
-          # Set environment variables for the rest of the workflow
-          echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
-          echo "PATH=$SDK_ROOT/platform-tools:$SDK_ROOT/cmdline-tools/latest/bin:$PATH" >> $GITHUB_ENV
-
       - name: Generate Procedural World
         run: |
           blender --background --python scripts/generate_world.py
@@ -54,7 +32,6 @@ jobs:
         run: |
           wget https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip
           unzip -q Godot_v4.2.1-stable_linux.x86_64.zip
-          # Find the binary regardless of exact zip structure
           find . -name "Godot_v4.2.1-stable_linux.x86_64" -exec mv {} godot \;
           chmod +x godot
 
@@ -70,6 +47,9 @@ jobs:
           python3 scripts/bootstrap_godot.py
 
       - name: Export Android APK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          PATH: /usr/local/lib/android/sdk/platform-tools:/usr/local/lib/android/sdk/cmdline-tools/latest/bin:$PATH
         run: |
           mkdir -p build
           ./godot --headless --export-release "Android" build/game.apk

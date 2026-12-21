@@ -53,14 +53,17 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           EOF
 
-          keytool -genkeypair \
-            -keystore "$HOME/.android/debug.keystore" \
-            -storepass android \
-            -keypass android \
-            -alias androiddebugkey \
-            -keyalg RSA \
-            -validity 9999 \
-            -dname "CN=Android Debug,O=Android,C=US"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair \
+              -keystore "$HOME/.android/debug.keystore" \
+              -storepass android \
+              -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA \
+              -validity 9999 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
 
       - name: Install Blender
         run: |

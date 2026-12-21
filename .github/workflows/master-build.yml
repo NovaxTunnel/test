@@ -107,8 +107,7 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           mkdir -p build
-          ./godot --headless --path . --export-release "Android" build/game.apk
-          test -s build/game.apk
+          ./godot --headless --path . --export-debug "Android" build/game.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

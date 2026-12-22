@@ -26,25 +26,29 @@ jobs:
 
       - name: Configure Android SDK
         run: |
-          sudo apt-get update
-          sudo apt-get install -y android-sdk-platform-tools android-sdk-build-tools
-          
           export SDK_ROOT="/usr/lib/android-sdk"
           
-          # Standard path for sdkmanager in apt-installed android-sdk
-          export SDK_BIN="$SDK_ROOT/tools/bin"
-          if [ ! -d "$SDK_BIN" ]; then
-            export SDK_BIN=$(find $SDK_ROOT -name sdkmanager | head -n 1 | xargs dirname)
+          # Use the pre-installed sdkmanager
+          # On ubuntu-latest, it's often in /usr/lib/android-sdk/tools/bin/sdkmanager
+          if [ -f "$SDK_ROOT/tools/bin/sdkmanager" ]; then
+            export SDK_BIN="$SDK_ROOT/tools/bin/sdkmanager"
+          elif [ -f "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
+            export SDK_BIN="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          else
+            export SDK_BIN=$(find $SDK_ROOT -name sdkmanager | head -n 1)
           fi
           
           echo "Using SDK Bin: $SDK_BIN"
           
-          # Accept licenses
+          # Accept all licenses
           yes | $SDK_BIN --sdk_root=$SDK_ROOT --licenses
           
-          # Set environment variables for all subsequent steps
+          # Install components
+          $SDK_BIN --sdk_root=$SDK_ROOT "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          
+          # Set environment variables
           echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
-          echo "PATH=$SDK_ROOT/platform-tools:$SDK_BIN:$PATH" >> $GITHUB_ENV
+          echo "PATH=$SDK_ROOT/platform-tools:$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/build-tools/34.0.0:$PATH" >> $GITHUB_ENV
 
       - name: Generate Procedural World
         run: |

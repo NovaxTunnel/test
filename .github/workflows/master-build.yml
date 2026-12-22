@@ -9,46 +9,31 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: ubuntu:22.04
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v3
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Install Blender
+      - name: Install Dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y blender
+          apt-get update
+          apt-get install -y openjdk-17-jdk blender unzip wget python3 git
 
-      - name: Configure Android SDK
+      - name: Setup Android SDK
         run: |
-          export SDK_ROOT="/usr/lib/android-sdk"
+          export SDK_ROOT="$HOME/android-sdk"
+          mkdir -p $SDK_ROOT/cmdline-tools
+          wget https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -O cmdline.zip
+          unzip -q cmdline.zip -d $SDK_ROOT/cmdline-tools
+          mv $SDK_ROOT/cmdline-tools/cmdline-tools $SDK_ROOT/cmdline-tools/latest
+          rm cmdline.zip
           
-          # Use the pre-installed sdkmanager
-          # On ubuntu-latest, it's often in /usr/lib/android-sdk/tools/bin/sdkmanager
-          if [ -f "$SDK_ROOT/tools/bin/sdkmanager" ]; then
-            export SDK_BIN="$SDK_ROOT/tools/bin/sdkmanager"
-          elif [ -f "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
-            export SDK_BIN="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
-          else
-            export SDK_BIN=$(find $SDK_ROOT -name sdkmanager | head -n 1)
-          fi
+          echo "yes" | $SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_ROOT --licenses
+          $SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_ROOT "platform-tools" "platforms;android-34" "build-tools;34.0.0"
           
-          echo "Using SDK Bin: $SDK_BIN"
-          
-          # Accept all licenses
-          yes | $SDK_BIN --sdk_root=$SDK_ROOT --licenses
-          
-          # Install components
-          $SDK_BIN --sdk_root=$SDK_ROOT "platform-tools" "platforms;android-34" "build-tools;34.0.0"
-          
-          # Set environment variables
           echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
-          echo "PATH=$SDK_ROOT/platform-tools:$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/build-tools/34.0.0:$PATH" >> $GITHUB_ENV
+          echo "PATH=$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/platform-tools:$SDK_ROOT/build-tools/34.0.0:$PATH" >> $GITHUB_ENV
 
       - name: Generate Procedural World
         run: |

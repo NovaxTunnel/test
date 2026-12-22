@@ -24,16 +24,20 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender
 
-      - name: Configure Android SDK (Apt version)
+      - name: Configure Android SDK
         run: |
-          sudo apt-get update
-          sudo apt-get install -y android-sdk-platform-tools android-sdk-build-tools
-          
-          echo "ANDROID_HOME=/usr/lib/android-sdk" >> $GITHUB_ENV
-          # We must find the actual path for build-tools as it can vary
-          BUILD_TOOLS_PATH=$(find /usr/lib/android-sdk/build-tools -maxdepth 1 -type d | head -n 1)
-          echo "PATH=$SDK_ROOT/platform-tools:$BUILD_TOOLS_PATH:$PATH" >> $GITHUB_ENV
-          echo "Using Build Tools: $BUILD_TOOLS_PATH"
+          export SDK_ROOT="/usr/lib/android-sdk"
+          if [ -d "$SDK_ROOT/cmdline-tools/latest" ]; then
+            export SDK_BIN="$SDK_ROOT/cmdline-tools/latest/bin"
+          elif [ -d "$SDK_ROOT/tools/bin" ]; then
+            export SDK_BIN="$SDK_ROOT/tools/bin"
+          else
+            export SDK_BIN=$(find $SDK_ROOT -name sdkmanager | head -n 1 | xargs dirname)
+          fi
+          echo "Using SDK Bin: $SDK_BIN"
+          yes | $SDK_BIN --sdk_root=$SDK_ROOT --licenses
+          echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
+          echo "PATH=$SDK_ROOT/platform-tools:$SDK_BIN:$PATH" >> $GITHUB_ENV
 
       - name: Generate Procedural World
         run: |
@@ -56,6 +60,17 @@ jobs:
       - name: Bootstrap Godot Project
         run: |
           python3 scripts/bootstrap_godot.py
+
+      - name: Generate Keystore and Update Presets
+        run: |
+          keytool -genkey -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "Android Debug"
+          
+          # Update export_presets.cfg to use the new keystore
+          # We use sed for a quick and dirty fix in the runner
+          sed -i 's/package\/signed=false/package\/signed=true/' export_presets.cfg
+          sed -i 's|keystore\/debug=""|keystore\/debug="debug.keystore"|' export_presets.cfg
+          sed -i 's|keystore\/debug_user=""|keystore\/debug_user="androiddebugkey"|' export_presets.cfg
+          sed -i 's|keystore\/debug_password=""|keystore\/debug_password="android"|' export_presets.cfg
 
       - name: Export Android APK
         run: |

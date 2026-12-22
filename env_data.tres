@@ -2,8 +2,26 @@
 
 [resource]
 background_mode = 1
-background_color = Color(0.025, 0.04, 0.07, 1)
-glow_enabled = true
-glow_bloom = 0.5
-glow_intensity = 0.8
+background_color = Color(0.01, 0.01, 0.02, 1)
+sky_mode = 0
 tonemap_mode = 2
+glow_enabled = true
+glow_bloom = 0.4
+glow_intensity = 1.2
+glow_blend_mode = 1
+ssao_enabled = true
+ssao_radius = 0.1
+ssao_intensity = 2.0
+ssao_strength = 1.0
+ssao_distance_fade_begin = 0.1
+ssao_distance_fade_end = 10.0
+ssr_enabled = true
+ssr_thickness = 0.1
+ssr_fade_out = 0.05
+ssr_max_steps = 64
+ssr_edge_threshold = 0.1
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.02
+volumetric_fog_anisotropy = 0.1
+volumetric_fog_albedo = Color(0.5, 0.5, 0.6, 1)
+volumetric_fog_thickness = 0.5

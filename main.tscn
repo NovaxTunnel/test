@@ -3,12 +3,14 @@
 [ext_resource type="PackedScene" path="res://world.glb" id="1_world"]
 [ext_resource type="Script" path="res://player.gd" id="2_player"]
 [ext_resource type="PackedScene" path="res://environment.tscn" id="3_env"]
+[ext_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+[ext_resource type="BoxShape3D" id="BoxShape_ground"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player_sub"]
 radius = 0.4
 height = 1.8
 
-[sub_resource type="BoxShape3D" id="BoxShape_ground"]
+[sub_resource type="BoxShape3D" id="BoxShape_ground_sub"]
 size = Vector3(60, 0.4, 60)
 
 [node name="Main" type="Node3D"]
@@ -17,18 +19,25 @@ size = Vector3(60, 0.4, 60)
 
 [node name="Environment" parent="." instance=ExtResource("3_env")]
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 15, 0)
+light_energy = 1.2
+light_shadow_enabled = true
+light_shadow_blur = 2.0
+light_shadow_pancake_size = 0.1
+
 [node name="GroundCollision" type="StaticBody3D" parent="."]
 position = Vector3(0, -2.2, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GroundCollision"]
-shape = SubResource("BoxShape_ground")
+shape = SubResource("BoxShape_ground_sub")
 
 [node name="Player" type="CharacterBody3D" parent="."]
 position = Vector3(0, 3, 0)
 script = ExtResource("2_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
-shape = SubResource("CapsuleShape_player")
+shape = SubResource("CapsuleShape_player_sub")
 
 [node name="Camera3D" type="Camera3D" parent="Player"]
 position = Vector3(0, 0.55, 0)

@@ -1,6 +1,17 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Environment" path="res://env_data.tres" id="1_env"]
+[ext_resource type="DirectionalLight3D" id="2_light"]
 
-[node name="Environment" type="WorldEnvironment"]
+[sub_resource type="Sky" id="Sky_sky"]
+
+[node name="Environment" type="WorldEnvironment" id="Environment"]
 environment = ExtResource("1_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 10, 0)
+light_energy = 1.5
+light_shadow_enabled = true
+light_shadow_blur = 1.5
+light_shadow_pancake_size = 0.05
+light_omni_range = 100.0

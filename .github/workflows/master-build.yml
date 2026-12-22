@@ -24,27 +24,29 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender
 
-      - name: Setup Android SDK in Home
+      - name: Setup Android SDK and Components
         run: |
-          export SDK_HOME=$HOME/android-sdk
-          mkdir -p $SDK_HOME/cmdline-tools
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk android-sdk-platform-tools android-sdk-build-tools
+          
+          export SDK_ROOT="/usr/lib/android-sdk"
+          mkdir -p $SDK_ROOT/cmdline-tools
           
           # Download cmdline-tools
           wget https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -O cmdline.zip
-          unzip -q cmdline.zip -d $SDK_HOME/cmdline-tools
-          mv $SDK_HOME/cmdline-tools/cmdline-tools $SDK_HOME/cmdline-tools/latest
+          unzip -q cmdline.zip -d $SDK_ROOT/cmdline-tools
+          mv $SDK_ROOT/cmdline-tools/cmdline-tools $SDK_ROOT/cmdline-tools/latest
           rm cmdline.zip
           
-          # Accept licenses and install components
-          $SDK_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_HOME --licenses <<EOF
-          y
-          EOF
+          # Accept all licenses
+          yes | $SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_ROOT --licenses
           
-          $SDK_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_HOME "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          # Install the exact build-tools and platforms Godot expects
+          $SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_ROOT "platforms;android-34" "build-tools;34.0.0"
           
-          # Set environment variables
-          echo "ANDROID_HOME=$SDK_HOME" >> $GITHUB_ENV
-          echo "PATH=$SDK_HOME/cmdline-tools/latest/bin:$SDK_HOME/platform-tools:$SDK_HOME/build-tools/34.0.0:$PATH" >> $GITHUB_ENV
+          # Set environment variables for all subsequent steps
+          echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
+          echo "PATH=$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/platform-tools:$SDK_ROOT/build-tools/34.0.0:$PATH" >> $GITHUB_ENV
 
       - name: Generate Procedural World
         run: |

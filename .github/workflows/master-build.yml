@@ -9,31 +9,31 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: ubuntu:22.04
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Install Dependencies
-        run: |
-          apt-get update
-          apt-get install -y openjdk-17-jdk blender unzip wget python3 git
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
 
-      - name: Setup Android SDK
+      - name: Install Blender
         run: |
-          export SDK_ROOT="$HOME/android-sdk"
-          mkdir -p $SDK_ROOT/cmdline-tools
-          wget https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -O cmdline.zip
-          unzip -q cmdline.zip -d $SDK_ROOT/cmdline-tools
-          mv $SDK_ROOT/cmdline-tools/cmdline-tools $SDK_ROOT/cmdline-tools/latest
-          rm cmdline.zip
+          sudo apt-get update
+          sudo apt-get install -y blender
+
+      - name: Configure Android SDK (Apt version)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y android-sdk-platform-tools android-sdk-build-tools
           
-          echo "yes" | $SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_ROOT --licenses
-          $SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK_ROOT "platform-tools" "platforms;android-34" "build-tools;34.0.0"
-          
-          echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
-          echo "PATH=$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/platform-tools:$SDK_ROOT/build-tools/34.0.0:$PATH" >> $GITHUB_ENV
+          echo "ANDROID_HOME=/usr/lib/android-sdk" >> $GITHUB_ENV
+          # We must find the actual path for build-tools as it can vary
+          BUILD_TOOLS_PATH=$(find /usr/lib/android-sdk/build-tools -maxdepth 1 -type d | head -n 1)
+          echo "PATH=$SDK_ROOT/platform-tools:$BUILD_TOOLS_PATH:$PATH" >> $GITHUB_ENV
+          echo "Using Build Tools: $BUILD_TOOLS_PATH"
 
       - name: Generate Procedural World
         run: |

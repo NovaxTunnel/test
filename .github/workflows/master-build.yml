@@ -26,23 +26,20 @@ jobs:
 
       - name: Configure Android SDK
         run: |
-          # Use the standard pre-installed path
-          export SDK_ROOT="/usr/local/lib/android/sdk"
+          sudo apt-get update
+          sudo apt-get install -y android-sdk-platform-tools android-sdk-build-tools
           
-          # Check if cmdline-tools exists, if not, we use the one in 'tools'
-          if [ -d "$SDK_ROOT/cmdline-tools/latest" ]; then
-            export SDK_BIN="$SDK_ROOT/cmdline-tools/latest/bin"
-          elif [ -d "$SDK_ROOT/tools/bin" ]; then
-            export SDK_BIN="$SDK_ROOT/tools/bin"
-          else
-            # Last resort: try to find it
+          export SDK_ROOT="/usr/lib/android-sdk"
+          
+          # Standard path for sdkmanager in apt-installed android-sdk
+          export SDK_BIN="$SDK_ROOT/tools/bin"
+          if [ ! -d "$SDK_BIN" ]; then
             export SDK_BIN=$(find $SDK_ROOT -name sdkmanager | head -n 1 | xargs dirname)
           fi
           
           echo "Using SDK Bin: $SDK_BIN"
           
-          # Verify it works and accept licenses
-          $SDK_BIN --version
+          # Accept licenses
           yes | $SDK_BIN --sdk_root=$SDK_ROOT --licenses
           
           # Set environment variables for all subsequent steps

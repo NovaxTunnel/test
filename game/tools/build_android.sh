@@ -37,6 +37,7 @@ python3 tools/patch_rocketbox_fbx.py "assets/characters/m2/m2.fbx" m004 m2
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_02/Export/Female_Adult_02.fbx" "assets/characters/f2/f2.fbx"
 python3 tools/patch_rocketbox_fbx.py "assets/characters/f2/f2.fbx" f002 f2
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_04/Export/Male_Adult_04.fbx" "assets/characters/m3/m3.fbx"
+fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_04/Textures/m006_opacity_color.tga" "assets/characters/m3/opacity_color.tga"
 python3 tools/patch_rocketbox_fbx.py "assets/characters/m3/m3.fbx" m006 m3
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_03/Export/Female_Adult_03.fbx" "assets/characters/f3/f3.fbx"
 python3 tools/patch_rocketbox_fbx.py "assets/characters/f3/f3.fbx" f003 f3
@@ -103,7 +104,7 @@ for source in \
     exit 1
   fi
   # Remove both the res:// prefix and the closing quote from path="res://...".
-  imported="$(sed -n 's/^path="res:\/\///; s/"$//p' "$metadata" | head -n 1)"
+  imported="$(grep '^path=' "$metadata" | head -n 1 | cut -d '"' -f 2 | sed 's#^res://##')"
   if [ -z "$imported" ] || [ ! -s "$imported" ]; then
     echo "Godot did not generate the imported resource for $source (expected: $imported)"
     exit 1

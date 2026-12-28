@@ -1,6 +1,6 @@
 name: Android build
 # Feature-branch validation for Mehrava safe expansion.
-# Includes right-hand phone attachment and the latest story/shop changes.
+# Includes elemental fantasy gadgets, upgraded 3D phone and vehicle handling tests.
 
 on:
   push:

@@ -24,6 +24,9 @@ var phone_handheld := false
 var phone_prop: Node3D
 var gadget_prop: Node3D
 var gadget_cooldown := 0.0
+var police_car: Node3D
+var police_active := false
+var police_speed := 13.5
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -370,6 +373,65 @@ func _refresh_gadget_prop() -> void:
 	gadget_prop.position = Vector3(0.32, 1.05, 0.15)
 	player.model.add_child(gadget_prop)
 
+func on_arcade_orb_hit(kind: String) -> void:
+	if kind == "warning":
+		hud.toast(tr("NPC_WARNING"))
+	elif kind == "down":
+		hud.toast(tr("NPC_DOWN"))
+
+func _dispatch_police() -> void:
+	if police_active or mode != "play":
+		return
+	police_active = true
+	police_car = Node3D.new()
+	police_car.name = "StylizedPoliceCar"
+	var model := CarModels.build(0, Color(0.045, 0.07, 0.12), true, false)
+	police_car.add_child(model)
+	for i in 2:
+		var lamp := MeshInstance3D.new()
+		var mesh := BoxMesh.new()
+		mesh.size = Vector3(0.28, 0.12, 0.22)
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(0.1, 0.35, 1.0) if i == 0 else Color(1.0, 0.08, 0.06)
+		mat.emission_enabled = true
+		mat.emission = mat.albedo_color
+		mat.emission_energy_multiplier = 2.5
+		mesh.material = mat
+		lamp.mesh = mesh
+		lamp.position = Vector3(-0.2 + float(i) * 0.4, 1.45, 0.0)
+		police_car.add_child(lamp)
+	add_child(police_car)
+	var target := focus_position()
+	police_car.global_position = target + Vector3(18.0, 0.0, 18.0)
+	hud.toast(tr("POLICE_DISPATCH"))
+
+func _arrest_player() -> void:
+	police_active = false
+	if is_instance_valid(police_car):
+		police_car.queue_free()
+	police_car = null
+	if in_car:
+		car.speed = 0.0
+		_set_in_car(false)
+	player.velocity = Vector3.ZERO
+	get_tree().paused = true
+	mode = "jail"
+	touch.set_enabled(false)
+	menus.open("jail")
+
+func release_from_jail() -> void:
+	get_tree().paused = false
+	mode = "play"
+	player.global_position = City.START_POS
+	player.velocity = Vector3.ZERO
+	player.visible = true
+	camera.target = player
+	camera.car_mode = false
+	camera.snap()
+	menus.close()
+	touch.set_enabled(true)
+	hud.toast(tr("JAIL_RELEASE"))
+
 func switch_gadget() -> void:
 	var owned: Array = G.state.get("gear", [])
 	var available: Array = ["fire_orb", "water_blaster"].filter(func(id): return id in owned)
@@ -394,6 +456,7 @@ func fire_gadget() -> void:
 	if dir.length() < 0.1:
 		dir = -player.global_transform.basis.z
 	var orb := ArcadeOrb.new()
+	orb.game_world = self
 	orb.setup(dir, 19.0 if fire else 34.0, Color(1.0, 0.19, 0.025) if fire else Color(0.02, 0.72, 1.0), 0.25 if fire else 0.13)
 	add_child(orb)
 	orb.global_position = player.global_position + Vector3(0, 1.28, 0) + dir * 0.58
@@ -640,6 +703,20 @@ func _process(delta: float) -> void:
 	peds.threat = car.global_position if in_car and absf(car.speed) > 4.0 else null
 	if get_tree().paused:
 		return
+	if peds.consume_police_call():
+		_dispatch_police()
+	if police_active and is_instance_valid(police_car):
+		var chase_target := focus_position()
+		var chase_dir := chase_target - police_car.global_position
+		chase_dir.y = 0.0
+		var chase_distance := chase_dir.length()
+		if chase_distance < 3.2:
+			_arrest_player()
+			return
+		if chase_distance > 0.1:
+			var desired_yaw := atan2(chase_dir.x, chase_dir.z)
+			police_car.rotation.y = lerp_angle(police_car.rotation.y, desired_yaw, minf(1.0, delta * 3.2))
+			police_car.global_position += chase_dir.normalized() * minf(police_speed * delta, chase_distance - 2.6)
 	_cooldown = maxf(0.0, _cooldown - delta)
 	gadget_cooldown = maxf(0.0, gadget_cooldown - delta)
 	var move := touch.stick

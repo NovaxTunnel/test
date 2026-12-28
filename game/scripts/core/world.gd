@@ -22,6 +22,8 @@ var _autosave := 90.0
 var _cooldown := 0.0
 var phone_handheld := false
 var phone_prop: Node3D
+var gadget_prop: Node3D
+var gadget_cooldown := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -122,6 +124,7 @@ func _start() -> void:
 	car.set_paint(int(s.paint))
 	_set_in_car(false)
 	player.global_position = pos
+	_refresh_gadget_prop()
 	player.yaw = PI / 2.0 if s.pos.size() < 3 else float(s.yaw)
 	player.velocity = Vector3.ZERO
 	if s.get("in_car", false):
@@ -181,6 +184,7 @@ func open_phone() -> void:
 func resume() -> void:
 	phone_handheld = false
 	_refresh_phone_prop()
+	_refresh_gadget_prop()
 	menus.close()
 	get_tree().paused = false
 	mode = "play"
@@ -249,6 +253,96 @@ func _refresh_phone_prop() -> void:
 	phone_prop.position = Vector3(0.36, 1.08, 0.18) if not in_car else Vector3(0.38, 0.92, 0.25)
 	phone_prop.rotation = Vector3(deg_to_rad(-12), deg_to_rad(8), deg_to_rad(-12))
 	holder.add_child(phone_prop)
+
+
+func _refresh_gadget_prop() -> void:
+	if is_instance_valid(gadget_prop):
+		gadget_prop.queue_free()
+		gadget_prop = null
+	if in_car or not player.visible:
+		return
+	var owned: Array = G.state.get("gear", [])
+	var selected := str(G.state.get("selected_gadget", "fire_orb"))
+	if selected not in ["fire_orb", "water_blaster"] or selected not in owned:
+		return
+	var fire := selected == "fire_orb"
+	var tint := Color(1.0, 0.19, 0.025) if fire else Color(0.02, 0.72, 1.0)
+	gadget_prop = Node3D.new()
+	gadget_prop.name = "FantasyElementalBlaster"
+	var body := MeshInstance3D.new()
+	var shell := BoxMesh.new()
+	shell.size = Vector3(0.105, 0.105, 0.27)
+	var shell_mat := StandardMaterial3D.new()
+	shell_mat.albedo_color = Color(0.12, 0.15, 0.2) if fire else Color(0.055, 0.19, 0.25)
+	shell_mat.metallic = 0.55
+	shell_mat.roughness = 0.24
+	shell.material = shell_mat
+	body.mesh = shell
+	gadget_prop.add_child(body)
+	var core := MeshInstance3D.new()
+	var crystal := SphereMesh.new()
+	crystal.radius = 0.052
+	crystal.height = 0.104
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = tint
+	glow.emission_enabled = true
+	glow.emission = tint
+	glow.emission_energy_multiplier = 2.4
+	crystal.material = glow
+	core.mesh = crystal
+	core.position = Vector3(0, 0.07, -0.035)
+	gadget_prop.add_child(core)
+	var muzzle := MeshInstance3D.new()
+	var tube := CylinderMesh.new()
+	tube.top_radius = 0.045
+	tube.bottom_radius = 0.065
+	tube.height = 0.16
+	tube.material = glow
+	muzzle.mesh = tube
+	muzzle.rotation.x = PI / 2.0
+	muzzle.position.z = -0.19
+	gadget_prop.add_child(muzzle)
+	var grip := MeshInstance3D.new()
+	var grip_mesh := BoxMesh.new()
+	grip_mesh.size = Vector3(0.07, 0.15, 0.075)
+	grip_mesh.material = shell_mat
+	grip.mesh = grip_mesh
+	grip.position = Vector3(0, -0.105, 0.065)
+	grip.rotation.x = deg_to_rad(-12)
+	gadget_prop.add_child(grip)
+	if player.model.attach_to_right_hand(gadget_prop):
+		return
+	gadget_prop.position = Vector3(0.32, 1.05, 0.15)
+	player.model.add_child(gadget_prop)
+
+func switch_gadget() -> void:
+	var owned: Array = G.state.get("gear", [])
+	var available: Array = ["fire_orb", "water_blaster"].filter(func(id): return id in owned)
+	if available.is_empty():
+		G.say("GADGET_NONE")
+		return
+	var current := str(G.state.get("selected_gadget", "fire_orb"))
+	var index := available.find(current)
+	G.state.selected_gadget = available[(index + 1) % available.size()]
+	_refresh_gadget_prop()
+	G.say("GADGET_SELECTED_FIRE" if G.state.selected_gadget == "fire_orb" else "GADGET_SELECTED_WATER")
+
+func fire_gadget() -> void:
+	if mode != "play" or in_car or gadget_cooldown > 0.0:
+		return
+	var selected := str(G.state.get("selected_gadget", "fire_orb"))
+	if selected not in G.state.get("gear", []):
+		G.say("GADGET_NONE")
+		return
+	var fire := selected == "fire_orb"
+	var dir := -camera.global_transform.basis.z
+	if dir.length() < 0.1:
+		dir = -player.global_transform.basis.z
+	var orb := ArcadeOrb.new()
+	orb.setup(dir, 19.0 if fire else 34.0, Color(1.0, 0.19, 0.025) if fire else Color(0.02, 0.72, 1.0), 0.25 if fire else 0.13)
+	add_child(orb)
+	orb.global_position = player.global_position + Vector3(0, 1.28, 0) + dir * 0.58
+	gadget_cooldown = 0.72 if fire else 0.28
 
 # ------------------------------------------------------------------ vehicle
 func can_enter() -> bool:
@@ -428,6 +522,11 @@ func _on_button(id: String) -> void:
 	match id:
 		"pause": pause()
 		"phone": open_phone()
+		"shoot": fire_gadget()
+		"switch": switch_gadget()
+		"camera":
+			camera.yaw = (car.yaw if in_car else player.yaw) + PI
+			camera.snap()
 		"jump": player.jump()
 		"sit": player.toggle_sit()
 		"interact": interact()
@@ -449,6 +548,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			exit_car()
 		else:
 			enter_car()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F:
+		fire_gadget()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_G:
+		switch_gadget()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
+		camera.yaw = (car.yaw if in_car else player.yaw) + PI
+		camera.snap()
 	elif event.is_action_pressed("ui_cancel"):
 		if mode == "play":
 			pause()
@@ -480,6 +586,7 @@ func _process(delta: float) -> void:
 	if get_tree().paused:
 		return
 	_cooldown = maxf(0.0, _cooldown - delta)
+	gadget_cooldown = maxf(0.0, gadget_cooldown - delta)
 	var move := touch.stick
 	var key := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	if key.length() > 0.1:
@@ -492,7 +599,7 @@ func _process(delta: float) -> void:
 			car.handbrake = touch.held("handbrake") or Input.is_action_pressed("handbrake")
 		else:
 			player.input = move
-			player.sprint = Input.is_action_pressed("sprint")
+			player.sprint = Input.is_action_pressed("sprint") or touch.held("sprint")
 			player.camera_yaw = camera.yaw
 	missions.update(delta, focus_position(), in_car)
 	_scan_interactions()

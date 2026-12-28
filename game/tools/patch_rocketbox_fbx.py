@@ -1,31 +1,19 @@
 #!/usr/bin/env python3
 """Rewrite Rocketbox FBX external texture paths to this project's textures.
 
-The FBX files contain legacy paths outside the Godot project root. Keep each
-replacement byte-for-byte the same length so binary FBX offsets remain valid.
+Rocketbox FBX exports may store path strings as ASCII or UTF-16LE. Replacements
+preserve the encoded string length so binary FBX offsets remain valid.
 """
 from pathlib import Path
-import re
 import sys
 
 if len(sys.argv) != 4:
-    raise SystemExit("usage: patch_rocketbox_fbx.py <fbx-path> <expected-avatar-id> <project-character-folder>")
+    raise SystemExit("usage: patch_rocketbox_fbx.py <fbx-path> <avatar-id> <project-character-folder>")
 
 fbx_path = Path(sys.argv[1])
-expected_avatar_id = sys.argv[2]
+avatar_id = sys.argv[2]
 character_folder = sys.argv[3]
 data = fbx_path.read_bytes()
-
-avatar_ids = set(re.findall(
-    rb"(?:\.\./){1,4}temp/Humans/with_opacity_version/([^/\x00]+)/textures/",
-    data,
-))
-if not avatar_ids:
-    print(f"{fbx_path}: no legacy external texture paths; keeping source materials")
-    raise SystemExit(0)
-if expected_avatar_id.encode() not in avatar_ids:
-    found = ", ".join(sorted(x.decode(errors="replace") for x in avatar_ids))
-    raise SystemExit(f"{fbx_path}: expected avatar ID {expected_avatar_id}, found {found}")
 
 texture_map = {
     "body_color": "body_color.jpg",
@@ -38,35 +26,57 @@ texture_map = {
 }
 
 replaced = 0
-for source_name, target_name in texture_map.items():
-    pattern = re.compile(
-        rb"((?:\.\./){1,4}temp/Humans/with_opacity_version/"
-        + re.escape(expected_avatar_id.encode())
-        + rb"/textures/[^/\x00]*_"
-        + source_name.encode()
-        + rb"\.(?:tga|png|jpg|jpeg))"
+for encoding in ("ascii", "utf-16le"):
+    working = data
+    encoding_replaced = 0
+
+    for source_name, target_name in texture_map.items():
+        found = False
+        for extension in ("tga", "png", "jpg", "jpeg"):
+            old_text = (
+                f"../../temp/Humans/with_opacity_version/{avatar_id}/textures/"
+                f"{avatar_id}_{source_name}.{extension}"
+            )
+            old = old_text.encode(encoding)
+            if old not in working:
+                continue
+
+            new_text = f"assets/characters/{character_folder}/{target_name}"
+            new = new_text.encode(encoding)
+            padding = len(old) - len(new)
+            if padding < 0:
+                raise SystemExit(f"Replacement path is longer than source path: {new_text}")
+
+            while padding >= 2 * len("/./"):
+                new = new.replace("/".encode(encoding), "/./".encode(encoding), 1)
+                padding -= 2 * len("/./")
+            if padding:
+                new = new.replace("/".encode(encoding), "//".encode(encoding), 1)
+
+            if len(new) != len(old):
+                raise SystemExit("Internal error: replacement path length changed")
+
+            working = working.replace(old, new)
+            encoding_replaced += 1
+            found = True
+            break
+
+        if not found:
+            # Try the next encoding before deciding this texture is missing.
+            continue
+
+    if encoding_replaced:
+        data = working
+        replaced = encoding_replaced
+        break
+
+if not replaced:
+    raise SystemExit(
+        f"{fbx_path}: no external texture paths for {avatar_id} found in ASCII or UTF-16LE"
     )
-    matches = [m.group(1) for m in pattern.finditer(data)]
-    if not matches:
-        raise SystemExit(f"{fbx_path}: no source reference found for {source_name}")
 
-    new = f"assets/characters/{character_folder}/{target_name}".encode()
-    for old in set(matches):
-        if len(new) > len(old):
-            raise SystemExit(f"Replacement path is longer than source path: {new.decode()}")
-
-        replacement = new
-        padding = len(old) - len(replacement)
-        while padding >= 2:
-            replacement = replacement.replace(b"/", b"/./", 1)
-            padding -= 2
-        if padding:
-            replacement = replacement.replace(b"/", b"//", 1)
-
-        if len(replacement) != len(old):
-            raise SystemExit("Internal error: replacement path length changed")
-        data = data.replace(old, replacement)
-        replaced += 1
+if replaced < 7:
+    raise SystemExit(f"{fbx_path}: only {replaced}/7 expected texture references were patched")
 
 fbx_path.write_bytes(data)
-print(f"Patched {fbx_path}: {replaced} texture references for {expected_avatar_id}")
+print(f"Patched {fbx_path}: {replaced} texture references for {avatar_id}")

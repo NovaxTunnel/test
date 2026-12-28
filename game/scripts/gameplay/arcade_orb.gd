@@ -8,7 +8,7 @@ var lifetime := 2.2
 var tint := Color(1.0, 0.25, 0.04)
 var radius := 0.16
 var _age := 0.0
-var game_world: Node
+var game_world: Variant
 
 func setup(dir: Vector3, velocity: float, color: Color, size: float) -> void:
 	direction = dir.normalized()

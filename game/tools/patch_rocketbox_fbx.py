@@ -47,9 +47,10 @@ for encoding in ("ascii", "utf-16le"):
             if padding < 0:
                 raise SystemExit(f"Replacement path is longer than source path: {new_text}")
 
-            while padding >= 2 * len("/./"):
+            pad_unit = len("/./".encode(encoding)) - len("/".encode(encoding))
+            while padding >= pad_unit:
                 new = new.replace("/".encode(encoding), "/./".encode(encoding), 1)
-                padding -= 2 * len("/./")
+                padding -= pad_unit
             if padding:
                 new = new.replace("/".encode(encoding), "//".encode(encoding), 1)
 

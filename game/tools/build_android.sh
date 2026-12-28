@@ -42,7 +42,7 @@ EOF
 echo "== Importing resources (Godot editor import pass)"
 # --import must run through the editor with an explicit project path. A plain
 # --headless --import can start without completing the project's asset import.
-"$GODOT" --headless --editor --path "$PWD" --import --quit 2>&1 | tee "$WORK/import.log"
+"$GODOT" --headless --editor --path "$PWD" --import 2>&1 | tee "$WORK/import.log"
 
 # Godot may log "Cannot open file" during the initial filesystem scan before it
 # has created the imported cache. Validate the post-import outputs instead of

@@ -24,7 +24,7 @@ texture_map = {
     "head_color": "head_color.jpg",
     "head_specular": "head_color.jpg",
     "head_normal": "head_normal.png",
-    "opacity_color": "opacity_color.png",
+    "opacity_color": "opacity_color.tga" if character_folder == "m3" else "opacity_color.png",
 }
 
 replaced = set()

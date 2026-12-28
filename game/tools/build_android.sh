@@ -146,3 +146,16 @@ grep -q "lib/arm64-v8a/libgodot_android.so" "$WORK/list.txt"
 grep -q "strings.fa.translation" "$WORK/list.txt"
 ls -lh build/mehrava.apk
 sha256sum build/mehrava.apk | tee build/mehrava.apk.sha256
+
+# Export the current complete pack as the rolling base for the next release.
+# When a previous base exists, export only changed resources as the user-facing patch.
+echo "== Exporting the rolling resource-pack base"
+"$GODOT" --headless --path "$PWD" --export-pack "Android" build/mehrava-base.pck 2>&1 | tee "$WORK/pack-base.log"
+test -s build/mehrava-base.pck || { echo "Base PCK was not generated"; exit 1; }
+
+if [ -s build/previous-base.pck ]; then
+  echo "== Exporting incremental resource patch"
+  "$GODOT" --headless --path "$PWD" --export-patch "Android" build/mehrava-update.pck --patches "$PWD/build/previous-base.pck" 2>&1 | tee "$WORK/pack-patch.log"
+  test -s build/mehrava-update.pck || { echo "Incremental PCK patch was not generated"; exit 1; }
+  sha256sum build/mehrava-update.pck | tee build/mehrava-update.pck.sha256
+fi

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Rewrite Rocketbox FBX external texture paths to this project's textures.
+"""Rewrite Rocketbox FBX texture references to sibling texture files.
 
-The FBX files contain legacy Windows absolute and relative paths. Replacements
-preserve each encoded string length so binary FBX offsets remain valid.
+Godot resolves FBX texture paths relative to the FBX file's directory. Keep
+each replacement byte-for-byte the original length so FBX binary offsets stay
+valid, while using harmless ./ path components for padding.
 """
 from pathlib import Path
 import re
@@ -13,7 +14,7 @@ if len(sys.argv) != 4:
 
 fbx_path = Path(sys.argv[1])
 avatar_id = sys.argv[2]
-character_folder = sys.argv[3]
+character_folder = sys.argv[3]  # Retained for the existing build script interface.
 data = fbx_path.read_bytes()
 
 texture_map = {
@@ -28,8 +29,6 @@ texture_map = {
 
 replaced = set()
 for source_name, target_name in texture_map.items():
-    # Match D:\temp\..., ..\..\..\temp\..., ../../temp/... and
-    # their optional res:// prefixes without assuming a fixed parent depth.
     old_pattern = (
         rb"(?:res://)?(?:[A-Za-z]:[\\/])?(?:\.\.[\\/])*temp[\\/]+Humans[\\/]+"
         rb"with_opacity_version[\\/]+"
@@ -43,19 +42,22 @@ for source_name, target_name in texture_map.items():
     if not matches:
         continue
 
-    new_text = f"assets/characters/{character_folder}/{target_name}"
+    # The source FBX sits beside body_color.jpg, head_color.jpg, etc.
+    # A full res://assets/... path is incorrectly prefixed by Godot's FBX
+    # importer with the FBX directory, producing duplicated path segments.
     for match in reversed(matches):
         old = match.group(0)
-        new = new_text.encode("ascii")
+        new = target_name.encode("ascii")
         padding = len(old) - len(new)
         if padding < 0:
-            raise SystemExit(f"Replacement path is longer than source path: {new_text}")
+            raise SystemExit(f"Replacement filename is longer than source path: {target_name}")
 
-        while padding >= 2:
-            new = new.replace(b"/", b"/./", 1)
+        if padding % 2:
+            new = b".//" + new
+            padding -= 3
+        while padding:
+            new = b"./" + new
             padding -= 2
-        if padding:
-            new = new.replace(b"/", b"//", 1)
 
         if len(new) != len(old):
             raise SystemExit("Internal error: replacement path length changed")
@@ -68,4 +70,4 @@ if len(replaced) != 7:
     raise SystemExit(f"{fbx_path}: failed to patch all texture references; missing: {missing}")
 
 fbx_path.write_bytes(data)
-print(f"Patched {fbx_path}: {len(replaced)} texture maps for {avatar_id}")
+print(f"Patched {fbx_path}: {len(replaced)} texture maps for {avatar_id} ({character_folder})")

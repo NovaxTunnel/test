@@ -1,4 +1,5 @@
 name: Android build
+# Feature-branch validation for Mehrava safe expansion.
 
 on:
   push:

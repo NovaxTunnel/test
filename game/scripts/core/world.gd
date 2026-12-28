@@ -244,6 +244,8 @@ func _refresh_phone_prop() -> void:
 	screen.mesh = glass
 	screen.position.z = 0.015
 	phone_prop.add_child(screen)
+	if not in_car and player.model.attach_to_right_hand(phone_prop):
+		return
 	phone_prop.position = Vector3(0.36, 1.08, 0.18) if not in_car else Vector3(0.38, 0.92, 0.25)
 	phone_prop.rotation = Vector3(deg_to_rad(-12), deg_to_rad(8), deg_to_rad(-12))
 	holder.add_child(phone_prop)

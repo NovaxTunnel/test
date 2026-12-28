@@ -44,6 +44,7 @@ func _ready() -> void:
 	await _test_driving()
 	await _test_save_load()
 	await _test_menus_in_game()
+	await _test_police_system()
 	await _test_systems()
 	await _test_full_story()
 	print("RESULT: %d passed, %d failed" % [passed, failures])
@@ -240,6 +241,22 @@ func _test_menus_in_game() -> void:
 	get_viewport().push_input(t, true)
 	await frames(2)
 	check(world.touch.stick == Vector2.ZERO, "joystick release")
+
+func _test_police_system() -> void:
+	var ped = world.peds.nearest(world.player.global_position, 200.0)
+	if ped == null:
+		world.peds._respawn(world.peds.peds[0], true)
+		ped = world.peds.peds[0]
+	var hit_pos: Vector3 = ped.node.global_position
+	check(world.peds.hit_pedestrian(hit_pos) == "warning", "first fantasy orb hit starts a delayed NPC report")
+	check(world.peds.hit_pedestrian(hit_pos) == "down", "second quick hit interrupts the report and triggers a cartoon knockdown")
+	check(float(ped.down_timer) > 0.0 and float(ped.report_timer) == 0.0, "NPC is briefly down and cannot complete the call")
+	world._dispatch_police()
+	check(world.police_active and is_instance_valid(world.police_car), "police pursuit vehicle spawns")
+	world._arrest_player()
+	check(world.mode == "jail" and world.menus.screen == "jail", "police arrest opens the jail screen")
+	world.release_from_jail()
+	check(world.mode == "play" and not get_tree().paused, "player can return from jail")
 
 func _test_systems() -> void:
 	world.streamer.update_focus(Vector3.ZERO, true)

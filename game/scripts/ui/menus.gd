@@ -195,21 +195,22 @@ func _phone(tab: String) -> void:
 	for c in content.get_children():
 		if c is CenterContainer:
 			c.queue_free()
-	var v := _center(1040)
-	var mode_button := UI.button("📱 " + ("حالت فعلی گوشی" if world.phone_handheld else "گوشی در دست کاراکتر"), func():
+	var phone_width := 440.0 if world.phone_handheld else 1040.0
+	var v := _center(phone_width)
+	var mode_button := UI.button("📱 " + ("بازگشت به حالت معمولی" if world.phone_handheld else "گوشی در دست کاراکتر"), func():
 		world.toggle_phone_handheld()
-		_phone(tab), Vector2(460, 48))
+		_phone(tab), Vector2(400 if world.phone_handheld else 460, 48))
 	v.add_child(mode_button)
 	var tabs := HBoxContainer.new()
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
 	for t in ["PHONE_MAP", "PHONE_MISSIONS", "PHONE_MESSAGES", "PHONE_CARS", "PHONE_ACH"]:
-		var b := UI.button(tr(t), func(): _phone(t), Vector2(176, 52))
+		var b := UI.button(tr(t), func(): _phone(t), Vector2(82 if world.phone_handheld else 176, 52))
 		if t == tab:
 			b.add_theme_stylebox_override("normal", UI.box(Color(0.08, 0.5, 0.5), 16, UI.GOLD, 2, 10))
 		tabs.add_child(b)
 	v.add_child(tabs)
 	var body := VBoxContainer.new()
-	body.custom_minimum_size = Vector2(1040, 500)
+	body.custom_minimum_size = Vector2(phone_width, 500)
 	body.add_theme_constant_override("separation", 8)
 	v.add_child(body)
 	match tab:
@@ -218,7 +219,7 @@ func _phone(tab: String) -> void:
 			var map := Minimap.new()
 			map.world = world
 			map.full = true
-			map.custom_minimum_size = Vector2(460, 460)
+			map.custom_minimum_size = Vector2(360 if world.phone_handheld else 460, 360 if world.phone_handheld else 460)
 			map.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 			body.add_child(map)
 		"PHONE_MISSIONS":
@@ -257,5 +258,5 @@ func _line(parent: Control, text: String, size_: int, color := Color.WHITE) -> v
 	var l := UI.label(text, size_, color, "Regular", HORIZONTAL_ALIGNMENT_LEFT)
 	l.text_direction = Control.TEXT_DIRECTION_RTL
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = 1040
+	l.custom_minimum_size.x = 420 if world.phone_handheld else 1040
 	parent.add_child(l)

@@ -9,7 +9,45 @@ cd "$(dirname "$0")/.."
 : "${JAVA_HOME:?set JAVA_HOME}"
 
 WORK="$(mktemp -d)"
-trap 'rm -rf "$WORK"' EXIT
+if [ -e tmp_anim ]; then
+  echo "Refusing to overwrite existing tmp_anim directory."
+  exit 1
+fi
+mkdir -p tmp_anim
+trap 'rm -rf "$WORK" "$PWD/tmp_anim"' EXIT
+
+# The source repository intentionally keeps large third-party binary assets out
+# of Git. Fetch the exact, licensed upstream files for reproducible CI builds.
+ROCKETBOX="https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master"
+GLTF_ASSETS="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main"
+
+fetch_asset() {
+  local url="$1" destination="$2"
+  mkdir -p "$(dirname "$destination")"
+  curl --fail --location --retry 3 --retry-delay 2 --silent --show-error "$url" -o "$destination"
+  test -s "$destination" || { echo "Downloaded asset is empty: $destination"; exit 1; }
+}
+
+echo "== Restoring licensed source assets"
+fetch_asset "$GLTF_ASSETS/Models/CarConcept/glTF-Binary/CarConcept.glb" "assets/vehicles/concept/CarConcept.glb"
+
+fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_02/Export/Male_Adult_02.fbx" "assets/characters/m1/m1.fbx"
+fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_01/Export/Female_Adult_01.fbx" "assets/characters/f1/f1.fbx"
+fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_03/Export/Male_Adult_03.fbx" "assets/characters/m2/m2.fbx"
+fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_02/Export/Female_Adult_02.fbx" "assets/characters/f2/f2.fbx"
+fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_04/Export/Male_Adult_04.fbx" "assets/characters/m3/m3.fbx"
+fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_03/Export/Female_Adult_03.fbx" "assets/characters/f3/f3.fbx"
+
+for clip in m_idle_neutral_01 f_idle_neutral_01 m_gestic_talk_neutral_01 f_gestic_talk_neutral_01; do
+  fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_static/${clip}.max.fbx" "tmp_anim/${clip%%_*}_${clip#*_}.fbx"
+done
+fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral.max.fbx" "tmp_anim/m_walk.fbx"
+fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/m_run_neutral.max.fbx" "tmp_anim/m_run.fbx"
+fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral.max.fbx" "tmp_anim/f_walk.fbx"
+fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/f_run_neutral.max.fbx" "tmp_anim/f_run.fbx"
+
+python3 tools/sanitize_car.py
+
 
 keygen() { # path alias password
   "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$1" -alias "$2" -storepass "$3" -keypass "$3" \

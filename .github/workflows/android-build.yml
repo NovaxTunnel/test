@@ -50,9 +50,6 @@ jobs:
           unzip -q -j "$templates" templates/android_release.apk templates/android_debug.apk templates/version.txt -d "$dest"
           echo "GODOT=$PWD/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
 
-      - name: Install asset processing dependency
-        run: python3 -m pip install --user Pillow
-
       - name: Import, test, export and verify APK
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

@@ -19,7 +19,6 @@ trap 'rm -rf "$WORK" "$PWD/tmp_anim"' EXIT
 # The source repository intentionally keeps large third-party binary assets out
 # of Git. Fetch the exact, licensed upstream files for reproducible CI builds.
 ROCKETBOX="https://cdn.jsdelivr.net/gh/microsoft/Microsoft-Rocketbox@0943055db6ec570bcef9f2c8b41c9e5467c808f9"
-GLTF_ASSETS="https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@6927e3f720516e33929f0361d564a2c075f4b3d2"
 
 fetch_asset() {
   local url="$1" destination="$2"
@@ -29,8 +28,6 @@ fetch_asset() {
 }
 
 echo "== Restoring licensed source assets"
-fetch_asset "$GLTF_ASSETS/Models/CarConcept/glTF-Binary/CarConcept.glb" "assets/vehicles/concept/CarConcept.glb"
-
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_02/Export/Male_Adult_02.fbx" "assets/characters/m1/m1.fbx"
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_01/Export/Female_Adult_01.fbx" "assets/characters/f1/f1.fbx"
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_03/Export/Male_Adult_03.fbx" "assets/characters/m2/m2.fbx"
@@ -47,7 +44,6 @@ fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/m_run_ne
 fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral.max.fbx" "tmp_anim/f_walk.fbx"
 fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/f_run_neutral.max.fbx" "tmp_anim/f_run.fbx"
 
-python3 tools/sanitize_car.py
 
 
 keygen() { # path alias password
@@ -91,7 +87,6 @@ test -s assets/characters/anims.res || { echo "Animation library was not generat
 # has created the imported cache. Validate the post-import outputs instead of
 # treating those first-scan notices as final failures.
 for source in \
-  "assets/vehicles/concept/CarConcept.glb" \
   "assets/characters/m1/m1.fbx" \
   "assets/characters/f1/f1.fbx" \
   "assets/characters/m2/m2.fbx" \

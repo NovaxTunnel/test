@@ -248,6 +248,56 @@ func _refresh_phone_prop() -> void:
 	screen.mesh = glass
 	screen.position.z = 0.015
 	phone_prop.add_child(screen)
+	# Tiny app tiles make the phone read as a real 3D smart device at gameplay distance.
+	var app_colors := [Color(0.08, 0.72, 0.78), Color(0.36, 0.48, 0.96), Color(0.88, 0.42, 0.16), Color(0.28, 0.72, 0.42)]
+	for i in app_colors.size():
+		var tile := MeshInstance3D.new()
+		var tile_mesh := BoxMesh.new()
+		tile_mesh.size = Vector3(0.036, 0.036, 0.002)
+		var tile_mat := StandardMaterial3D.new()
+		tile_mat.albedo_color = app_colors[i]
+		tile_mat.emission_enabled = true
+		tile_mat.emission = app_colors[i] * 0.32
+		tile_mesh.material = tile_mat
+		tile.mesh = tile_mesh
+		tile.position = Vector3(-0.035 + float(i % 2) * 0.07, 0.035 - float(i / 2) * 0.07, 0.018)
+		phone_prop.add_child(tile)
+	var speaker := MeshInstance3D.new()
+	var speaker_mesh := BoxMesh.new()
+	speaker_mesh.size = Vector3(0.035, 0.003, 0.002)
+	speaker_mesh.material = shell_mat
+	speaker.mesh = speaker_mesh
+	speaker.position = Vector3(0, 0.125, 0.018)
+	phone_prop.add_child(speaker)
+	var camera_dot := MeshInstance3D.new()
+	var lens := SphereMesh.new()
+	lens.radius = 0.004
+	lens.height = 0.008
+	var lens_mat := StandardMaterial3D.new()
+	lens_mat.albedo_color = Color(0.01, 0.02, 0.03)
+	lens.material = lens_mat
+	camera_dot.mesh = lens
+	camera_dot.position = Vector3(0.04, 0.125, 0.018)
+	phone_prop.add_child(camera_dot)
+	var camera_bump := MeshInstance3D.new()
+	var bump_mesh := BoxMesh.new()
+	bump_mesh.size = Vector3(0.052, 0.052, 0.008)
+	bump_mesh.material = shell_mat
+	camera_bump.mesh = bump_mesh
+	camera_bump.position = Vector3(-0.045, 0.105, -0.017)
+	phone_prop.add_child(camera_bump)
+	for i in 3:
+		var rear_lens := MeshInstance3D.new()
+		var rear_sphere := SphereMesh.new()
+		rear_sphere.radius = 0.012
+		rear_sphere.height = 0.024
+		var rear_mat := StandardMaterial3D.new()
+		rear_mat.albedo_color = Color(0.02, 0.04, 0.08)
+		rear_mat.metallic = 0.8
+		rear_sphere.material = rear_mat
+		rear_lens.mesh = rear_sphere
+		rear_lens.position = Vector3(-0.06 + float(i % 2) * 0.025, 0.12 - float(i / 2) * 0.025, -0.022)
+		phone_prop.add_child(rear_lens)
 	if not in_car and player.model.attach_to_right_hand(phone_prop):
 		return
 	phone_prop.position = Vector3(0.36, 1.08, 0.18) if not in_car else Vector3(0.38, 0.92, 0.25)

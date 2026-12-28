@@ -39,12 +39,36 @@ export/android/debug_keystore_user = "androiddebugkey"
 export/android/debug_keystore_pass = "android"
 EOF
 
-echo "== Importing resources"
-"$GODOT" --headless --import >"$WORK/import1.log" 2>&1 || true
-"$GODOT" --headless --import 2>&1 | tee "$WORK/import2.log" | tail -n 5
+echo "== Importing resources (Godot editor import pass)"
+# --import must run through the editor with an explicit project path. A plain
+# --headless --import can start without completing the project's asset import.
+"$GODOT" --headless --editor --path "$PWD" --import --quit 2>&1 | tee "$WORK/import.log"
+if grep -qE "ERROR: (Cannot open file|Failed loading resource)|SCRIPT ERROR|Parse Error" "$WORK/import.log"; then
+  echo "Godot reported errors while importing project resources."
+  exit 1
+fi
+
+# Confirm the large 3D source assets were actually converted before starting tests.
+for source in \
+  "assets/vehicles/concept/CarConcept.glb" \
+  "assets/characters/m1/m1.fbx" \
+  "assets/characters/f1/f1.fbx" \
+  "assets/characters/m2/m2.fbx" \
+  "assets/characters/f2/f2.fbx" \
+  "assets/characters/m3/m3.fbx" \
+  "assets/characters/f3/f3.fbx"; do
+  if [ ! -f "$source.import" ]; then
+    echo "Missing Godot import metadata: $source.import"
+    exit 1
+  fi
+done
+if [ ! -d ".godot/imported" ] || ! find ".godot/imported" -type f -print -quit | grep -q .; then
+  echo "Godot import pass produced no imported resources."
+  exit 1
+fi
 
 echo "== Validating scripts and scenes (gameplay test suite)"
-timeout 900 "$GODOT" --headless --fixed-fps 60 tests/test_runner.tscn 2>&1 | tee "$WORK/test.log"
+timeout 900 "$GODOT" --headless --path "$PWD" --fixed-fps 60 tests/test_runner.tscn 2>&1 | tee "$WORK/test.log"
 if grep -qE "SCRIPT ERROR|Parse Error|SHADER ERROR" "$WORK/test.log"; then
   echo "Script or shader errors found"; exit 1
 fi
@@ -53,7 +77,7 @@ grep -q "0 failed" "$WORK/test.log" || { echo "Tests did not finish cleanly"; ex
 echo "== Exporting release APK"
 mkdir -p build
 rm -f build/mehrava.apk
-"$GODOT" --headless --export-release "Android" build/mehrava.apk 2>&1 | tee "$WORK/export.log"
+"$GODOT" --headless --path "$PWD" --export-release "Android" build/mehrava.apk 2>&1 | tee "$WORK/export.log"
 
 echo "== Verifying APK"
 test -s build/mehrava.apk || { echo "APK was not generated"; exit 1; }

@@ -37,8 +37,6 @@ const MISSIONS := [
 		{"type": "goto", "obj": "M6_O1", "pos": Vector3(396, 0, 485), "radius": 8.0, "lines": [["NAME_ARASH", "DL_M6_1"], ["NAME_ARASH", "DL_M6_2"]]},
 		{"type": "talk", "obj": "M6_O2", "npc": "nasrin", "lines": [["NAME_NASRIN", "DL_M6_3"], ["NAME_ARASH", "DL_M6_4"]]},
 	]},
-
-	,
 	{"id": "M7", "reward": 420000, "steps": [
 		{"type": "talk", "obj": "M7_O1", "npc": "kaveh", "lines": [["NAME_KAVEH", "DL_M7_1"], ["NAME_ARASH", "DL_M7_2"]]},
 		{"type": "deliver", "obj": "M7_O2", "points": DELIVERIES, "time": 210.0},

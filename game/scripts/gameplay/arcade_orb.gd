@@ -36,7 +36,7 @@ func _ready() -> void:
 	halo.omni_range = 2.2
 	add_child(halo)
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	_age += delta
 	if _age >= lifetime:
 		queue_free()

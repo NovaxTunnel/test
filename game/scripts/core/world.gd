@@ -273,13 +273,15 @@ func enter_car() -> void:
 		var vehicle := traffic.take_vehicle(player.global_position, 3.8)
 		if vehicle.is_empty():
 			return
+		traffic.set_count(int(G.preset().traffic))
 		car.active = false
 		var borrowed := PlayerCar.new()
 		add_child(borrowed)
 		borrowed.configure_vehicle(int(vehicle.type), vehicle.color)
 		borrowed.place(vehicle.position, float(vehicle.yaw))
 		car = borrowed
-	player.sitting = false
+	if player.sitting:
+		player.toggle_sit()
 	_set_in_car(true)
 	camera.yaw = car.yaw + PI
 	Audio.play("door")
@@ -301,7 +303,8 @@ func exit_car() -> void:
 			spot = candidate
 			break
 	_set_in_car(false)
-	player.sitting = false
+	if player.sitting:
+		player.toggle_sit()
 	player.global_position = spot
 	player.yaw = car.yaw
 	player.velocity = Vector3.ZERO

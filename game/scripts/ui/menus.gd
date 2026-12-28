@@ -259,10 +259,16 @@ func _phone(tab: String) -> void:
 		"PHONE_GEAR":
 			_line(body, tr("GEAR_TITLE"), 28, UI.GOLD)
 			_line(body, tr("GEAR_NOTICE"), 18, UI.ACCENT)
-			for item in [{"id":"vest","name":"GEAR_VEST","price":90000},{"id":"helmet","name":"GEAR_HELMET","price":55000},{"id":"jacket","name":"GEAR_JACKET","price":70000},{"id":"gloves","name":"GEAR_GLOVES","price":35000}]:
+			for item in [{"id":"vest","name":"GEAR_VEST","price":90000},{"id":"helmet","name":"GEAR_HELMET","price":55000},{"id":"jacket","name":"GEAR_JACKET","price":70000},{"id":"gloves","name":"GEAR_GLOVES","price":35000},{"id":"fire_orb","name":"GEAR_FIRE","price":180000},{"id":"water_blaster","name":"GEAR_WATER","price":160000}]:
 				var owned: bool = item.id in G.state.get("gear", [])
+				var equipped: bool = item.id == G.state.get("selected_gadget", "fire_orb")
 				var row := HBoxContainer.new()
 				row.add_child(UI.label(tr(item.name) + " • " + G.money_text(item.price), 19, Color.WHITE))
+				if item.id in ["fire_orb", "water_blaster"] and owned:
+					row.add_child(UI.button(tr("GEAR_EQUIPPED") if equipped else tr("GEAR_EQUIP"), func():
+						G.state.selected_gadget = item.id
+						world._refresh_gadget_prop()
+						_phone("PHONE_GEAR"), Vector2(130, 44)))
 				var buy := UI.button(tr("GEAR_OWNED") if owned else tr("GEAR_BUY"), func():
 					if item.id in G.state.get("gear", []):
 						return

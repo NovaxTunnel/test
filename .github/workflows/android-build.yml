@@ -12,6 +12,10 @@ on:
         required: false
         default: ""
 
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 

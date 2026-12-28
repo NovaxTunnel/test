@@ -50,8 +50,6 @@ fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/m_run_ne
 fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral.max.fbx" "tmp_anim/f_walk.fbx"
 fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/f_run_neutral.max.fbx" "tmp_anim/f_run.fbx"
 
-
-
 keygen() { # path alias password
   "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$1" -alias "$2" -storepass "$3" -keypass "$3" \
     -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Mehrava,O=Mehrava" >/dev/null 2>&1
@@ -104,9 +102,10 @@ for source in \
     echo "Missing Godot import metadata: $metadata"
     exit 1
   fi
-  imported="$(sed -n 's/^path="res:\/\///p' "$metadata" | head -n 1)"
+  # Remove both the res:// prefix and the closing quote from path="res://...".
+  imported="$(sed -n 's/^path="res:\/\///; s/"$//p' "$metadata" | head -n 1)"
   if [ -z "$imported" ] || [ ! -s "$imported" ]; then
-    echo "Godot did not generate the imported resource for $source"
+    echo "Godot did not generate the imported resource for $source (expected: $imported)"
     exit 1
   fi
 done

@@ -63,7 +63,7 @@ const MISSIONS := [
 	]},
 	{"id": "M12", "reward": 540000, "steps": [
 		{"type": "talk", "obj": "M12_O1", "npc": "nasrin", "lines": [["NAME_NASRIN", "DL_M12_1"]]},
-		{"type": "deliver", "obj": "M12_O2", "points": RACE.slice(0, 3), "time": 240.0},
+		{"type": "deliver", "obj": "M12_O2", "points": [Vector3(216, 0, 432), Vector3(216, 0, 288), Vector3(0, 0, 288)], "time": 240.0},
 		{"type": "talk", "obj": "M12_O3", "npc": "nasrin", "lines": [["NAME_NASRIN", "DL_M12_2"]]}
 	]}
 

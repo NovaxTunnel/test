@@ -28,12 +28,18 @@ fetch_asset() {
 }
 
 echo "== Restoring licensed source assets"
-fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_02/Export/Male_Adult_02.fbx" "assets/characters/m1/m1.fbx"
+fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_01/Export/Male_Adult_01.fbx" "assets/characters/m1/m1.fbx"
+python3 tools/patch_rocketbox_fbx.py "assets/characters/m1/m1.fbx" m002 m1
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_01/Export/Female_Adult_01.fbx" "assets/characters/f1/f1.fbx"
+python3 tools/patch_rocketbox_fbx.py "assets/characters/f1/f1.fbx" f001 f1
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_03/Export/Male_Adult_03.fbx" "assets/characters/m2/m2.fbx"
+python3 tools/patch_rocketbox_fbx.py "assets/characters/m2/m2.fbx" m004 m2
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_02/Export/Female_Adult_02.fbx" "assets/characters/f2/f2.fbx"
+python3 tools/patch_rocketbox_fbx.py "assets/characters/f2/f2.fbx" f002 f2
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_04/Export/Male_Adult_04.fbx" "assets/characters/m3/m3.fbx"
+python3 tools/patch_rocketbox_fbx.py "assets/characters/m3/m3.fbx" m006 m3
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_03/Export/Female_Adult_03.fbx" "assets/characters/f3/f3.fbx"
+python3 tools/patch_rocketbox_fbx.py "assets/characters/f3/f3.fbx" f003 f3
 
 fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_01.max.fbx" "tmp_anim/m_idle.fbx"
 fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_01.max.fbx" "tmp_anim/f_idle.fbx"

@@ -31,6 +31,7 @@ func open(name_: String) -> void:
 	content.add_child(shade)
 	match name_:
 		"main": _main()
+		"safety": _safety()
 		"pause": _pause()
 		"settings": _settings()
 		"save": _slots(true)
@@ -77,12 +78,19 @@ func _main() -> void:
 	var slot := G.latest_slot()
 	if slot >= 0:
 		col.add_child(UI.button(tr("MENU_CONTINUE"), func(): world.load_slot(slot), Vector2(360, 58)))
-	col.add_child(UI.button(tr("MENU_NEW"), func(): world.new_game(), Vector2(360, 58)))
+	col.add_child(UI.button(tr("MENU_NEW"), func(): open("safety"), Vector2(360, 58)))
 	col.add_child(UI.button(tr("MENU_LOAD"), func(): _sub("load"), Vector2(360, 58)))
 	col.add_child(UI.button(tr("MENU_SETTINGS"), func(): _sub("settings"), Vector2(360, 58)))
 	col.add_child(UI.button(tr("MENU_HELP"), func(): _sub("help"), Vector2(360, 58)))
 	col.add_child(UI.button(tr("MENU_CREDITS"), func(): _sub("credits"), Vector2(360, 58)))
 	col.add_child(UI.button(tr("MENU_QUIT"), func(): get_tree().quit(), Vector2(360, 58)))
+
+func _safety() -> void:
+	var v := _center(560)
+	v.add_child(UI.label(tr("SAFETY_TITLE"), 34, UI.GOLD, "Black"))
+	_line(v, tr("SAFETY_BODY"), 22, Color.WHITE)
+	v.add_child(UI.button(tr("SAFETY_ACCEPT"), func(): world.new_game(), Vector2(420, 58)))
+	v.add_child(UI.button(tr("BACK"), func(): open("main"), Vector2(300, 48)))
 
 func _pause() -> void:
 	var v := _center(440)

@@ -39,6 +39,7 @@ func open(name_: String) -> void:
 		"help": _text("HELP_TITLE", tr("HELP_BODY"))
 		"credits": _text("MENU_CREDITS", tr("CREDITS_BODY"))
 		"phone": _phone("PHONE_MAP")
+		"jail": _jail()
 
 func _center(width: float) -> VBoxContainer:
 	var cc := CenterContainer.new()
@@ -91,6 +92,12 @@ func _safety() -> void:
 	_line(v, tr("SAFETY_BODY"), 22, Color.WHITE)
 	v.add_child(UI.button(tr("SAFETY_ACCEPT"), func(): world.new_game(), Vector2(420, 58)))
 	v.add_child(UI.button(tr("BACK"), func(): open("main"), Vector2(300, 48)))
+
+func _jail() -> void:
+	var v := _center(620)
+	v.add_child(UI.label(tr("JAIL_TITLE"), 42, UI.GOLD, "Black"))
+	_line(v, tr("JAIL_BODY"), 25, Color.WHITE)
+	v.add_child(UI.button(tr("JAIL_RETURN"), func(): world.release_from_jail(), Vector2(420, 60)))
 
 func _pause() -> void:
 	var v := _center(440)

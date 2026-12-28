@@ -154,6 +154,8 @@ func _test_driving() -> void:
 	Input.action_release("move_forward")
 	var dist := world.car.global_position.distance_to(start)
 	check(dist > 40.0 and world.car.kmh() > 60.0, "acceleration (%.0f m, %.0f km/h)" % [dist, world.car.kmh()])
+	check(world.car.wheels.size() >= 4, "vehicle has four independently animated wheels")
+	check(world.car.visual.position.y > -0.1, "vehicle suspension keeps the body above the road")
 	check(float(G.state.fuel) < 1.0, "fuel is consumed")
 	var heading := world.car.yaw
 	Input.action_press("move_right")
@@ -205,6 +207,16 @@ func _test_menus_in_game() -> void:
 		world.menus._phone(tab)
 		await get_tree().process_frame
 	world.resume()
+	G.state.gear = ["fire_orb", "water_blaster"]
+	G.state.selected_gadget = "fire_orb"
+	world._refresh_gadget_prop()
+	check(is_instance_valid(world.gadget_prop), "fantasy blaster attaches to the player's hand")
+	world.switch_gadget()
+	check(G.state.selected_gadget == "water_blaster", "elemental gadget selection switches")
+	world.fire_gadget()
+	check(world.get_children().any(func(n): return n is ArcadeOrb), "water gadget creates a visible non-damaging orb")
+	check(world.gadget_cooldown > 0.0, "elemental gadget applies a cooldown")
+	world.gadget_cooldown = 0.0
 	for i in 4:
 		G.apply_preset(i)
 		await frames(3)

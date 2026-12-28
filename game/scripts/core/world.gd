@@ -213,7 +213,12 @@ func focus_position() -> Vector3:
 
 func toggle_phone_handheld() -> void:
 	phone_handheld = not phone_handheld
+	if phone_handheld and is_instance_valid(gadget_prop):
+		gadget_prop.queue_free()
+		gadget_prop = null
 	_refresh_phone_prop()
+	if not phone_handheld:
+		_refresh_gadget_prop()
 
 func _refresh_phone_prop() -> void:
 	if is_instance_valid(phone_prop):
@@ -309,7 +314,7 @@ func _refresh_gadget_prop() -> void:
 	if is_instance_valid(gadget_prop):
 		gadget_prop.queue_free()
 		gadget_prop = null
-	if in_car or not player.visible:
+	if in_car or not player.visible or phone_handheld:
 		return
 	var owned: Array = G.state.get("gear", [])
 	var selected := str(G.state.get("selected_gadget", "fire_orb"))

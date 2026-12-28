@@ -14,6 +14,7 @@ fbx_path = Path(sys.argv[1])
 avatar_id = sys.argv[2]
 character_folder = sys.argv[3]
 data = fbx_path.read_bytes()
+bs = chr(92)
 
 texture_map = {
     "body_color": "body_color.jpg",
@@ -29,11 +30,11 @@ replaced = set()
 for source_name, target_name in texture_map.items():
     old_names = []
     for extension in ("tga", "png", "jpg", "jpeg"):
-        tail = f"Humans\\with_opacity_version\\{avatar_id}\\textures\\{avatar_id}_{source_name}.{extension}"
+        tail = f"Humans{bs}with_opacity_version{bs}{avatar_id}{bs}textures{bs}{avatar_id}_{source_name}.{extension}"
         old_names.extend([
-            f"D:\\temp\\{tail}",
-            f"..\\..\\..\\..\\..\\temp\\{tail}",
-            f"../../../../..\\temp\\{tail}",
+            f"D:{bs}temp{bs}{tail}",
+            f"..{bs}..{bs}..{bs}..{bs}..{bs}temp{bs}{tail}",
+            f"../../../../..{bs}temp{bs}{tail}",
             f"../../temp/Humans/with_opacity_version/{avatar_id}/textures/{avatar_id}_{source_name}.{extension}",
         ])
 

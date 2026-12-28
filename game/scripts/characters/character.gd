@@ -11,6 +11,8 @@ static var mat_cache := {}
 var key := "m1"
 var player: AnimationPlayer
 var face: FaceModifier
+var skeleton: Skeleton3D
+var hand_attachment: BoneAttachment3D
 var current := ""
 
 static func create(k: String) -> Character:
@@ -55,7 +57,7 @@ func _setup() -> void:
 			var idx := 1 if n.ends_with("head") else (2 if n.ends_with("opacity") else 0)
 			mi.set_surface_override_material(s, mats[idx])
 		mi.visibility_range_end = 95.0
-	var skeleton: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0]
+	skeleton = model.find_children("*", "Skeleton3D", true, false)[0]
 	player = AnimationPlayer.new()
 	model.add_child(player)
 	player.root_node = player.get_path_to(model)
@@ -65,6 +67,24 @@ func _setup() -> void:
 	face = FaceModifier.new()
 	skeleton.add_child(face)
 	play("idle")
+
+func attach_to_right_hand(prop: Node3D) -> bool:
+	if skeleton == null:
+		return false
+	if hand_attachment == null:
+		for candidate in ["mixamorig:RightHand", "RightHand", "hand.R", "mixamorig:RightHandIndex1"]:
+			if skeleton.find_bone(candidate) >= 0:
+				hand_attachment = BoneAttachment3D.new()
+				hand_attachment.name = "RightHandAttachment"
+				hand_attachment.bone_name = candidate
+				skeleton.add_child(hand_attachment)
+				break
+	if hand_attachment == null:
+		return false
+	hand_attachment.add_child(prop)
+	prop.position = Vector3(0.0, 0.035, 0.055)
+	prop.rotation = Vector3(deg_to_rad(82.0), deg_to_rad(8.0), deg_to_rad(-8.0))
+	return true
 
 func play(anim: String, speed := 1.0) -> void:
 	if current != anim:

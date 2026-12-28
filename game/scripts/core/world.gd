@@ -1,0 +1,436 @@
+class_name GameWorld
+extends Node3D
+## Wires the systems together and owns the game flow (menu, play, dialog, pause).
+
+var sky := DayNight.new()
+var streamer := WorldStreamer.new()
+var traffic := Traffic.new()
+var peds := Pedestrians.new()
+var player := Player.new()
+var car := PlayerCar.new()
+var missions := MissionSystem.new()
+var camera := CameraRig.new()
+var hud := Hud.new()
+var touch := TouchControls.new()
+var dialog := DialogBox.new()
+var menus := Menus.new()
+var mode := "menu"
+var in_car := false
+var hint := ""
+var hint_action := ""
+var _autosave := 90.0
+var _cooldown := 0.0
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for n in [sky, streamer, traffic, peds, player, car, missions, camera]:
+		n.process_mode = Node.PROCESS_MODE_PAUSABLE
+	missions.world = self
+	add_child(sky)
+	add_child(streamer)
+	add_child(traffic)
+	add_child(peds)
+	add_child(player)
+	add_child(car)
+	add_child(missions)
+	add_child(camera)
+	camera.current = true
+	var ui := CanvasLayer.new()
+	add_child(ui)
+	hud.world = self
+	menus.world = self
+	ui.add_child(hud)
+	ui.add_child(touch)
+	ui.add_child(dialog)
+	ui.add_child(menus)
+	touch.pressed.connect(_on_button)
+	touch.look.connect(camera.look)
+	G.settings_changed.connect(apply_settings)
+	apply_settings()
+	_apply_safe_area()
+	player.global_position = City.START_POS
+	car.place(City.CAR_GARAGE_POS, PI)
+	streamer.radius = G.preset().radius
+	streamer.update_focus(Vector3(-30, 0, 40), true)
+	show_main_menu()
+
+func _apply_safe_area() -> void:
+	# Keep HUD and touch buttons clear of notches and rounded corners.
+	if not OS.has_feature("mobile"):
+		return
+	var screen := Vector2(DisplayServer.screen_get_size())
+	var safe := Rect2(DisplayServer.get_display_safe_area())
+	var view := get_viewport().get_visible_rect().size
+	var left := safe.position.x / screen.x * view.x
+	var right := maxf(0.0, screen.x - safe.end.x) / screen.x * view.x
+	for c in [hud, touch]:
+		c.offset_left = left
+		c.offset_right = -right
+
+func apply_settings() -> void:
+	var p: Dictionary = G.preset()
+	var vp := get_viewport()
+	vp.scaling_3d_scale = float(G.settings.scale)
+	vp.msaa_3d = int(p.msaa) as Viewport.MSAA
+	camera.far = maxf(p.far, 1300.0) if int(G.settings.preset) >= 2 else maxf(p.far, 700.0)
+	streamer.radius = p.radius
+	traffic.set_count(p.traffic)
+	peds.set_count(p.peds)
+	sky.apply_quality()
+
+# ------------------------------------------------------------------ flow
+func show_main_menu() -> void:
+	mode = "menu"
+	get_tree().paused = false
+	camera.cinematic = true
+	sky.time = 17.4
+	sky.running = false
+	sky.auto_weather = 1
+	sky.snap()
+	Audio.silence_world()
+	touch.set_enabled(false)
+	hud.visible = false
+	dialog.close()
+	menus.open("main")
+
+func new_game() -> void:
+	G.reset_state()
+	_start()
+	G.say("N_NEW_MISSION", [tr("M1_NAME")])
+	G.say("TUT_1")
+
+func load_slot(slot: int) -> bool:
+	if not G.load_game(slot):
+		G.say("LOAD_ERROR")
+		return false
+	_start()
+	return true
+
+func _start() -> void:
+	var s: Dictionary = G.state
+	missions.cancel_job()
+	missions.queue_free()
+	missions = MissionSystem.new()
+	missions.world = self
+	missions.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(missions)
+	var pos := City.START_POS if s.pos.size() < 3 else Vector3(s.pos[0], s.pos[1], s.pos[2])
+	var car_pos := City.CAR_GARAGE_POS if s.car.size() < 3 else Vector3(s.car[0], s.car[1], s.car[2])
+	car.place(car_pos, PI if s.car.size() < 3 else float(s.car_yaw))
+	car.set_paint(int(s.paint))
+	_set_in_car(false)
+	player.global_position = pos
+	player.yaw = PI / 2.0 if s.pos.size() < 3 else float(s.yaw)
+	player.velocity = Vector3.ZERO
+	if s.get("in_car", false):
+		_set_in_car(true)
+	sky.time = float(s.time)
+	sky.running = true
+	sky.snap()
+	camera.cinematic = false
+	camera.yaw = (car.yaw if in_car else (-PI / 2.0 + 0.25 if s.pos.size() < 3 else player.yaw)) + (PI if in_car or s.pos.size() >= 3 else 0.0)
+	camera.pitch = -0.16
+	streamer.update_focus(pos, true)
+	camera.snap()
+	mode = "play"
+	menus.close()
+	hud.visible = true
+	touch.set_enabled(true)
+	get_tree().paused = false
+
+func collect_state() -> void:
+	var p := focus_position()
+	var s: Dictionary = G.state
+	s.pos = [player.global_position.x, 0, player.global_position.z] if not in_car else [p.x, 0, p.z]
+	s.yaw = player.yaw
+	s.car = [car.global_position.x, 0, car.global_position.z]
+	s.car_yaw = car.yaw
+	s.in_car = in_car
+	s.time = sky.time
+
+func save_slot(slot: int) -> bool:
+	collect_state()
+	var ok := G.save_game(slot)
+	G.say("SAVED_OK" if ok else "SAVE_ERROR")
+	return ok
+
+func autosave() -> void:
+	collect_state()
+	G.save_game(0)
+
+func pause() -> void:
+	if mode != "play":
+		return
+	mode = "paused"
+	get_tree().paused = true
+	touch.set_enabled(false)
+	menus.open("pause")
+
+func open_phone() -> void:
+	if mode != "play":
+		return
+	mode = "paused"
+	get_tree().paused = true
+	touch.set_enabled(false)
+	menus.open("phone")
+
+func resume() -> void:
+	menus.close()
+	get_tree().paused = false
+	mode = "play"
+	touch.set_enabled(true)
+
+func start_dialog(lines: Array, speaker: Character, done: Callable) -> void:
+	mode = "dialog"
+	hud.clear_toasts()
+	touch.set_enabled(false)
+	car.throttle = 0.0
+	car.brake = 1.0 if in_car else 0.0
+	player.input = Vector2.ZERO
+	player.enabled = false
+	dialog.play(lines, speaker, func():
+		mode = "play"
+		touch.set_enabled(true)
+		player.enabled = not in_car
+		car.brake = 0.0
+		done.call())
+
+func dialog_idle() -> bool:
+	return mode == "play"
+
+func focus_position() -> Vector3:
+	return car.global_position if in_car else player.global_position
+
+# ------------------------------------------------------------------ vehicle
+func can_enter() -> bool:
+	return not in_car and player.global_position.distance_to(car.global_position) < 3.8
+
+func _set_in_car(on: bool) -> void:
+	in_car = on
+	car.active = on
+	player.set_active(not on)
+	camera.car_mode = on
+	camera.target = car if on else player
+	touch.car_mode = on
+	if not on:
+		car.throttle = 0.0
+		car.steer = 0.0
+		Audio.layer("engine", 0.0)
+
+func enter_car() -> void:
+	if not can_enter():
+		return
+	_set_in_car(true)
+	camera.yaw = car.yaw + PI
+	Audio.play("door")
+	G.unlock("A_FIRST_DRIVE")
+
+func exit_car() -> void:
+	if not in_car:
+		return
+	if absf(car.speed) > 3.0:
+		G.say("N_EXIT_FAST")
+		return
+	car.speed = 0.0
+	var side := Vector3(cos(car.yaw), 0, -sin(car.yaw))
+	var spot := car.global_position + side * 1.9
+	var space := get_world_3d().direct_space_state
+	for candidate in [car.global_position + side * 1.9, car.global_position - side * 1.9, car.global_position - car.forward() * 3.4]:
+		var q := PhysicsRayQueryParameters3D.create(car.global_position + Vector3(0, 0.8, 0), candidate + Vector3(0, 0.8, 0), 1 | 8)
+		if not space.intersect_ray(q):
+			spot = candidate
+			break
+	_set_in_car(false)
+	player.global_position = spot
+	player.yaw = car.yaw
+	player.velocity = Vector3.ZERO
+	Audio.play("door")
+
+## Brings the hero car to the road nearest to the player (phone service).
+func call_car() -> void:
+	if in_car:
+		return
+	var p := player.global_position
+	var lx := roundf((p.x + City.HALF) / City.CS) * City.CS - City.HALF
+	var lz := minf(roundf((p.z + City.HALF) / City.CS) * City.CS - City.HALF, City.COAST_Z)
+	if absf(p.x - lx) < absf(p.z - lz):
+		car.place(Vector3(lx + 3.5, 0, p.z), 0.0)
+	else:
+		car.place(Vector3(p.x, 0, lz + 3.5), PI / 2.0)
+	G.say("N_CAR_DELIVERED")
+
+# ------------------------------------------------------------------ interaction
+func _scan_interactions() -> void:
+	hint = ""
+	hint_action = ""
+	var p := focus_position()
+	var npc := missions.talk_target(p) if not in_car else ""
+	if npc != "":
+		hint = tr("HINT_TALK") % tr(Story.NPCS[npc].name)
+		hint_action = "talk"
+		return
+	if in_car and float(G.state.fuel) <= 0.0 and not City.gas_points().any(func(g): return p.distance_to(g) < 11.0):
+		hint = tr("HINT_HELP")
+		hint_action = "help"
+		return
+	for g in City.gas_points():
+		if p.distance_to(g) < 11.0:
+			var cost := mini(int((1.0 - float(G.state.fuel)) * 200000.0), maxi(int(G.state.money), 0))
+			hint = tr("HINT_REFUEL") % G.money_text(cost)
+			hint_action = "fuel"
+			return
+	if in_car:
+		if p.distance_to(City.PLACES.P_GARAGE) < 16.0 or p.distance_to(City.CAR_GARAGE_POS) < 9.0:
+			hint = tr("HINT_GARAGE")
+			hint_action = "paint"
+		elif p.distance_to(City.PLACES.P_TAXI) < 10.0 and missions.job == "":
+			hint = tr("HINT_TAXI")
+			hint_action = "taxi"
+		elif p.distance_to(City.PLACES.P_RACE) < 10.0 and missions.job == "" and int(G.state.mission) > 4:
+			hint = tr("HINT_RACE")
+			hint_action = "race"
+		return
+	if p.distance_to(City.PLACES.P_HOME) < 8.0:
+		hint = tr("HINT_HOME")
+		hint_action = "home"
+	elif p.distance_to(Vector3(-33, 0, 91)) < 3.5:
+		hint = tr("HINT_CAFE")
+		hint_action = "cafe"
+	elif p.distance_to(City.PLACES.P_SHOP) < 4.0 or p.distance_to(Vector3(-36 + 144, 0, 80)) < 4.0:
+		hint = tr("HINT_SHOP")
+		hint_action = "shop"
+	elif can_enter():
+		hint = tr("HINT_ENTER")
+	else:
+		var ped = peds.nearest(p, 2.2)
+		if ped != null:
+			hint = tr("HINT_TALK") % tr("NAME_CITIZEN")
+			hint_action = "ped"
+
+func interact() -> void:
+	if mode != "play" or _cooldown > 0.0:
+		return
+	_cooldown = 0.5
+	_scan_interactions()
+	match hint_action:
+		"talk":
+			missions.talk()
+		"fuel":
+			if not in_car:
+				G.say("N_NEED_CAR")
+			else:
+				# Buy as much as the wallet allows.
+				var litres := 1.0 - float(G.state.fuel)
+				var cost := int(litres * 200000.0)
+				if int(G.state.money) <= 0:
+					G.say("N_NO_MONEY")
+				else:
+					var paid := mini(cost, int(G.state.money))
+					G.add_money(-paid)
+					G.state.fuel = 1.0 if paid == cost else float(G.state.fuel) + paid / 200000.0
+					G.say("N_REFUELED")
+		"help":
+			G.add_money(-mini(50000, int(G.state.money)))
+			G.state.fuel = 0.25
+			G.say("N_HELP")
+		"paint":
+			if G.spend(150000):
+				G.state.paint = int(G.state.paint) + 1
+				car.set_paint(int(G.state.paint))
+				G.say("N_PAINTED")
+		"taxi":
+			missions.start_taxi()
+		"race":
+			missions.start_race()
+		"home":
+			sky.time = fposmod(sky.time + 8.0, 24.0)
+			sky.snap()
+			G.say("N_RESTED")
+			autosave()
+		"cafe":
+			autosave()
+			G.say("SAVED_OK")
+		"shop":
+			if G.spend(20000):
+				G.say("N_ENERGY")
+		"ped":
+			var ped = peds.nearest(focus_position(), 2.4)
+			if ped != null:
+				hud.speech(tr("NAME_CITIZEN"), tr(peds.chat(ped, player.global_position)))
+
+func _on_button(id: String) -> void:
+	match id:
+		"pause": pause()
+		"phone": open_phone()
+		"interact": interact()
+		"enter": enter_car()
+		"exit": exit_car()
+		"horn": Audio.play("horn")
+		"lights": car.lights_forced = not car.lights_forced
+
+# ------------------------------------------------------------------ loop
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact"):
+		interact()
+	elif event.is_action_pressed("enter_vehicle"):
+		if in_car:
+			exit_car()
+		else:
+			enter_car()
+	elif event.is_action_pressed("ui_cancel"):
+		if mode == "play":
+			pause()
+		elif mode == "paused":
+			resume()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if mode == "play":
+			pause()
+		elif mode == "paused":
+			resume()
+	elif what == NOTIFICATION_APPLICATION_PAUSED and mode != "menu":
+		autosave()
+
+func _process(delta: float) -> void:
+	var focus := focus_position() if mode != "menu" else Vector3(-30, 0, 40)
+	sky.follow = camera.global_position
+	streamer.focus = focus
+	traffic.focus = focus
+	peds.focus = focus
+	traffic.obstacles.clear()
+	if mode == "menu":
+		return
+	traffic.obstacles.append(car.global_position)
+	if not in_car:
+		traffic.obstacles.append(player.global_position)
+	peds.threat = car.global_position if in_car and absf(car.speed) > 4.0 else null
+	if get_tree().paused:
+		return
+	_cooldown = maxf(0.0, _cooldown - delta)
+	var move := touch.stick
+	var key := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if key.length() > 0.1:
+		move = key
+	if mode == "play":
+		if in_car:
+			car.throttle = maxf(1.0 if touch.held("gas") else 0.0, maxf(0.0, -key.y))
+			car.brake = maxf(1.0 if touch.held("brake") else 0.0, maxf(0.0, key.y))
+			car.steer = move.x
+			car.handbrake = touch.held("handbrake") or Input.is_action_pressed("handbrake")
+		else:
+			player.input = move
+			player.sprint = Input.is_action_pressed("sprint")
+			player.camera_yaw = camera.yaw
+	missions.update(delta, focus_position(), in_car)
+	_scan_interactions()
+	var night := WeatherState.night
+	Audio.layer("city", 0.22 if in_car else 0.35)
+	Audio.layer("birds", 0.25 * (1.0 - night) * (1.0 - sky.rain_level))
+	Audio.layer("rain", sky.rain_level * (0.3 if in_car else 0.6))
+	Audio.layer("sea", clampf((focus.z - 250.0) / 200.0, 0.0, 0.6))
+	Audio.layer("music", 0.25)
+	_autosave -= delta
+	if _autosave <= 0.0 and mode == "play":
+		_autosave = 90.0
+		autosave()

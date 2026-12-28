@@ -1,0 +1,40 @@
+class_name Story
+extends RefCounted
+## Data driven story. Step types: talk, goto, enter_car, deliver, collect, race.
+
+const NPCS := {
+	"nasrin": {"name": "NAME_NASRIN", "avatar": "f2", "pos": Vector3(-38, 0, 89), "yaw": PI},
+	"bahram": {"name": "NAME_BAHRAM", "avatar": "m2", "pos": Vector3(176, 0, 158), "yaw": PI},
+	"sara": {"name": "NAME_SARA", "avatar": "f3", "pos": City.SARA_POS, "yaw": 0.0},
+	"kaveh": {"name": "NAME_KAVEH", "avatar": "m3", "pos": City.KAVEH_POS, "yaw": PI},
+}
+const PHOTOS := [Vector3(-48, 0, 244), Vector3(30, 0, 232), Vector3(52, 0, 300), Vector3(-30, 0, 318), Vector3(6, 0, 350)]
+const DELIVERIES := [Vector3(-144, 0, -72), Vector3(144, 0, 0), Vector3(0, 0, 216)]
+const RACE := [Vector3(216, 0, 432), Vector3(216, 0, 288), Vector3(0, 0, 288), Vector3(-216, 0, 288), Vector3(-216, 0, 432), Vector3(36, 0, 432)]
+
+const MISSIONS := [
+	{"id": "M1", "reward": 200000, "steps": [
+		{"type": "talk", "obj": "M1_O1", "npc": "nasrin", "lines": [["NAME_NASRIN", "DL_M1_1"], ["NAME_ARASH", "DL_M1_2"], ["NAME_NASRIN", "DL_M1_3"], ["NAME_ARASH", "DL_M1_4"], ["NAME_NASRIN", "DL_M1_5"]]},
+	]},
+	{"id": "M2", "reward": 250000, "steps": [
+		{"type": "talk", "obj": "M2_O1", "npc": "bahram", "lines": [["NAME_BAHRAM", "DL_M2_1"], ["NAME_ARASH", "DL_M2_2"], ["NAME_BAHRAM", "DL_M2_3"]]},
+		{"type": "enter_car", "obj": "M2_O2"},
+		{"type": "goto", "obj": "M2_O3", "pos": Vector3(-252, 0, 147), "radius": 9.0, "car": true},
+	]},
+	{"id": "M3", "reward": 450000, "steps": [
+		{"type": "talk", "obj": "M3_O1", "npc": "sara", "lines": [["NAME_SARA", "DL_M3_1"], ["NAME_SARA", "DL_M3_2"], ["NAME_ARASH", "DL_M3_3"]]},
+		{"type": "deliver", "obj": "M3_O2", "points": DELIVERIES, "time": 180.0},
+	]},
+	{"id": "M4", "reward": 350000, "steps": [
+		{"type": "collect", "obj": "M4_O1", "points": PHOTOS},
+		{"type": "talk", "obj": "M4_O2", "npc": "sara", "lines": [["NAME_SARA", "DL_M4_1"], ["NAME_ARASH", "DL_M4_2"], ["NAME_SARA", "DL_M4_3"]]},
+	]},
+	{"id": "M5", "reward": 600000, "steps": [
+		{"type": "talk", "obj": "M5_O1", "npc": "kaveh", "lines": [["NAME_KAVEH", "DL_M5_1"], ["NAME_KAVEH", "DL_M5_2"], ["NAME_ARASH", "DL_M5_3"]]},
+		{"type": "race", "obj": "M5_O2", "points": RACE, "time": 170.0},
+	]},
+	{"id": "M6", "reward": 1000000, "steps": [
+		{"type": "goto", "obj": "M6_O1", "pos": Vector3(396, 0, 485), "radius": 8.0, "lines": [["NAME_ARASH", "DL_M6_1"], ["NAME_ARASH", "DL_M6_2"]]},
+		{"type": "talk", "obj": "M6_O2", "npc": "nasrin", "lines": [["NAME_NASRIN", "DL_M6_3"], ["NAME_ARASH", "DL_M6_4"]]},
+	]},
+]

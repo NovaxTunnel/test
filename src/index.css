@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../game/assets/fonts/Vazirmatn-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../game/assets/fonts/Vazirmatn-Black.ttf") format("truetype");
+  font-weight: 700 900;
+}
+
+body {
+  font-family: "Vazirmatn", system-ui, sans-serif;
+  background: #040a14;
+}

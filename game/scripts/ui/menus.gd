@@ -259,6 +259,8 @@ func _phone(tab: String) -> void:
 		"PHONE_GEAR":
 			_line(body, tr("GEAR_TITLE"), 28, UI.GOLD)
 			_line(body, tr("GEAR_NOTICE"), 18, UI.ACCENT)
+			_line(body, tr("GEAR_FIRE_STATS"), 17, Color(1.0, 0.55, 0.3))
+			_line(body, tr("GEAR_WATER_STATS"), 17, Color(0.3, 0.8, 1.0))
 			for item in [{"id":"vest","name":"GEAR_VEST","price":90000},{"id":"helmet","name":"GEAR_HELMET","price":55000},{"id":"jacket","name":"GEAR_JACKET","price":70000},{"id":"gloves","name":"GEAR_GLOVES","price":35000},{"id":"fire_orb","name":"GEAR_FIRE","price":180000},{"id":"water_blaster","name":"GEAR_WATER","price":160000}]:
 				var owned: bool = item.id in G.state.get("gear", [])
 				var equipped: bool = item.id == G.state.get("selected_gadget", "fire_orb")

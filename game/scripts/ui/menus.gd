@@ -203,7 +203,7 @@ func _phone(tab: String) -> void:
 	v.add_child(mode_button)
 	var tabs := HBoxContainer.new()
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
-	for t in ["PHONE_MAP", "PHONE_MISSIONS", "PHONE_MESSAGES", "PHONE_CARS", "PHONE_ACH"]:
+	for t in ["PHONE_MAP", "PHONE_MISSIONS", "PHONE_MESSAGES", "PHONE_CARS", "PHONE_ACH", "PHONE_GEAR"]:
 		var b := UI.button(tr(t), func(): _phone(t), Vector2(82 if world.phone_handheld else 176, 52))
 		if t == tab:
 			b.add_theme_stylebox_override("normal", UI.box(Color(0.08, 0.5, 0.5), 16, UI.GOLD, 2, 10))
@@ -248,6 +248,25 @@ func _phone(tab: String) -> void:
 			for type in CarModels.TYPES:
 				_line(body, "• " + tr(type.name), 21, Color(0.75, 0.82, 0.88))
 			_line(body, "• " + tr("CAR_TAXI"), 21, Color(0.75, 0.82, 0.88))
+		"PHONE_GEAR":
+			_line(body, tr("GEAR_TITLE"), 28, UI.GOLD)
+			_line(body, tr("GEAR_NOTICE"), 18, UI.ACCENT)
+			for item in [{"id":"vest","name":"GEAR_VEST","price":90000},{"id":"helmet","name":"GEAR_HELMET","price":55000},{"id":"jacket","name":"GEAR_JACKET","price":70000},{"id":"gloves","name":"GEAR_GLOVES","price":35000}]:
+				var owned: bool = item.id in G.state.get("gear", [])
+				var row := HBoxContainer.new()
+				row.add_child(UI.label(tr(item.name) + " • " + G.money_text(item.price), 19, Color.WHITE))
+				var buy := UI.button(tr("GEAR_OWNED") if owned else tr("GEAR_BUY"), func():
+					if item.id in G.state.get("gear", []):
+						return
+					if G.spend(item.price):
+						if not G.state.has("gear"):
+							G.state.gear = []
+						G.state.gear.append(item.id)
+						_phone("PHONE_GEAR")
+				, Vector2(150, 44))
+				buy.disabled = owned
+				row.add_child(buy)
+				body.add_child(row)
 		"PHONE_ACH":
 			for id in G.ACHIEVEMENTS:
 				var got: bool = id in G.state.ach

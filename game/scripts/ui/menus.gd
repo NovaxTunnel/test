@@ -196,6 +196,10 @@ func _phone(tab: String) -> void:
 		if c is CenterContainer:
 			c.queue_free()
 	var v := _center(1040)
+	var mode_button := UI.button("📱 " + ("حالت فعلی گوشی" if world.phone_handheld else "گوشی در دست کاراکتر"), func():
+		world.toggle_phone_handheld()
+		_phone(tab), Vector2(460, 48))
+	v.add_child(mode_button)
 	var tabs := HBoxContainer.new()
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
 	for t in ["PHONE_MAP", "PHONE_MISSIONS", "PHONE_MESSAGES", "PHONE_CARS", "PHONE_ACH"]:

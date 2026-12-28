@@ -2,7 +2,7 @@ name: Android build
 
 on:
   push:
-    branches: [main, feature/mehrava-expanded-gameplay]
+    branches: [main, feature/mehrava-expanded-gameplay, feature/mehrava-safe-expansion]
   workflow_dispatch:
     inputs:
       release_tag:

@@ -38,9 +38,10 @@ fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_02/Export/Female_Adul
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_04/Export/Male_Adult_04.fbx" "assets/characters/m3/m3.fbx"
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_03/Export/Female_Adult_03.fbx" "assets/characters/f3/f3.fbx"
 
-for clip in m_idle_neutral_01 f_idle_neutral_01 m_gestic_talk_neutral_01 f_gestic_talk_neutral_01; do
-  fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_static/${clip}.max.fbx" "tmp_anim/${clip%%_*}_${clip#*_}.fbx"
-done
+fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_01.max.fbx" "tmp_anim/m_idle.fbx"
+fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_01.max.fbx" "tmp_anim/f_idle.fbx"
+fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_static/m_gestic_talk_neutral_01.max.fbx" "tmp_anim/m_talk.fbx"
+fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_static/f_gestic_talk_neutral_01.max.fbx" "tmp_anim/f_talk.fbx"
 fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral.max.fbx" "tmp_anim/m_walk.fbx"
 fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/m_run_neutral.max.fbx" "tmp_anim/m_run.fbx"
 fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral.max.fbx" "tmp_anim/f_walk.fbx"
@@ -81,6 +82,10 @@ echo "== Importing resources (Godot editor import pass)"
 # --import must run through the editor with an explicit project path. A plain
 # --headless --import can start without completing the project's asset import.
 "$GODOT" --headless --editor --path "$PWD" --import 2>&1 | tee "$WORK/import.log"
+
+echo "== Building the eight-clip character animation library"
+"$GODOT" --headless --path "$PWD" -s tools/extract_anims.gd 2>&1 | tee "$WORK/anims.log"
+test -s assets/characters/anims.res || { echo "Animation library was not generated"; exit 1; }
 
 # Godot may log "Cannot open file" during the initial filesystem scan before it
 # has created the imported cache. Validate the post-import outputs instead of

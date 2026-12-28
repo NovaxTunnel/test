@@ -16,6 +16,7 @@ static func paint(color: Color) -> StandardMaterial3D:
 	var key := "paint%d" % color.to_rgba32()
 	if not cache.has(key):
 		var m := StandardMaterial3D.new()
+		m.resource_name = "carpaint"
 		m.albedo_color = color
 		m.metallic = 0.55
 		m.roughness = 0.24

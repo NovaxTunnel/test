@@ -201,9 +201,10 @@ func _test_menus_in_game() -> void:
 	check(world.menus.screen == "phone", "phone opens")
 	world.toggle_phone_handheld()
 	check(world.phone_handheld and is_instance_valid(world.phone_prop), "handheld phone prop appears")
+	check(world.phone_prop.find_children("*", "MeshInstance3D", true, false).size() >= 8, "3D phone includes screen apps and camera details")
 	world.toggle_phone_handheld()
 	check(not world.phone_handheld, "classic phone mode can be restored")
-	for tab in ["PHONE_MISSIONS", "PHONE_MESSAGES", "PHONE_CARS", "PHONE_ACH", "PHONE_MAP"]:
+	for tab in ["PHONE_MISSIONS", "PHONE_MESSAGES", "PHONE_CARS", "PHONE_ACH", "PHONE_MAP", "PHONE_GEAR"]:
 		world.menus._phone(tab)
 		await get_tree().process_frame
 	world.resume()

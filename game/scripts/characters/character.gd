@@ -3,7 +3,7 @@ extends Node3D
 ## Rocketbox avatar with motion-captured locomotion and simple facial animation.
 
 const AVATARS := ["m1", "f1", "m2", "f2", "m3", "f3"]
-const PREFIX := {"m1": "m002", "f1": "f001"}
+const PREFIX := {"m1": "m002", "f1": "f001", "m2": "m004", "f2": "f002", "m3": "m006", "f3": "f003"}
 
 static var lib: AnimationLibrary
 static var mat_cache := {}

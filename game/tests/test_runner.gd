@@ -39,6 +39,7 @@ func _ready() -> void:
 	await frames(20)
 	check(world.mode == "play" and not world.in_car, "new game starts on foot")
 	await _test_walking()
+	await _test_player_actions()
 	await _test_story_start()
 	await _test_driving()
 	await _test_save_load()
@@ -116,6 +117,18 @@ func _finish_dialog() -> void:
 		await frames(1)
 		guard += 1
 
+func _test_player_actions() -> void:
+	var p := world.player
+	p.jump()
+	await frames(5)
+	check(p.global_position.y > 0.1, "jump lifts the player")
+	await frames(100)
+	check(p.global_position.y <= 0.03, "jump returns the player to the ground")
+	p.toggle_sit()
+	check(p.sitting and is_equal_approx(p.model.scale.y, 0.68), "sit action changes player posture")
+	p.toggle_sit()
+	check(not p.sitting and is_equal_approx(p.model.scale.y, 1.0), "stand action restores player posture")
+
 func _test_story_start() -> void:
 	check(int(G.state.mission) == 0, "first mission active")
 	await _teleport(Story.NPCS.nasrin.pos + Vector3(0, 0, -1.6))
@@ -184,6 +197,10 @@ func _test_menus_in_game() -> void:
 	check(not get_tree().paused and world.mode == "play", "resume")
 	world.open_phone()
 	check(world.menus.screen == "phone", "phone opens")
+	world.toggle_phone_handheld()
+	check(world.phone_handheld and is_instance_valid(world.phone_prop), "handheld phone prop appears")
+	world.toggle_phone_handheld()
+	check(not world.phone_handheld, "classic phone mode can be restored")
 	for tab in ["PHONE_MISSIONS", "PHONE_MESSAGES", "PHONE_CARS", "PHONE_ACH", "PHONE_MAP"]:
 		world.menus._phone(tab)
 		await get_tree().process_frame
@@ -233,6 +250,13 @@ func _test_systems() -> void:
 		if alive[i].body.position.distance_to(before[i]) > 3.0:
 			moving += 1
 	check(moving >= alive.size() / 3, "traffic drives (%d moving)" % moving)
+	var target_car: Vector3 = alive[0].body.position
+	world.player.global_position = target_car + Vector3(2.0, 0, 0)
+	world.enter_car()
+	check(world.in_car and world.car.global_position.distance_to(target_car) < 5.0, "player can enter a passing traffic car")
+	world.exit_car()
+	await frames(4)
+	check(not world.in_car, "player can exit a commandeered traffic car")
 	check(world.peds.peds.filter(func(p): return p.alive).size() >= 5, "pedestrians spawn")
 	world.sky.time = 23.0
 	await frames(3)

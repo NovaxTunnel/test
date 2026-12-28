@@ -18,6 +18,27 @@ func set_count(n: int) -> void:
 		var c: Dictionary = cars.pop_back()
 		c.body.queue_free()
 
+func nearest_vehicle(pos: Vector3, radius := 4.0) -> Dictionary:
+	var best: Dictionary = {}
+	var best_distance := radius
+	for c in cars:
+		if not c.alive:
+			continue
+		var d: float = c.body.position.distance_to(pos)
+		if d < best_distance:
+			best_distance = d
+			best = c
+	return best
+
+func take_vehicle(pos: Vector3, radius := 4.0) -> Dictionary:
+	var c := nearest_vehicle(pos, radius)
+	if c.is_empty():
+		return {}
+	var result := {"position": c.body.position, "yaw": c.body.rotation.y, "type": c.type, "color": c.color}
+	cars.erase(c)
+	c.body.queue_free()
+	return result
+
 func _make(i: int) -> Dictionary:
 	var body := AnimatableBody3D.new()
 	body.collision_layer = 8
@@ -35,7 +56,7 @@ func _make(i: int) -> Dictionary:
 	cs.position.y = 0.8
 	body.add_child(cs)
 	add_child(body)
-	var c := {"body": body, "model": model, "from": Vector2i.ZERO, "to": Vector2i(1, 0), "s": 0.0, "speed": 8.0, "turn": [], "tt": 0.0, "alive": false, "wait": 0.0, "spin": 0.0}
+	var c := {"body": body, "model": model, "type": type, "color": color, "from": Vector2i.ZERO, "to": Vector2i(1, 0), "s": 0.0, "speed": 8.0, "turn": [], "tt": 0.0, "alive": false, "wait": 0.0, "spin": 0.0}
 	return c
 
 static func node_pos(n: Vector2i) -> Vector3:

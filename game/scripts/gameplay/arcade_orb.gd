@@ -35,6 +35,32 @@ func _ready() -> void:
 	halo.light_energy = 0.8
 	halo.omni_range = 2.2
 	add_child(halo)
+	var trail := GPUParticles3D.new()
+	trail.amount = 18 if radius > 0.2 else 10
+	trail.lifetime = 0.34 if radius > 0.2 else 0.22
+	trail.explosiveness = 0.0
+	trail.emitting = true
+	var particle_mat := ParticleProcessMaterial.new()
+	particle_mat.direction = Vector3(0, 0, 1)
+	particle_mat.spread = 32.0
+	particle_mat.initial_velocity_min = 0.35 if radius > 0.2 else 0.8
+	particle_mat.initial_velocity_max = 1.6 if radius > 0.2 else 2.4
+	particle_mat.gravity = Vector3.ZERO
+	particle_mat.scale_min = 0.025
+	particle_mat.scale_max = 0.07 if radius > 0.2 else 0.045
+	particle_mat.color = tint
+	trail.process_material = particle_mat
+	var particle_mesh := SphereMesh.new()
+	particle_mesh.radius = 0.035 if radius > 0.2 else 0.022
+	particle_mesh.height = particle_mesh.radius * 2.0
+	var particle_surface := StandardMaterial3D.new()
+	particle_surface.albedo_color = tint
+	particle_surface.emission_enabled = true
+	particle_surface.emission = tint
+	particle_surface.emission_energy_multiplier = 1.8
+	particle_mesh.material = particle_surface
+	trail.draw_pass_1 = particle_mesh
+	add_child(trail)
 
 func _physics_process(delta: float) -> void:
 	_age += delta

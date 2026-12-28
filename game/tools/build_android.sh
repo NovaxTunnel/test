@@ -28,6 +28,7 @@ fetch_asset() {
 }
 
 echo "== Restoring licensed source assets"
+fetch_asset "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb" "assets/vehicles/concept/CarConcept.glb"
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_01/Export/Male_Adult_01.fbx" "assets/characters/m1/m1.fbx"
 python3 tools/patch_rocketbox_fbx.py "assets/characters/m1/m1.fbx" m002 m1
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_01/Export/Female_Adult_01.fbx" "assets/characters/f1/f1.fbx"
@@ -41,6 +42,11 @@ fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Male_Adult_04/Textures/m006_opacit
 python3 tools/patch_rocketbox_fbx.py "assets/characters/m3/m3.fbx" m006 m3
 fetch_asset "$ROCKETBOX/Assets/Avatars/Adults/Female_Adult_03/Export/Female_Adult_03.fbx" "assets/characters/f3/f3.fbx"
 python3 tools/patch_rocketbox_fbx.py "assets/characters/f3/f3.fbx" f003 f3
+
+# Ensure every required 3D source model is present before Godot import/export.
+for model in assets/vehicles/concept/CarConcept.glb assets/characters/{m1,f1,m2,f2,m3,f3}/{m1,f1,m2,f2,m3,f3}.fbx; do
+  [ -s "$model" ] || { echo "Required 3D model missing: $model"; exit 1; }
+done
 
 fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_01.max.fbx" "tmp_anim/m_idle.fbx"
 fetch_asset "$ROCKETBOX/Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_01.max.fbx" "tmp_anim/f_idle.fbx"

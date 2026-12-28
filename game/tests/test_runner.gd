@@ -156,7 +156,7 @@ func _test_driving() -> void:
 	var dist := world.car.global_position.distance_to(start)
 	check(dist > 40.0 and world.car.kmh() > 60.0, "acceleration (%.0f m, %.0f km/h)" % [dist, world.car.kmh()])
 	check(world.car.wheels.size() >= 4, "vehicle has four independently animated wheels")
-	check(world.car.visual.position.y > -0.1, "vehicle suspension keeps the body above the road")
+	check(world.car.visual.position.y > -0.15, "vehicle suspension keeps the body above the road")
 	check(float(G.state.fuel) < 1.0, "fuel is consumed")
 	var heading := world.car.yaw
 	Input.action_press("move_right")

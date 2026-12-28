@@ -28,7 +28,7 @@ func reset_state() -> void:
 	state = {
 		"money": 500000, "mission": 0, "step": 0, "tiles": [], "ach": [], "time": 9.5,
 		"pos": [], "yaw": 0.0, "car": [], "car_yaw": 0.0, "fuel": 1.0, "in_car": false,
-		"paint": 0, "taxi_count": 0, "walked": 0.0, "messages": [], "tutorial": false,
+		"paint": 0, "taxi_count": 0, "walked": 0.0, "messages": [], "tutorial": false, "gear": [],
 	}
 
 ## Converts western digits to Persian digits.

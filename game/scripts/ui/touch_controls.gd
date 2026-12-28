@@ -36,6 +36,7 @@ func buttons() -> Dictionary:
 		"phone": [Vector2(s.x * 0.5 + 70, 50), 34.0, "BTN_PHONE"],
 	}
 	if car_mode:
+		out["camera"] = [Vector2(s.x * 0.5 - 70, 105), 30.0, "BTN_CAMERA"]
 		out["gas"] = [Vector2(s.x - 135, s.y - 150), 92.0, "BTN_GAS"]
 		out["brake"] = [Vector2(s.x - 325, s.y - 105), 74.0, "BTN_BRAKE"]
 		out["handbrake"] = [Vector2(s.x - 280, s.y - 275), 58.0, "BTN_HANDBRAKE"]

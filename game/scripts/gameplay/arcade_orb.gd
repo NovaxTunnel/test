@@ -8,6 +8,7 @@ var lifetime := 2.2
 var tint := Color(1.0, 0.25, 0.04)
 var radius := 0.16
 var _age := 0.0
+var game_world: Node
 
 func setup(dir: Vector3, velocity: float, color: Color, size: float) -> void:
 	direction = dir.normalized()
@@ -68,6 +69,14 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 	var next := global_position + direction * speed * delta
+	if game_world != null and is_instance_valid(game_world) and game_world.peds != null:
+		var hit_kind: String = game_world.peds.hit_pedestrian(next)
+		if hit_kind != "miss":
+			game_world.on_arcade_orb_hit(hit_kind)
+			global_position = next
+			_splash(next)
+			queue_free()
+			return
 	var query := PhysicsRayQueryParameters3D.create(global_position, next, 1 | 4)
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if not hit.is_empty():

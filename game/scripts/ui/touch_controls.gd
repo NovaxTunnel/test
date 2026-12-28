@@ -45,6 +45,8 @@ func buttons() -> Dictionary:
 		if interact_visible:
 			out["interact"] = [Vector2(s.x - 190, s.y - 410), 58.0, "BTN_INTERACT"]
 	else:
+		out["jump"] = [Vector2(s.x - 165, s.y - 270), 52.0, "BTN_JUMP"]
+		out["sit"] = [Vector2(s.x - 285, s.y - 270), 48.0, "BTN_SIT"]
 		if interact_visible:
 			out["interact"] = [Vector2(s.x - 150, s.y - 140), 78.0, "BTN_INTERACT"]
 		if enter_visible:
@@ -111,7 +113,7 @@ func _draw() -> void:
 			col = Color(0.05, 0.4, 0.36, 0.65)
 		elif id == "brake":
 			col = Color(0.5, 0.1, 0.1, 0.62)
-		elif id == "interact" or id == "enter":
+		elif id == "interact" or id == "enter" or id == "jump" or id == "sit":
 			col = Color(0.55, 0.38, 0.05, 0.75)
 		if down:
 			col = col.lightened(0.3)

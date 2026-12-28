@@ -20,6 +20,8 @@ var hint := ""
 var hint_action := ""
 var _autosave := 90.0
 var _cooldown := 0.0
+var phone_handheld := false
+var phone_prop: Node3D
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -169,12 +171,16 @@ func pause() -> void:
 func open_phone() -> void:
 	if mode != "play":
 		return
+	phone_handheld = false
+	_refresh_phone_prop()
 	mode = "paused"
 	get_tree().paused = true
 	touch.set_enabled(false)
 	menus.open("phone")
 
 func resume() -> void:
+	phone_handheld = false
+	_refresh_phone_prop()
 	menus.close()
 	get_tree().paused = false
 	mode = "play"
@@ -201,9 +207,52 @@ func dialog_idle() -> bool:
 func focus_position() -> Vector3:
 	return car.global_position if in_car else player.global_position
 
+func toggle_phone_handheld() -> void:
+	phone_handheld = not phone_handheld
+	_refresh_phone_prop()
+
+func _refresh_phone_prop() -> void:
+	if is_instance_valid(phone_prop):
+		phone_prop.queue_free()
+		phone_prop = null
+	if not phone_handheld:
+		return
+	var holder: Node3D = car.visual if in_car else player.model
+	if holder == null:
+		return
+	phone_prop = Node3D.new()
+	phone_prop.name = "HandheldPhone"
+	var shell := MeshInstance3D.new()
+	var body := BoxMesh.new()
+	body.size = Vector3(0.16, 0.27, 0.025)
+	var shell_mat := StandardMaterial3D.new()
+	shell_mat.albedo_color = Color(0.012, 0.02, 0.03)
+	shell_mat.metallic = 0.65
+	shell_mat.roughness = 0.22
+	body.material = shell_mat
+	shell.mesh = body
+	phone_prop.add_child(shell)
+	var screen := MeshInstance3D.new()
+	var glass := BoxMesh.new()
+	glass.size = Vector3(0.14, 0.235, 0.004)
+	var screen_mat := StandardMaterial3D.new()
+	screen_mat.albedo_color = Color(0.025, 0.12, 0.18)
+	screen_mat.emission_enabled = true
+	screen_mat.emission = Color(0.02, 0.22, 0.28)
+	screen_mat.emission_energy_multiplier = 0.65
+	glass.material = screen_mat
+	screen.mesh = glass
+	screen.position.z = 0.015
+	phone_prop.add_child(screen)
+	phone_prop.position = Vector3(0.36, 1.08, 0.18) if not in_car else Vector3(0.38, 0.92, 0.25)
+	phone_prop.rotation = Vector3(deg_to_rad(-12), deg_to_rad(8), deg_to_rad(-12))
+	holder.add_child(phone_prop)
+
 # ------------------------------------------------------------------ vehicle
 func can_enter() -> bool:
-	return not in_car and player.global_position.distance_to(car.global_position) < 3.8
+	if in_car:
+		return false
+	return player.global_position.distance_to(car.global_position) < 3.8 or not traffic.nearest_vehicle(player.global_position, 3.8).is_empty()
 
 func _set_in_car(on: bool) -> void:
 	in_car = on
@@ -220,6 +269,19 @@ func _set_in_car(on: bool) -> void:
 func enter_car() -> void:
 	if not can_enter():
 		return
+	if player.global_position.distance_to(car.global_position) >= 3.8:
+		var vehicle := traffic.take_vehicle(player.global_position, 3.8)
+		if vehicle.is_empty():
+			return
+		traffic.set_count(int(G.preset().traffic))
+		car.active = false
+		var borrowed := PlayerCar.new()
+		add_child(borrowed)
+		borrowed.configure_vehicle(int(vehicle.type), vehicle.color)
+		borrowed.place(vehicle.position, float(vehicle.yaw))
+		car = borrowed
+	if player.sitting:
+		player.toggle_sit()
 	_set_in_car(true)
 	camera.yaw = car.yaw + PI
 	Audio.play("door")
@@ -241,6 +303,8 @@ func exit_car() -> void:
 			spot = candidate
 			break
 	_set_in_car(false)
+	if player.sitting:
+		player.toggle_sit()
 	player.global_position = spot
 	player.yaw = car.yaw
 	player.velocity = Vector3.ZERO
@@ -362,6 +426,8 @@ func _on_button(id: String) -> void:
 	match id:
 		"pause": pause()
 		"phone": open_phone()
+		"jump": player.jump()
+		"sit": player.toggle_sit()
 		"interact": interact()
 		"enter": enter_car()
 		"exit": exit_car()
@@ -372,6 +438,10 @@ func _on_button(id: String) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		interact()
+	elif event.is_action_pressed("jump"):
+		player.jump()
+	elif event.is_action_pressed("sit"):
+		player.toggle_sit()
 	elif event.is_action_pressed("enter_vehicle"):
 		if in_car:
 			exit_car()

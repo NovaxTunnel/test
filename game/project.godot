@@ -46,6 +46,8 @@ sprint={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":4194
 interact={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":69)]}
 enter_vehicle={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":70)]}
 handbrake={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":32)]}
+jump={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":74)]}
+sit={"deadzone": 0.5, "events": [Object(InputEventKey,"physical_keycode":67)]}
 
 [internationalization]
 

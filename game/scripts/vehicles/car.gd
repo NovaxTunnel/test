@@ -73,6 +73,16 @@ func _ready() -> void:
 	tail_glow.light_energy = 0.0
 	visual.add_child(tail_glow)
 
+func configure_vehicle(vehicle_type: int, color: Color) -> void:
+	if is_instance_valid(model):
+		visual.remove_child(model)
+		model.queue_free()
+	model = CarModels.build(clampi(vehicle_type, 0, CarModels.TYPES.size() - 1), color, true, false)
+	visual.add_child(model)
+	wheels.clear()
+	for w in model.get_meta("wheels"):
+		wheels.append([w, w.transform.basis, wheels.size() < 2])
+
 func set_paint(i: int) -> void:
 	var material := CarModels.paint(HERO_PAINTS[posmod(i, HERO_PAINTS.size())])
 	if not is_instance_valid(model):

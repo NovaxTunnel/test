@@ -20,8 +20,11 @@ avatar_ids = set(re.findall(
     rb"(?:\.\./){1,4}temp/Humans/with_opacity_version/([^/\x00]+)/textures/",
     data,
 ))
+if not avatar_ids:
+    print(f"{fbx_path}: no legacy external texture paths; keeping source materials")
+    raise SystemExit(0)
 if expected_avatar_id.encode() not in avatar_ids:
-    found = ", ".join(sorted(x.decode(errors="replace") for x in avatar_ids)) or "none"
+    found = ", ".join(sorted(x.decode(errors="replace") for x in avatar_ids))
     raise SystemExit(f"{fbx_path}: expected avatar ID {expected_avatar_id}, found {found}")
 
 texture_map = {

@@ -18,13 +18,13 @@ trap 'rm -rf "$WORK" "$PWD/tmp_anim"' EXIT
 
 # The source repository intentionally keeps large third-party binary assets out
 # of Git. Fetch the exact, licensed upstream files for reproducible CI builds.
-ROCKETBOX="https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master"
-GLTF_ASSETS="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main"
+ROCKETBOX="https://cdn.jsdelivr.net/gh/microsoft/Microsoft-Rocketbox@0943055db6ec570bcef9f2c8b41c9e5467c808f9"
+GLTF_ASSETS="https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@6927e3f720516e33929f0361d564a2c075f4b3d2"
 
 fetch_asset() {
   local url="$1" destination="$2"
   mkdir -p "$(dirname "$destination")"
-  curl --fail --location --retry 3 --retry-delay 2 --silent --show-error "$url" -o "$destination"
+  curl --fail --location --retry 5 --retry-all-errors --retry-delay 2 --silent --show-error "$url" -o "$destination"
   test -s "$destination" || { echo "Downloaded asset is empty: $destination"; exit 1; }
 }
 

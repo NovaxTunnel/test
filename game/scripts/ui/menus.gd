@@ -276,6 +276,9 @@ func _phone(tab: String) -> void:
 						if not G.state.has("gear"):
 							G.state.gear = []
 						G.state.gear.append(item.id)
+						if item.id in ["fire_orb", "water_blaster"] and not G.state.get("selected_gadget", "") in G.state.gear:
+							G.state.selected_gadget = item.id
+						world._refresh_gadget_prop()
 						_phone("PHONE_GEAR")
 				, Vector2(150, 44))
 				buy.disabled = owned

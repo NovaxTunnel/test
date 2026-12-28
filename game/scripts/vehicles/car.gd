@@ -37,30 +37,14 @@ func _ready() -> void:
 	cs.position = Vector3(0, 0.75, 0.05)
 	add_child(cs)
 	add_child(visual)
-	model = load("res://assets/vehicles/concept/CarConcept.glb").instantiate()
+	var initial_paint := posmod(int(G.state.paint), HERO_PAINTS.size())
+	model = CarModels.build(0, HERO_PAINTS[initial_paint], true, false)
 	visual.add_child(model)
-	for n in ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]:
-		var w: Node3D = model.find_child(n, true, false)
-		if w:
-			wheels.append([w, w.transform.basis, n.begins_with("WheelFront")])
-	for hidden in ["License Plate", "License_Plate", "InteriorSteeringEmblem"]:
-		var node: Node3D = model.find_child(hidden, true, false)
-		if node:
-			node.visible = false
-	for mi in model.find_children("*Color1*", "MeshInstance3D", true, false):
-		paint_meshes.append(mi)
+	var wheel_nodes: Array = model.get_meta("wheels")
+	for i in wheel_nodes.size():
+		var w: MeshInstance3D = wheel_nodes[i]
+		wheels.append([w, w.transform.basis, i < 2])
 	set_paint(int(G.state.paint))
-	var glass := StandardMaterial3D.new()
-	glass.albedo_color = Color(0.02, 0.035, 0.05, 0.62)
-	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	glass.metallic = 0.6
-	glass.roughness = 0.04
-	for mi in model.find_children("*", "MeshInstance3D", true, false):
-		for i in mi.mesh.get_surface_count():
-			var m: Material = mi.mesh.surface_get_material(i)
-			var n := String(mi.name)
-			if (m and m.resource_name == "Glass") or n.contains("Window") and not n.contains("Gasket") and not n.contains("Wiper") or n == "BodyWindshield" or n == "BodyRearwindow":
-				mi.set_surface_override_material(i, glass)
 	for z in [2.32, -1.99]:
 		var plate := MeshInstance3D.new()
 		var bm := BoxMesh.new()
@@ -90,10 +74,14 @@ func _ready() -> void:
 	visual.add_child(tail_glow)
 
 func set_paint(i: int) -> void:
-	var color: Color = HERO_PAINTS[posmod(i, HERO_PAINTS.size())]
-	for mi in paint_meshes:
+	var material := CarModels.paint(HERO_PAINTS[posmod(i, HERO_PAINTS.size())])
+	if not is_instance_valid(model):
+		return
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		for s in mi.mesh.get_surface_count():
-			mi.set_surface_override_material(s, CarModels.paint(color))
+			var surface_material: Material = mi.mesh.surface_get_material(s)
+			if surface_material and surface_material.resource_name == "carpaint":
+				mi.set_surface_override_material(s, material)
 
 func forward() -> Vector3:
 	return Vector3(sin(yaw), 0, cos(yaw))

@@ -47,6 +47,11 @@ func buttons() -> Dictionary:
 	else:
 		out["jump"] = [Vector2(s.x - 165, s.y - 270), 52.0, "BTN_JUMP"]
 		out["sit"] = [Vector2(s.x - 285, s.y - 270), 48.0, "BTN_SIT"]
+		out["sprint"] = [Vector2(s.x - 420, s.y - 145), 54.0, "BTN_SPRINT"]
+		out["camera"] = [Vector2(s.x * 0.5 - 70, 105), 30.0, "BTN_CAMERA"]
+		if not G.state.get("gear", []).filter(func(id): return id in ["fire_orb", "water_blaster"]).is_empty():
+			out["shoot"] = [Vector2(s.x - 145, s.y - 405), 58.0, "BTN_GADGET"]
+			out["switch"] = [Vector2(s.x - 275, s.y - 405), 48.0, "BTN_SWITCH"]
 		if interact_visible:
 			out["interact"] = [Vector2(s.x - 150, s.y - 140), 78.0, "BTN_INTERACT"]
 		if enter_visible:
@@ -113,7 +118,7 @@ func _draw() -> void:
 			col = Color(0.05, 0.4, 0.36, 0.65)
 		elif id == "brake":
 			col = Color(0.5, 0.1, 0.1, 0.62)
-		elif id == "interact" or id == "enter" or id == "jump" or id == "sit":
+		elif id == "interact" or id == "enter" or id == "jump" or id == "sit" or id == "shoot" or id == "switch" or id == "sprint":
 			col = Color(0.55, 0.38, 0.05, 0.75)
 		if down:
 			col = col.lightened(0.3)

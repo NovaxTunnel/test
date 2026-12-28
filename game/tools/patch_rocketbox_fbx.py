@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Rewrite Rocketbox FBX external texture paths to this project's textures.
 
-Rocketbox FBX files contain Windows absolute and relative legacy paths. The
-replacement strings preserve their byte lengths so binary FBX offsets stay valid.
+The FBX files contain legacy Windows absolute and relative paths. Replacements
+preserve each encoded string length so binary FBX offsets remain valid.
 """
 from pathlib import Path
+import re
 import sys
 
 if len(sys.argv) != 4:
@@ -14,7 +15,6 @@ fbx_path = Path(sys.argv[1])
 avatar_id = sys.argv[2]
 character_folder = sys.argv[3]
 data = fbx_path.read_bytes()
-bs = chr(92)
 
 texture_map = {
     "body_color": "body_color.jpg",
@@ -28,43 +28,40 @@ texture_map = {
 
 replaced = set()
 for source_name, target_name in texture_map.items():
-    old_names = []
-    for extension in ("tga", "png", "jpg", "jpeg"):
-        tail = f"Humans{bs}with_opacity_version{bs}{avatar_id}{bs}textures{bs}{avatar_id}_{source_name}.{extension}"
-        old_names.extend([
-            f"D:{bs}temp{bs}{tail}",
-            f"..{bs}..{bs}..{bs}..{bs}..{bs}temp{bs}{tail}",
-            f"../../../../..{bs}temp{bs}{tail}",
-            f"../../temp/Humans/with_opacity_version/{avatar_id}/textures/{avatar_id}_{source_name}.{extension}",
-        ])
+    # Match D:\temp\..., ..\..\..\temp\..., ../../temp/... and
+    # their optional res:// prefixes without assuming a fixed parent depth.
+    old_pattern = (
+        rb"(?:res://)?(?:[A-Za-z]:[\\/])?(?:\.\.[\\/])*temp[\\/]+Humans[\\/]+"
+        rb"with_opacity_version[\\/]+"
+        + re.escape(avatar_id.encode())
+        + rb"[\\/]+textures[\\/]+"
+        + re.escape(f"{avatar_id}_{source_name}".encode())
+        + rb"\.(?:tga|png|jpg|jpeg)"
+    )
+
+    matches = list(re.finditer(old_pattern, data))
+    if not matches:
+        continue
 
     new_text = f"assets/characters/{character_folder}/{target_name}"
-    for old_text in old_names:
-        for encoding in ("ascii", "utf-16le"):
-            old = old_text.encode(encoding)
-            if old not in data:
-                continue
+    for match in reversed(matches):
+        old = match.group(0)
+        new = new_text.encode("ascii")
+        padding = len(old) - len(new)
+        if padding < 0:
+            raise SystemExit(f"Replacement path is longer than source path: {new_text}")
 
-            new = new_text.encode(encoding)
-            padding = len(old) - len(new)
-            if padding < 0:
-                raise SystemExit(f"Replacement path is longer than source path: {new_text}")
+        while padding >= 2:
+            new = new.replace(b"/", b"/./", 1)
+            padding -= 2
+        if padding:
+            new = new.replace(b"/", b"//", 1)
 
-            slash = "/".encode(encoding)
-            dot_segment = "/./".encode(encoding)
-            duplicate_slash = "//".encode(encoding)
-            pad_unit = len(dot_segment) - len(slash)
-            while padding >= pad_unit:
-                new = new.replace(slash, dot_segment, 1)
-                padding -= pad_unit
-            if padding:
-                new = new.replace(slash, duplicate_slash, 1)
+        if len(new) != len(old):
+            raise SystemExit("Internal error: replacement path length changed")
+        data = data[:match.start()] + new + data[match.end():]
 
-            if len(new) != len(old):
-                raise SystemExit("Internal error: replacement path length changed")
-
-            data = data.replace(old, new)
-            replaced.add(source_name)
+    replaced.add(source_name)
 
 if len(replaced) != 7:
     missing = ", ".join(sorted(set(texture_map) - replaced))

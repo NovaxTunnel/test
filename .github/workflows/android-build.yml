@@ -1,6 +1,6 @@
 name: Android build
 # Feature-branch validation for Mehrava safe expansion.
-# Final validation: elemental trails, upgraded 3D phone, responsive touch controls and suspension.
+# Final validation: elemental trails, 3D phone detail tests, touch controls and suspension.
 
 on:
   push:

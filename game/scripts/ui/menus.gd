@@ -135,6 +135,15 @@ func _choice(options: Array, current: int, apply: Callable) -> Button:
 		apply.call(state[0]))
 	return b
 
+func _option_select(options: Array, current: int, apply: Callable) -> OptionButton:
+	var selector := OptionButton.new()
+	selector.custom_minimum_size = Vector2(300, 46)
+	for option in options:
+		selector.add_item(str(option))
+	selector.select(clampi(current, 0, options.size() - 1))
+	selector.item_selected.connect(apply)
+	return selector
+
 func _slider(lo: float, hi: float, value: float, apply: Callable) -> HSlider:
 	var s := HSlider.new()
 	s.min_value = lo
@@ -157,6 +166,12 @@ func _settings() -> void:
 		G.commit_settings()))
 	_row(v, "SET_SHADOWS", _choice(["SHADOW_OFF", "SHADOW_LOW", "SHADOW_HIGH"], int(G.settings.shadows), func(i):
 		G.settings.shadows = i
+		G.commit_settings()))
+	_row(v, "MSAA", _option_select(["خاموش", "۲ برابر", "۴ برابر", "۸ برابر"], int(G.settings.msaa), func(i):
+		G.settings.msaa = i
+		G.commit_settings()))
+	_row(v, "روان‌سازی خودکار", _choice(["خاموش", "روشن"], 1 if bool(G.settings.smooth) else 0, func(i):
+		G.settings.smooth = i == 1
 		G.commit_settings()))
 	_row(v, "SET_FPS", _choice(["OFF", "ON"], int(G.settings.fps), func(i):
 		G.settings.fps = i == 1

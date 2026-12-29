@@ -116,17 +116,17 @@ func _physics_process(delta: float) -> void:
 	var b := brake if active else 0.0
 	var hb := handbrake or not active
 	var accel_before := speed
-	var top := 52.0
+	var top := 42.0
 	if t > 0.0:
 		if speed < -0.5:
-			speed += 16.0 * t * delta
+			speed += 7.5 * t * delta
 		else:
-			speed += t * 10.5 * maxf(0.0, 1.0 - pow(maxf(speed, 0.0) / top, 2.0)) * delta
+			speed += t * 4.8 * maxf(0.0, 1.0 - pow(maxf(speed, 0.0) / top, 2.0)) * delta
 	if b > 0.0:
 		if speed > 0.5:
-			speed -= 19.0 * b * delta
+			speed -= 9.5 * b * delta
 		else:
-			speed = maxf(speed - 5.0 * b * delta, -11.0)
+			speed = maxf(speed - 4.0 * b * delta, -6.5)
 	var drag := 0.25 + 0.0016 * speed * speed + (7.0 if handbrake else 0.0) + (5.0 if not active else 0.0)
 	speed = move_toward(speed, 0.0, drag * delta)
 	# Speed sensitive steering with a lateral grip limit (understeer at speed).

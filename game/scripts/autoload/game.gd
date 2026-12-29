@@ -15,7 +15,7 @@ const PRESETS := [
 ]
 const ACHIEVEMENTS := ["A_FIRST_DRIVE", "A_TILES_10", "A_TILES_ALL", "A_STORY", "A_TAXI", "A_SPEED", "A_WALK"]
 
-var settings := {"preset": 1, "scale": 0.75, "shadows": 1, "fps": false, "music": 0.6, "sfx": 0.8, "sens": 1.0, "weather": 0}
+var settings := {"preset": 1, "scale": 0.75, "shadows": 1, "fps": false, "music": 0.6, "sfx": 0.8, "sens": 1.0, "weather": 0, "msaa": 0, "smooth": true}
 var state := {}
 var pending_load := {}
 

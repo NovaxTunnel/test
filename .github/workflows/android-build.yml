@@ -2,7 +2,7 @@ name: Android build and release
 
 on:
   push:
-    branches: [main, feature/mehrava-expanded-gameplay, feature/mehrava-safe-expansion, feature/60fps-msaa-driving-tuning]
+    branches: [main, feature/mehrava-expanded-gameplay, feature/mehrava-safe-expansion, feature/60fps-msaa-driving-tuning, feature/mehrava-performance-fixes]
   workflow_dispatch:
 
 concurrency:

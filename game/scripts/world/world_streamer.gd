@@ -112,9 +112,9 @@ func update_focus(p: Vector3, immediate := false) -> void:
 			loaded[k].queue_free()
 			loaded.erase(k)
 			proxies[k].visible = true
-	if immediate:
-		while pending() > 0:
-			_step(1 << 40)
+	# "immediate" is kept for compatibility with callers, but chunk generation
+	# is always budgeted by _process. Synchronous generation here caused long
+	# startup/teleport frame stalls on mobile devices.
 
 ## Runs queued build steps until the time budget is spent (always at least one).
 func _step(budget: int) -> void:

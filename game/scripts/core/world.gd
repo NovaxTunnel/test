@@ -42,6 +42,8 @@ func _ready() -> void:
 	add_child(peds)
 	add_child(player)
 	add_child(car)
+	# The parked hero vehicle does not need a physics tick until the player enters it.
+	car.set_physics_process(false)
 	add_child(missions)
 	add_child(camera)
 	camera.current = true
@@ -475,6 +477,7 @@ func can_enter() -> bool:
 func _set_in_car(on: bool) -> void:
 	in_car = on
 	car.active = on
+	car.set_physics_process(on)
 	player.set_active(not on)
 	camera.car_mode = on
 	camera.target = car if on else player
@@ -706,11 +709,11 @@ func _process(delta: float) -> void:
 			_perf_bad_frames = maxi(0, _perf_bad_frames - 1)
 			_perf_good_frames = 0
 		if _perf_bad_frames >= 8:
-			_adaptive_scale = maxf(0.65, _adaptive_scale - 0.05)
+			_adaptive_scale = maxf(maxf(0.65, float(G.settings.scale) - 0.12), _adaptive_scale - 0.025)
 			get_viewport().scaling_3d_scale = _adaptive_scale
 			_perf_bad_frames = 0
-		elif _perf_good_frames >= 120 and _adaptive_scale < float(G.settings.scale):
-			_adaptive_scale = minf(float(G.settings.scale), _adaptive_scale + 0.025)
+		elif _perf_good_frames >= 180 and _adaptive_scale < float(G.settings.scale):
+			_adaptive_scale = minf(float(G.settings.scale), _adaptive_scale + 0.0125)
 			get_viewport().scaling_3d_scale = _adaptive_scale
 			_perf_good_frames = 0
 	var focus := focus_position() if mode != "menu" else Vector3(-30, 0, 40)

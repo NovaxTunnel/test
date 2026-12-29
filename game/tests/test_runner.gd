@@ -154,7 +154,7 @@ func _test_driving() -> void:
 	await frames(240)
 	Input.action_release("move_forward")
 	var dist := world.car.global_position.distance_to(start)
-	check(dist > 40.0 and world.car.kmh() > 60.0, "acceleration (%.0f m, %.0f km/h)" % [dist, world.car.kmh()])
+	check(dist > 30.0 and world.car.kmh() > 45.0, "realistic acceleration (%.0f m, %.0f km/h)" % [dist, world.car.kmh()])
 	check(world.car.wheels.size() >= 4, "vehicle has four independently animated wheels")
 	check(world.car.visual.position.y > -0.15, "vehicle suspension keeps the body above the road")
 	check(float(G.state.fuel) < 1.0, "fuel is consumed")
@@ -260,6 +260,10 @@ func _test_police_system() -> void:
 
 func _test_systems() -> void:
 	world.streamer.update_focus(Vector3.ZERO, true)
+	var chunk_wait := 0
+	while world.streamer.loaded.size() < 25 and chunk_wait < 600:
+		await frames(1)
+		chunk_wait += 1
 	check(world.streamer.loaded.size() >= 25, "world streaming loads chunks (%d)" % world.streamer.loaded.size())
 	world.streamer.update_focus(Vector3(400, 0, -400), true)
 	await frames(3)

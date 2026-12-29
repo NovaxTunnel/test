@@ -26,7 +26,10 @@ var gadget_prop: Node3D
 var gadget_cooldown := 0.0
 var police_car: Node3D
 var police_active := false
-var police_speed := 13.5
+var police_speed := 8.5
+var _adaptive_scale := 0.75
+var _perf_bad_frames := 0
+var _perf_good_frames := 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -77,8 +80,9 @@ func _apply_safe_area() -> void:
 func apply_settings() -> void:
 	var p: Dictionary = G.preset()
 	var vp := get_viewport()
-	vp.scaling_3d_scale = float(G.settings.scale)
-	vp.msaa_3d = int(p.msaa) as Viewport.MSAA
+	_adaptive_scale = float(G.settings.scale)
+	vp.scaling_3d_scale = _adaptive_scale
+	vp.msaa_3d = int(G.settings.msaa) as Viewport.MSAA
 	camera.far = maxf(p.far, 1300.0) if int(G.settings.preset) >= 2 else maxf(p.far, 700.0)
 	streamer.radius = p.radius
 	traffic.set_count(p.traffic)
@@ -689,6 +693,26 @@ func _notification(what: int) -> void:
 		autosave()
 
 func _process(delta: float) -> void:
+	# Adaptive 3D resolution: preserve full configured quality when the device can
+	# hold 60 FPS, then lower only internal render resolution during sustained load.
+	if bool(G.settings.smooth) and mode == "play":
+		if delta > 0.019:
+			_perf_bad_frames += 1
+			_perf_good_frames = 0
+		elif delta < 0.0145:
+			_perf_good_frames += 1
+			_perf_bad_frames = 0
+		else:
+			_perf_bad_frames = maxi(0, _perf_bad_frames - 1)
+			_perf_good_frames = 0
+		if _perf_bad_frames >= 8:
+			_adaptive_scale = maxf(0.65, _adaptive_scale - 0.05)
+			get_viewport().scaling_3d_scale = _adaptive_scale
+			_perf_bad_frames = 0
+		elif _perf_good_frames >= 120 and _adaptive_scale < float(G.settings.scale):
+			_adaptive_scale = minf(float(G.settings.scale), _adaptive_scale + 0.025)
+			get_viewport().scaling_3d_scale = _adaptive_scale
+			_perf_good_frames = 0
 	var focus := focus_position() if mode != "menu" else Vector3(-30, 0, 40)
 	sky.follow = camera.global_position
 	streamer.focus = focus

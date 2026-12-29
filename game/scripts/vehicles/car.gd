@@ -19,6 +19,7 @@ var _spin := 0.0
 var _roll := 0.0
 var _pitch := 0.0
 var _last_bump := 0.0
+var _suspension_y := 0.0
 var visual := Node3D.new()
 var model: Node3D
 var wheels: Array = []
@@ -43,7 +44,7 @@ func _ready() -> void:
 	var wheel_nodes: Array = model.get_meta("wheels")
 	for i in wheel_nodes.size():
 		var w: MeshInstance3D = wheel_nodes[i]
-		wheels.append([w, w.transform.basis, i < 2])
+		wheels.append([w, w.transform.basis, i < 2, w.position])
 	set_paint(int(G.state.paint))
 	for z in [2.32, -1.99]:
 		var plate := MeshInstance3D.new()
@@ -81,7 +82,7 @@ func configure_vehicle(vehicle_type: int, color: Color) -> void:
 	visual.add_child(model)
 	wheels.clear()
 	for w in model.get_meta("wheels"):
-		wheels.append([w, w.transform.basis, wheels.size() < 2])
+		wheels.append([w, w.transform.basis, wheels.size() < 2, w.position])
 
 func set_paint(i: int) -> void:
 	var material := CarModels.paint(HERO_PAINTS[posmod(i, HERO_PAINTS.size())])
@@ -115,28 +116,30 @@ func _physics_process(delta: float) -> void:
 	var b := brake if active else 0.0
 	var hb := handbrake or not active
 	var accel_before := speed
-	var top := 52.0
+	var top := 42.0
 	if t > 0.0:
 		if speed < -0.5:
-			speed += 16.0 * t * delta
+			speed += 7.5 * t * delta
 		else:
-			speed += t * 10.5 * maxf(0.0, 1.0 - pow(maxf(speed, 0.0) / top, 2.0)) * delta
+			speed += t * 4.8 * maxf(0.0, 1.0 - pow(maxf(speed, 0.0) / top, 2.0)) * delta
 	if b > 0.0:
 		if speed > 0.5:
-			speed -= 19.0 * b * delta
+			speed -= 9.5 * b * delta
 		else:
-			speed = maxf(speed - 5.0 * b * delta, -11.0)
+			speed = maxf(speed - 4.0 * b * delta, -6.5)
 	var drag := 0.25 + 0.0016 * speed * speed + (7.0 if handbrake else 0.0) + (5.0 if not active else 0.0)
 	speed = move_toward(speed, 0.0, drag * delta)
 	# Speed sensitive steering with a lateral grip limit (understeer at speed).
-	var max_angle := lerpf(0.62, 0.14, clampf(absf(speed) / 35.0, 0, 1))
-	_steer_angle = move_toward(_steer_angle, -steer * max_angle if active else 0.0, 2.2 * delta)
+	var wet := clampf(G_wet(), 0.0, 1.0)
+	var max_angle := lerpf(0.58, 0.12, clampf(absf(speed) / 38.0, 0, 1))
+	_steer_angle = move_toward(_steer_angle, -steer * max_angle if active else 0.0, (2.8 - absf(speed) * 0.018) * delta)
 	var yaw_rate := speed / WHEELBASE * tan(_steer_angle)
-	var limit := (22.0 if handbrake else 13.0) / maxf(absf(speed), 3.0)
-	yaw_rate = clampf(yaw_rate, -limit * (1.0 - 0.3 * float(G_wet())), limit * (1.0 - 0.3 * float(G_wet())))
+	var limit := (24.0 if handbrake else 14.5) / maxf(absf(speed), 3.0)
+	var grip := lerpf(1.0, 0.58, wet)
+	yaw_rate = clampf(yaw_rate, -limit * grip, limit * grip)
 	yaw += yaw_rate * delta
-	lateral -= yaw_rate * speed * delta * (0.55 if hb else 0.12)
-	lateral = move_toward(lateral, 0.0, (2.5 if hb else 14.0) * (1.0 - 0.45 * G_wet()) * delta + absf(lateral) * delta * 2.0)
+	lateral -= yaw_rate * speed * delta * (0.48 if hb else 0.075)
+	lateral = move_toward(lateral, 0.0, (3.0 if hb else 11.5) * grip * delta + absf(lateral) * delta * 1.65)
 	rotation.y = yaw
 	var side := Vector3(cos(yaw), 0, -sin(yaw))
 	velocity = forward() * speed + side * lateral
@@ -151,17 +154,30 @@ func _physics_process(delta: float) -> void:
 			Audio.play("bump", clampf(absf(speed) / 25.0, 0.2, 1.0))
 		speed *= 1.0 - clampf(impact, 0.0, 1.0) * 0.6
 		lateral *= 0.5
-	# Visual: wheels, suspension roll and pitch.
+	# Four-corner ground sampling gives the body a small spring/damper response.
+	var acc := (speed - accel_before) / maxf(delta, 0.001)
+	var fwd := forward()
+	var side_vec := Vector3(cos(yaw), 0, -sin(yaw))
+	var front_h := City.ground_height(global_position + fwd * (WHEELBASE * 0.43))
+	var rear_h := City.ground_height(global_position - fwd * (WHEELBASE * 0.43))
+	var left_h := City.ground_height(global_position - side_vec * 0.78)
+	var right_h := City.ground_height(global_position + side_vec * 0.78)
+	var ground_h := (front_h + rear_h + left_h + right_h) * 0.25
+	var spring_target := clampf(-acc * 0.0011, -0.045, 0.035)
+	_suspension_y = lerpf(_suspension_y, spring_target, 1.0 - exp(-delta * 9.0))
+	_roll = lerpf(_roll, clampf(atan2(right_h - left_h, 1.56) + yaw_rate * speed * 0.0018, -0.09, 0.09), delta * 5.5)
+	_pitch = lerpf(_pitch, clampf(atan2(rear_h - front_h, WHEELBASE * 0.86) - acc * 0.0013, -0.075, 0.075), delta * 5.5)
 	_spin = fposmod(_spin + speed / 0.38 * delta, TAU)
 	for w in wheels:
 		var basis: Basis = w[1]
 		var steer_basis := Basis(Vector3(0, 0, 1), _steer_angle) if w[2] else Basis()
 		w[0].transform.basis = steer_basis * Basis(Vector3.RIGHT, _spin) * basis
-	var acc := (speed - accel_before) / maxf(delta, 0.001)
-	_roll = lerpf(_roll, clampf(yaw_rate * speed * 0.0045, -0.06, 0.06), delta * 6.0)
-	_pitch = lerpf(_pitch, clampf(-acc * 0.0025, -0.035, 0.045), delta * 6.0)
+		var local_wheel: Vector3 = w[3]
+		var wheel_world := global_position + Basis(Vector3.UP, yaw) * Vector3(local_wheel.x, 0, local_wheel.z)
+		var wheel_ground := City.ground_height(wheel_world)
+		w[0].position.y = local_wheel.y + clampf((wheel_ground - ground_h) * 0.45, -0.09, 0.09)
 	visual.rotation = Vector3(_pitch, 0, _roll)
-	visual.position.y = City.ground_height(global_position)
+	visual.position.y = ground_h + _suspension_y
 	if active:
 		var use := (0.0004 + absf(t) * 0.0009) * delta * (1.0 if absf(speed) > 0.5 or t > 0 else 0.1)
 		if float(G.state.fuel) > 0.0:

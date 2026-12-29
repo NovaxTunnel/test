@@ -15,7 +15,7 @@ const PRESETS := [
 ]
 const ACHIEVEMENTS := ["A_FIRST_DRIVE", "A_TILES_10", "A_TILES_ALL", "A_STORY", "A_TAXI", "A_SPEED", "A_WALK"]
 
-var settings := {"preset": 1, "scale": 0.75, "shadows": 1, "fps": false, "music": 0.6, "sfx": 0.8, "sens": 1.0, "weather": 0}
+var settings := {"preset": 1, "scale": 0.75, "shadows": 1, "fps": false, "music": 0.6, "sfx": 0.8, "sens": 1.0, "weather": 0, "msaa": 0, "smooth": true}
 var state := {}
 var pending_load := {}
 
@@ -28,7 +28,7 @@ func reset_state() -> void:
 	state = {
 		"money": 500000, "mission": 0, "step": 0, "tiles": [], "ach": [], "time": 9.5,
 		"pos": [], "yaw": 0.0, "car": [], "car_yaw": 0.0, "fuel": 1.0, "in_car": false,
-		"paint": 0, "taxi_count": 0, "walked": 0.0, "messages": [], "tutorial": false,
+		"paint": 0, "taxi_count": 0, "walked": 0.0, "messages": [], "tutorial": false, "gear": [], "selected_gadget": "fire_orb",
 	}
 
 ## Converts western digits to Persian digits.

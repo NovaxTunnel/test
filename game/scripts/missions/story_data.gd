@@ -50,4 +50,21 @@ const MISSIONS := [
 		{"type": "collect", "obj": "M9_O1", "points": PHOTOS},
 		{"type": "talk", "obj": "M9_O2", "npc": "nasrin", "lines": [["NAME_NASRIN", "DL_M9_1"], ["NAME_ARASH", "DL_M9_2"]]}
 	]}
+
+	,{"id": "M10", "reward": 380000, "steps": [
+		{"type": "talk", "obj": "M10_O1", "npc": "sara", "lines": [["NAME_SARA", "DL_M10_1"], ["NAME_ARASH", "DL_M10_2"]]},
+		{"type": "goto", "obj": "M10_O2", "pos": Vector3(396, 0, 485), "radius": 10.0, "lines": [["NAME_ARASH", "DL_M10_3"]]},
+		{"type": "talk", "obj": "M10_O3", "npc": "kaveh", "lines": [["NAME_KAVEH", "DL_M10_4"]]}
+	]},
+	{"id": "M11", "reward": 460000, "steps": [
+		{"type": "talk", "obj": "M11_O1", "npc": "bahram", "lines": [["NAME_BAHRAM", "DL_M11_1"]]},
+		{"type": "collect", "obj": "M11_O2", "points": DELIVERIES},
+		{"type": "talk", "obj": "M11_O3", "npc": "bahram", "lines": [["NAME_BAHRAM", "DL_M11_2"]]}
+	]},
+	{"id": "M12", "reward": 540000, "steps": [
+		{"type": "talk", "obj": "M12_O1", "npc": "nasrin", "lines": [["NAME_NASRIN", "DL_M12_1"]]},
+		{"type": "deliver", "obj": "M12_O2", "points": [Vector3(216, 0, 432), Vector3(216, 0, 288), Vector3(0, 0, 288)], "time": 240.0},
+		{"type": "talk", "obj": "M12_O3", "npc": "nasrin", "lines": [["NAME_NASRIN", "DL_M12_2"]]}
+	]}
+
 ]

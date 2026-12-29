@@ -1,14 +1,13 @@
-name: Android build
+name: Android build and release
 
 on:
   push:
-    branches: [main, feature/mehrava-expanded-gameplay]
+    branches: [main, feature/mehrava-expanded-gameplay, feature/mehrava-safe-expansion, feature/60fps-msaa-driving-tuning, feature/mehrava-performance-fixes]
   workflow_dispatch:
-    inputs:
-      release_tag:
-        description: "Publish a GitHub Release with this tag (for example v0.1.0). Leave empty for none."
-        required: false
-        default: ""
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -19,7 +18,7 @@ env:
 jobs:
   android:
     runs-on: ubuntu-22.04
-    timeout-minutes: 45
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
 
@@ -50,7 +49,28 @@ jobs:
           unzip -q -j "$templates" templates/android_release.apk templates/android_debug.apk templates/version.txt -d "$dest"
           echo "GODOT=$PWD/Godot_v${GODOT_VERSION}-stable_linux.x86_64" >> "$GITHUB_ENV"
 
-      - name: Import, test, export and verify APK
+      - name: Prepare version and previous patch base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          APP_VERSION="0.1.${GITHUB_RUN_NUMBER}"
+          APP_VERSION_CODE="${GITHUB_RUN_NUMBER}"
+          echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
+          echo "APP_VERSION_CODE=$APP_VERSION_CODE" >> "$GITHUB_ENV"
+          mkdir -p game/build
+          if gh release view mehrava-base >/dev/null 2>&1; then
+            gh release download mehrava-base --pattern mehrava-base.pck --pattern base-version.txt --dir game/build
+            mv game/build/mehrava-base.pck game/build/previous-base.pck
+            echo "Previous patch base: $(cat game/build/base-version.txt)"
+          else
+            echo "No patch base exists yet; this is the bootstrap release."
+          fi
+          sed -i "s#^config/version=.*#config/version=\"$APP_VERSION\"#" game/project.godot
+          sed -i "s#^version/code=.*#version/code=$APP_VERSION_CODE#" game/export_presets.cfg
+          sed -i "s#^version/name=.*#version/name=\"$APP_VERSION\"#" game/export_presets.cfg
+
+      - name: Import, test, export APK and PCK patches
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEY_USER: ${{ secrets.ANDROID_KEYSTORE_USER }}
@@ -64,7 +84,37 @@ jobs:
           fi
           bash game/tools/build_android.sh
 
-      - uses: actions/upload-artifact@v4
+      - name: Create update manifest
+        run: |
+          set -euo pipefail
+          TAG="v$APP_VERSION"
+          PATCH_AVAILABLE=false
+          BASE_VERSION=""
+          PATCH_URL=""
+          PATCH_SHA256=""
+          if [ -s game/build/mehrava-update.pck ] && [ -s game/build/previous-base.pck ]; then
+            PATCH_AVAILABLE=true
+            BASE_VERSION="$(cat game/build/base-version.txt)"
+            PATCH_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/mehrava-update.pck"
+            PATCH_SHA256="$(sha256sum game/build/mehrava-update.pck | cut -d ' ' -f 1)"
+          fi
+          APK_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/mehrava.apk"
+          NOTES="$(git log -1 --pretty=%s)"
+          jq -n \
+            --arg version "$APP_VERSION" \
+            --arg base_version "$BASE_VERSION" \
+            --arg tag "$TAG" \
+            --arg patch_url "$PATCH_URL" \
+            --arg patch_sha256 "$PATCH_SHA256" \
+            --arg apk_url "$APK_URL" \
+            --arg notes "$NOTES" \
+            --argjson patch_available "$PATCH_AVAILABLE" \
+            '{version:$version,base_version:$base_version,tag:$tag,patch_available:$patch_available,patch_url:$patch_url,patch_sha256:$patch_sha256,apk_url:$apk_url,notes:$notes}' \
+            > game/build/update.json
+          printf '%s\n' "$APP_VERSION" > game/build/base-version.txt
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
         with:
           name: mehrava-android-apk
           path: |
@@ -72,11 +122,32 @@ jobs:
             game/build/mehrava.apk.sha256
           if-no-files-found: error
 
-      - name: Publish GitHub Release
-        if: github.event_name == 'workflow_dispatch' && startsWith(inputs.release_tag, 'v')
+      - name: Publish versioned GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.release_tag }}
         run: |
-          gh release create "$TAG" game/build/mehrava.apk game/build/mehrava.apk.sha256 \
-            --title "Mehrava $TAG" --notes "Android (arm64) build of commit $GITHUB_SHA." --target "$GITHUB_SHA"
+          set -euo pipefail
+          TAG="v$APP_VERSION"
+          ASSETS=(game/build/mehrava.apk game/build/mehrava.apk.sha256 game/build/update.json)
+          if [ -s game/build/mehrava-update.pck ] && [ -s game/build/previous-base.pck ]; then
+            ASSETS+=(game/build/mehrava-update.pck)
+          fi
+          gh release create "$TAG" "${ASSETS[@]}" \
+            --title "شهر مهرآوا $TAG" \
+            --notes "Android arm64 release for commit $GITHUB_SHA.\n\n$((0))" \
+            --target "$GITHUB_SHA"
+
+      - name: Refresh rolling PCK base for the next release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$APP_VERSION" > game/build/base-version.txt
+          if gh release view mehrava-base >/dev/null 2>&1; then
+            gh release upload mehrava-base game/build/mehrava-base.pck game/build/base-version.txt --clobber
+          else
+            gh release create mehrava-base game/build/mehrava-base.pck game/build/base-version.txt \
+              --title "Mehrava rolling patch base" \
+              --notes "Internal base pack used to generate incremental Godot PCK updates." \
+              --prerelease --target "$GITHUB_SHA"
+          fi

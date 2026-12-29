@@ -31,6 +31,7 @@ func open(name_: String) -> void:
 	content.add_child(shade)
 	match name_:
 		"main": _main()
+		"safety": _safety()
 		"pause": _pause()
 		"settings": _settings()
 		"save": _slots(true)
@@ -38,6 +39,7 @@ func open(name_: String) -> void:
 		"help": _text("HELP_TITLE", tr("HELP_BODY"))
 		"credits": _text("MENU_CREDITS", tr("CREDITS_BODY"))
 		"phone": _phone("PHONE_MAP")
+		"jail": _jail()
 
 func _center(width: float) -> VBoxContainer:
 	var cc := CenterContainer.new()
@@ -77,12 +79,25 @@ func _main() -> void:
 	var slot := G.latest_slot()
 	if slot >= 0:
 		col.add_child(UI.button(tr("MENU_CONTINUE"), func(): world.load_slot(slot), Vector2(360, 58)))
-	col.add_child(UI.button(tr("MENU_NEW"), func(): world.new_game(), Vector2(360, 58)))
+	col.add_child(UI.button(tr("MENU_NEW"), func(): open("safety"), Vector2(360, 58)))
 	col.add_child(UI.button(tr("MENU_LOAD"), func(): _sub("load"), Vector2(360, 58)))
 	col.add_child(UI.button(tr("MENU_SETTINGS"), func(): _sub("settings"), Vector2(360, 58)))
 	col.add_child(UI.button(tr("MENU_HELP"), func(): _sub("help"), Vector2(360, 58)))
 	col.add_child(UI.button(tr("MENU_CREDITS"), func(): _sub("credits"), Vector2(360, 58)))
 	col.add_child(UI.button(tr("MENU_QUIT"), func(): get_tree().quit(), Vector2(360, 58)))
+
+func _safety() -> void:
+	var v := _center(560)
+	v.add_child(UI.label(tr("SAFETY_TITLE"), 34, UI.GOLD, "Black"))
+	_line(v, tr("SAFETY_BODY"), 22, Color.WHITE)
+	v.add_child(UI.button(tr("SAFETY_ACCEPT"), func(): world.new_game(), Vector2(420, 58)))
+	v.add_child(UI.button(tr("BACK"), func(): open("main"), Vector2(300, 48)))
+
+func _jail() -> void:
+	var v := _center(620)
+	v.add_child(UI.label(tr("JAIL_TITLE"), 42, UI.GOLD, "Black"))
+	_line(v, tr("JAIL_BODY"), 25, Color.WHITE)
+	v.add_child(UI.button(tr("JAIL_RETURN"), func(): world.release_from_jail(), Vector2(420, 60)))
 
 func _pause() -> void:
 	var v := _center(440)
@@ -120,6 +135,15 @@ func _choice(options: Array, current: int, apply: Callable) -> Button:
 		apply.call(state[0]))
 	return b
 
+func _option_select(options: Array, current: int, apply: Callable) -> OptionButton:
+	var selector := OptionButton.new()
+	selector.custom_minimum_size = Vector2(300, 46)
+	for option in options:
+		selector.add_item(str(option))
+	selector.select(clampi(current, 0, options.size() - 1))
+	selector.item_selected.connect(apply)
+	return selector
+
 func _slider(lo: float, hi: float, value: float, apply: Callable) -> HSlider:
 	var s := HSlider.new()
 	s.min_value = lo
@@ -142,6 +166,12 @@ func _settings() -> void:
 		G.commit_settings()))
 	_row(v, "SET_SHADOWS", _choice(["SHADOW_OFF", "SHADOW_LOW", "SHADOW_HIGH"], int(G.settings.shadows), func(i):
 		G.settings.shadows = i
+		G.commit_settings()))
+	_row(v, "MSAA", _option_select(["خاموش", "۲ برابر", "۴ برابر", "۸ برابر"], int(G.settings.msaa), func(i):
+		G.settings.msaa = i
+		G.commit_settings()))
+	_row(v, "روان‌سازی خودکار", _choice(["خاموش", "روشن"], 1 if bool(G.settings.smooth) else 0, func(i):
+		G.settings.smooth = i == 1
 		G.commit_settings()))
 	_row(v, "SET_FPS", _choice(["OFF", "ON"], int(G.settings.fps), func(i):
 		G.settings.fps = i == 1
@@ -203,7 +233,7 @@ func _phone(tab: String) -> void:
 	v.add_child(mode_button)
 	var tabs := HBoxContainer.new()
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
-	for t in ["PHONE_MAP", "PHONE_MISSIONS", "PHONE_MESSAGES", "PHONE_CARS", "PHONE_ACH"]:
+	for t in ["PHONE_MAP", "PHONE_MISSIONS", "PHONE_MESSAGES", "PHONE_CARS", "PHONE_ACH", "PHONE_GEAR"]:
 		var b := UI.button(tr(t), func(): _phone(t), Vector2(82 if world.phone_handheld else 176, 52))
 		if t == tab:
 			b.add_theme_stylebox_override("normal", UI.box(Color(0.08, 0.5, 0.5), 16, UI.GOLD, 2, 10))
@@ -248,6 +278,36 @@ func _phone(tab: String) -> void:
 			for type in CarModels.TYPES:
 				_line(body, "• " + tr(type.name), 21, Color(0.75, 0.82, 0.88))
 			_line(body, "• " + tr("CAR_TAXI"), 21, Color(0.75, 0.82, 0.88))
+		"PHONE_GEAR":
+			_line(body, tr("GEAR_TITLE"), 28, UI.GOLD)
+			_line(body, tr("GEAR_NOTICE"), 18, UI.ACCENT)
+			_line(body, tr("GEAR_FIRE_STATS"), 17, Color(1.0, 0.55, 0.3))
+			_line(body, tr("GEAR_WATER_STATS"), 17, Color(0.3, 0.8, 1.0))
+			for item in [{"id":"vest","name":"GEAR_VEST","price":90000},{"id":"helmet","name":"GEAR_HELMET","price":55000},{"id":"jacket","name":"GEAR_JACKET","price":70000},{"id":"gloves","name":"GEAR_GLOVES","price":35000},{"id":"fire_orb","name":"GEAR_FIRE","price":180000},{"id":"water_blaster","name":"GEAR_WATER","price":160000}]:
+				var owned: bool = item.id in G.state.get("gear", [])
+				var equipped: bool = item.id == G.state.get("selected_gadget", "fire_orb")
+				var row := HBoxContainer.new()
+				row.add_child(UI.label(tr(item.name) + " • " + G.money_text(item.price), 19, Color.WHITE))
+				if item.id in ["fire_orb", "water_blaster"] and owned:
+					row.add_child(UI.button(tr("GEAR_EQUIPPED") if equipped else tr("GEAR_EQUIP"), func():
+						G.state.selected_gadget = item.id
+						world._refresh_gadget_prop()
+						_phone("PHONE_GEAR"), Vector2(130, 44)))
+				var buy := UI.button(tr("GEAR_OWNED") if owned else tr("GEAR_BUY"), func():
+					if item.id in G.state.get("gear", []):
+						return
+					if G.spend(item.price):
+						if not G.state.has("gear"):
+							G.state.gear = []
+						G.state.gear.append(item.id)
+						if item.id in ["fire_orb", "water_blaster"] and not (G.state.get("selected_gadget", "") in G.state.gear):
+							G.state.selected_gadget = item.id
+						world._refresh_gadget_prop()
+						_phone("PHONE_GEAR")
+				, Vector2(150, 44))
+				buy.disabled = owned
+				row.add_child(buy)
+				body.add_child(row)
 		"PHONE_ACH":
 			for id in G.ACHIEVEMENTS:
 				var got: bool = id in G.state.ach

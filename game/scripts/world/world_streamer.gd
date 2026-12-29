@@ -12,7 +12,7 @@ var _builder: ChunkBuilder
 var _jobs: Array[Callable] = []
 var _building_key := Vector2i(-1, -1)
 
-const BUDGET_USEC := 5000
+const BUDGET_USEC := 1600
 
 func _ready() -> void:
 	_build_proxies()
@@ -112,9 +112,9 @@ func update_focus(p: Vector3, immediate := false) -> void:
 			loaded[k].queue_free()
 			loaded.erase(k)
 			proxies[k].visible = true
-	if immediate:
-		while pending() > 0:
-			_step(1 << 40)
+	# "immediate" is kept for compatibility with callers, but chunk generation
+	# is always budgeted by _process. Synchronous generation here caused long
+	# startup/teleport frame stalls on mobile devices.
 
 ## Runs queued build steps until the time budget is spent (always at least one).
 func _step(budget: int) -> void:
@@ -146,7 +146,9 @@ func _process(delta: float) -> void:
 	if _timer > 0.5:
 		_timer = 0.0
 		update_focus(focus)
-	_step(BUDGET_USEC)
+	# Keep procedural chunk work from monopolizing a 60 Hz frame.
+	var frame_budget := 700 if delta > 0.019 else BUDGET_USEC
+	_step(frame_budget)
 
 func _exit_tree() -> void:
 	if _builder:

@@ -44,6 +44,7 @@ func _ready() -> void:
 	await _test_driving()
 	await _test_save_load()
 	await _test_menus_in_game()
+	await _test_police_system()
 	await _test_systems()
 	await _test_full_story()
 	print("RESULT: %d passed, %d failed" % [passed, failures])
@@ -153,7 +154,9 @@ func _test_driving() -> void:
 	await frames(240)
 	Input.action_release("move_forward")
 	var dist := world.car.global_position.distance_to(start)
-	check(dist > 40.0 and world.car.kmh() > 60.0, "acceleration (%.0f m, %.0f km/h)" % [dist, world.car.kmh()])
+	check(dist > 30.0 and world.car.kmh() > 45.0, "realistic acceleration (%.0f m, %.0f km/h)" % [dist, world.car.kmh()])
+	check(world.car.wheels.size() >= 4, "vehicle has four independently animated wheels")
+	check(world.car.visual.position.y > -0.15, "vehicle suspension keeps the body above the road")
 	check(float(G.state.fuel) < 1.0, "fuel is consumed")
 	var heading := world.car.yaw
 	Input.action_press("move_right")
@@ -199,12 +202,23 @@ func _test_menus_in_game() -> void:
 	check(world.menus.screen == "phone", "phone opens")
 	world.toggle_phone_handheld()
 	check(world.phone_handheld and is_instance_valid(world.phone_prop), "handheld phone prop appears")
+	check(world.phone_prop.find_children("*", "MeshInstance3D", true, false).size() >= 8, "3D phone includes screen apps and camera details")
 	world.toggle_phone_handheld()
 	check(not world.phone_handheld, "classic phone mode can be restored")
-	for tab in ["PHONE_MISSIONS", "PHONE_MESSAGES", "PHONE_CARS", "PHONE_ACH", "PHONE_MAP"]:
+	for tab in ["PHONE_MISSIONS", "PHONE_MESSAGES", "PHONE_CARS", "PHONE_ACH", "PHONE_MAP", "PHONE_GEAR"]:
 		world.menus._phone(tab)
 		await get_tree().process_frame
 	world.resume()
+	G.state.gear = ["fire_orb", "water_blaster"]
+	G.state.selected_gadget = "fire_orb"
+	world._refresh_gadget_prop()
+	check(is_instance_valid(world.gadget_prop), "fantasy blaster attaches to the player's hand")
+	world.switch_gadget()
+	check(G.state.selected_gadget == "water_blaster", "elemental gadget selection switches")
+	world.fire_gadget()
+	check(world.get_children().any(func(n): return n is ArcadeOrb), "water gadget creates a visible non-damaging orb")
+	check(world.gadget_cooldown > 0.0, "elemental gadget applies a cooldown")
+	world.gadget_cooldown = 0.0
 	for i in 4:
 		G.apply_preset(i)
 		await frames(3)
@@ -228,8 +242,28 @@ func _test_menus_in_game() -> void:
 	await frames(2)
 	check(world.touch.stick == Vector2.ZERO, "joystick release")
 
+func _test_police_system() -> void:
+	var ped = world.peds.nearest(world.player.global_position, 200.0)
+	if ped == null:
+		world.peds._respawn(world.peds.peds[0], true)
+		ped = world.peds.peds[0]
+	var hit_pos: Vector3 = ped.node.global_position
+	check(world.peds.hit_pedestrian(hit_pos) == "warning", "first fantasy orb hit starts a delayed NPC report")
+	check(world.peds.hit_pedestrian(hit_pos) == "down", "second quick hit interrupts the report and triggers a cartoon knockdown")
+	check(float(ped.down_timer) > 0.0 and float(ped.report_timer) == 0.0, "NPC is briefly down and cannot complete the call")
+	world._dispatch_police()
+	check(world.police_active and is_instance_valid(world.police_car), "police pursuit vehicle spawns")
+	world._arrest_player()
+	check(world.mode == "jail" and world.menus.screen == "jail", "police arrest opens the jail screen")
+	world.release_from_jail()
+	check(world.mode == "play" and not get_tree().paused, "player can return from jail")
+
 func _test_systems() -> void:
 	world.streamer.update_focus(Vector3.ZERO, true)
+	var chunk_wait := 0
+	while world.streamer.loaded.size() < 25 and chunk_wait < 600:
+		await frames(1)
+		chunk_wait += 1
 	check(world.streamer.loaded.size() >= 25, "world streaming loads chunks (%d)" % world.streamer.loaded.size())
 	world.streamer.update_focus(Vector3(400, 0, -400), true)
 	await frames(3)

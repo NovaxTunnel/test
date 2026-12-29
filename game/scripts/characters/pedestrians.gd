@@ -16,7 +16,7 @@ func set_count(n: int) -> void:
 		var i := peds.size()
 		var c := Character.create(Character.AVATARS[1 + i % (Character.AVATARS.size() - 1)])
 		add_child(c)
-		var p := {"node": c, "block": Vector2i.ZERO, "s": 0.0, "dir": 1, "speed": rng.randf_range(1.15, 1.6), "alive": false, "pause": 0.0, "dodge": Vector3.ZERO, "talk": 0.0}
+		var p := {"node": c, "block": Vector2i.ZERO, "s": 0.0, "dir": 1, "speed": rng.randf_range(1.15, 1.6), "alive": false, "pause": 0.0, "dodge": Vector3.ZERO, "talk": 0.0, "arcade_hits": 0, "report_timer": 0.0, "down_timer": 0.0}
 		peds.append(p)
 	while peds.size() > n:
 		var p: Dictionary = peds.pop_back()
@@ -49,6 +49,10 @@ func _respawn(p: Dictionary, anywhere := false) -> void:
 		p.s = s
 		p.dir = 1 if rng.randf() < 0.5 else -1
 		p.alive = true
+		p.arcade_hits = 0
+		p.report_timer = 0.0
+		p.down_timer = 0.0
+		p.node.rotation.z = 0.0
 		p.dodge = Vector3.ZERO
 		p.node.position = pos
 		p.node.play("walk")
@@ -59,6 +63,29 @@ func nearest(pos: Vector3, range_: float) -> Variant:
 		if p.alive and p.node.position.distance_to(pos) < range_:
 			return p
 	return null
+
+func hit_pedestrian(pos: Vector3) -> String:
+	var p = nearest(pos, 1.7)
+	if p == null or float(p.down_timer) > 0.0:
+		return "miss"
+	p.arcade_hits = int(p.arcade_hits) + 1
+	if int(p.arcade_hits) == 1:
+		p.report_timer = 2.2
+		return "warning"
+	# A second quick arcade hit interrupts the call and triggers a brief,
+	# non-graphic cartoon knockdown. The pedestrian recovers automatically.
+	p.report_timer = 0.0
+	p.down_timer = 4.5
+	p.node.rotation.z = PI / 2.0
+	p.node.play("idle")
+	return "down"
+
+var police_call_pending := false
+
+func consume_police_call() -> bool:
+	var pending := police_call_pending
+	police_call_pending = false
+	return pending
 
 func chat(p: Dictionary, towards: Vector3) -> String:
 	p.talk = 3.5
@@ -73,6 +100,19 @@ func _process(delta: float) -> void:
 		var p: Dictionary = peds[i]
 		var node: Character = p.node
 		var dist := node.position.distance_to(focus)
+		if float(p.report_timer) > 0.0:
+			p.report_timer = maxf(0.0, float(p.report_timer) - delta)
+			if p.report_timer <= 0.0:
+				police_call_pending = true
+		if float(p.down_timer) > 0.0:
+			p.down_timer = maxf(0.0, float(p.down_timer) - delta)
+			if p.down_timer <= 0.0:
+				node.rotation.z = 0.0
+				p.arcade_hits = 0
+				node.play("walk")
+			else:
+				node.visible = true
+				continue
 		if not p.alive or dist > 110.0:
 			p.alive = false
 			node.visible = false

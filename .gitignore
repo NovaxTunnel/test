@@ -1,6 +1,0 @@
-node_modules/
-dist/
-*.keystore
-*.jks
-*.apk
-.env

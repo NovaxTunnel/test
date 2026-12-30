@@ -1,0 +1,12 @@
+res://data/player_physics.tres::0f90e3da6046effc2374e7bb0d820004::1798634804::res://.godot/exported/133200997/export-6be964a6a0e719b4a6df436ed4ad6eb7-player_physics.res
+res://scenes/boot.tscn::0f99e55a750d67f9f61341a8e3103b47::1798634804::res://.godot/exported/133200997/export-c3c40bb4d42d26c7c74cc88080d6723d-boot.scn
+res://scenes/control_editor.tscn::ddd37ce0cb911a52693daf1c593ee9a4::1798634804::res://.godot/exported/133200997/export-5aa7ede164f3963103f17b4b2f9ee568-control_editor.scn
+res://scenes/cutscene.tscn::0d240f4cfb0a366a97648374c323bafe::1798634804::res://.godot/exported/133200997/export-8fb50c155b3d8e8bc22dadc931832e8e-cutscene.scn
+res://scenes/game.tscn::604045c83d80bdd1a24ff6ee8d5a4613::1798634804::res://.godot/exported/133200997/export-c2a7af834e91ff64325daddf58e45dc0-game.scn
+res://scenes/level_select.tscn::8d44bcd110847e9d01ffa6803f19af0e::1798634804::res://.godot/exported/133200997/export-0c939b19205267a005b2e63ce5e60e4d-level_select.scn
+res://scenes/main_menu.tscn::0c654718087a970813b28e4a764fb9d5::1798634804::res://.godot/exported/133200997/export-ea5c6ad4629af728dc514cefde332394-main_menu.scn
+res://scenes/records.tscn::968f6c96381e960df5af81ff1b1abb14::1798634804::res://.godot/exported/133200997/export-eefd03f189f8f4856a9697707142836e-records.scn
+res://scenes/settings.tscn::af45a02f54b3e337ead98ddf5e3855bf::1798634804::res://.godot/exported/133200997/export-7416c78d345eded4b396246a6c8adbe0-settings.scn
+res://scenes/shop.tscn::a5c16bb2404352ea51f67a1ea8856f64::1798634804::res://.godot/exported/133200997/export-4b603ba22abe1ca4e7b53e2c2e7d249e-shop.scn
+res://scenes/upgrades.tscn::83d0a49d984c7afe1902f67196e4f89d::1798634804::res://.godot/exported/133200997/export-949ee0c62aec026a5b3cc76ff5f49c8c-upgrades.scn
+res://scenes/world_map.tscn::60f8cea7ffeb93615180d1f73d2f2f30::1798634804::res://.godot/exported/133200997/export-d0995d4541aaa0ba5ec839a346ab0bf7-world_map.scn

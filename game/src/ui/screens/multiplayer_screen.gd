@@ -21,6 +21,13 @@ func _ready() -> void:
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body_scroll.add_child(body)
 	body.add_child(UI.paragraph("همه‌ی گوشی‌ها باید به یک وای‌فای یا هات‌اسپات وصل باشند. اینترنت لازم نیست.", 18 if compact else 24))
+	rooms_box = UI.vbox(6)
+	if compact:
+		body.add_child(UI.label("اتاق‌های پیدا‌شده در شبکه:", 20, UI.MUTED))
+		var room_scroll := UI.scroll(rooms_box)
+		room_scroll.custom_minimum_size.y = 90
+		room_scroll.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		body.add_child(room_scroll)
 	var count_row: Container = GridContainer.new() if compact else UI.hbox(12)
 	if compact:
 		(count_row as GridContainer).columns = 4
@@ -75,18 +82,14 @@ func _ready() -> void:
 	join_panel.add_child(j)
 	j.add_child(UI.label("پیوستن به اتاق", 34, UI.GOLD))
 	code_edit = LineEdit.new()
-	code_edit.placeholder_text = "کد ۷ نویسه‌ای اتاق"
-	code_edit.max_length = 7
+	code_edit.placeholder_text = "کد ۳ حرفی اتاق"
+	code_edit.max_length = 3
 	code_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	code_edit.custom_minimum_size.y = 62 if compact else 76
 	code_edit.add_theme_font_size_override("font_size", 28 if compact else 36)
-	rooms_box = UI.vbox(6)
 	var room_scroll := UI.scroll(rooms_box)
 	room_scroll.custom_minimum_size.y = 116 if compact else 150
 	room_scroll.size_flags_vertical = Control.SIZE_SHRINK_BEGIN if compact else Control.SIZE_EXPAND_FILL
-	if compact:
-		j.add_child(UI.label("اتاق‌های پیدا‌شده در شبکه:", 20, UI.MUTED))
-		j.add_child(room_scroll)
 	j.add_child(code_edit)
 	j.add_child(UI.button("پیوستن", func(): _join(code_edit.text), UI.BLUE, 30 if compact else 36, Vector2(280, 72) if compact else Vector2(340, 90)))
 	if not compact:

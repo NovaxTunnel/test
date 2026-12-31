@@ -106,9 +106,14 @@ func step(dt: float) -> void:
 		"round_end":
 			state_t -= dt
 			if state_t <= 0.0:
-				if score[0] >= rounds_to_win or score[1] >= rounds_to_win:
+				var best_score := -1
+				winner = 0
+				for i in score.size():
+					if score[i] > best_score:
+						best_score = score[i]
+						winner = i
+				if best_score >= rounds_to_win:
 					state = "over"
-					winner = 0 if score[0] > score[1] else 1
 					emit("over", {"winner": winner})
 				else:
 					_reset_round()
@@ -176,22 +181,41 @@ func _rules(dt: float) -> void:
 			elif not player_alive:
 				_finish(1)
 		_:
-			time_left -= dt
-			var alive := [false, false]
-			var ratio := [0.0, 0.0]
+			var team_total := 0
 			for f in fighters:
-				if f.alive and not f.is_summon:
+				if not f.is_summon:
+					team_total = maxi(team_total, f.team + 1)
+			while score.size() < team_total:
+				score.append(0)
+			var alive: Array[bool] = []
+			var ratio: Array[float] = []
+			for i in score.size():
+				alive.append(false)
+				ratio.append(0.0)
+			for f in fighters:
+				if f.alive and not f.is_summon and f.team < alive.size():
 					alive[f.team] = true
-					ratio[f.team] = f.hp / f.max_hp
-			if not alive[0] or not alive[1] or time_left <= 0.0:
-				var w := 0
-				if not alive[0] or (alive[1] and ratio[1] > ratio[0]):
-					w = 1
-				score[w] += 1
-				state = "round_end"
-				state_t = 2.4
-				emit("round", {"winner": w})
-
+					ratio[f.team] = maxf(ratio[f.team], f.hp / f.max_hp)
+			var living_teams := 0
+			var winner_team := -1
+			var best_ratio := -1.0
+			for i in alive.size():
+				if alive[i]:
+					living_teams += 1
+					if ratio[i] > best_ratio:
+						best_ratio = ratio[i]
+						winner_team = i
+			time_left -= dt
+			if living_teams <= 1 or time_left <= 0.0:
+				if winner_team < 0:
+					winner_team = 0
+				score[winner_team] += 1
+				emit("round", {"winner": winner_team})
+				if score[winner_team] >= rounds_to_win or living_teams <= 1:
+					_finish(winner_team)
+				else:
+					state = "round_end"
+					state_t = 2.4
 func _finish(w: int) -> void:
 	winner = w
 	state = "over"

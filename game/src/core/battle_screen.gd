@@ -61,7 +61,9 @@ func _setup_offline() -> void:
 			var e: Dictionary = cfg.foe
 			var foe := sim.add_fighter(PetDB.get_pet(e.pet), 1, Vector2(0, -7), e.level, e.stage, e.alt)
 			var diff: int = cfg.difficulty
-			ais[foe.id] = AIController.new(diff)
+			# Practice mode is a passive dummy: never attach an AI controller.
+			if cfg.mode != "practice":
+				ais[foe.id] = AIController.new(diff)
 			if diff == 0:
 				foe.max_hp *= 0.8
 				foe.hp = foe.max_hp

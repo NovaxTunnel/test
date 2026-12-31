@@ -36,7 +36,7 @@ func defaults() -> Dictionary:
 		"version": 1, "coins": 500, "xp": 0, "selected": owned[0], "owned": owned, "levels": {}, "stages": {},
 		"cosmetics": {}, "achievements": [], "history": [], "daily": {}, "tutorial_seen": false,
 		"stats": {"matches": 0, "wins": 0, "losses": 0, "damage": 0, "ultimates": 0, "evolutions": 0, "boss_wins": 0, "best_wave": 0, "tournaments": 0, "mp_matches": 0},
-		"settings": {"music": 0.6, "sfx": 0.8, "quality": 1, "fps": 0, "shake": true, "numbers": true},
+		"settings": {"music": 0.6, "sfx": 0.8, "quality": 1, "fps": 0, "shake": true, "numbers": true, "stick_fixed": false},
 	}
 
 func load_game() -> void:

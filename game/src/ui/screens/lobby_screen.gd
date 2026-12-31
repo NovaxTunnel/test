@@ -51,10 +51,13 @@ func _ready() -> void:
 	oh.add_child(difficulty_label)
 	for i in 4:
 		oh.add_child(UI.button(DIFFICULTIES[i], func(): Net.set_lobby_option("difficulty", i), [UI.GREEN, UI.BLUE, UI.VIOLET, UI.PINK][i], 20))
-	oh.add_child(UI.button("تیمی: " + ("روشن" if Net.lobby.team_mode else "خاموش"), func():
-		Net.set_lobby_option("team_mode", not bool(Net.lobby.team_mode)), UI.GOLD, 22))
-	oh.add_child(UI.button("رنگ تیم ۱", func(): _cycle_color(0), UI.CYAN, 20))
-	oh.add_child(UI.button("رنگ تیم ۲", func(): _cycle_color(1), UI.PINK, 20))
+	team_mode_button = UI.button("تیمی: " + ("روشن" if Net.lobby.team_mode else "خاموش"), func():
+		Net.set_lobby_option("team_mode", not bool(Net.lobby.team_mode)), UI.GOLD, 22)
+	oh.add_child(team_mode_button)
+	team_color_buttons.append(UI.button("رنگ تیم ۱", func(): _cycle_color(0), UI.BLUE, 20))
+	team_color_buttons.append(UI.button("رنگ تیم ۲", func(): _cycle_color(1), UI.PINK, 20))
+	oh.add_child(team_color_buttons[0])
+	oh.add_child(team_color_buttons[1])
 	var grid := GridContainer.new()
 	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", 12)

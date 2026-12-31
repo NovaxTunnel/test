@@ -279,6 +279,11 @@ func _update_fighter(f: Fighter, dt: float) -> void:
 		if f.shield_t <= 0.0:
 			f.shield = 0.0
 
+	# Practice dummy is a stationary, non-combat target: no movement, AI, or casts.
+	if f.is_dummy:
+		f.input = {"mv": Vector2.ZERO, "btn": 0, "aim": Vector2.ZERO, "target": -1}
+		f.vel = Vector2.ZERO
+		return
 	if f.is_summon:
 		_summon_brain(f)
 	var mv: Vector2 = f.input.get("mv", Vector2.ZERO)
@@ -328,6 +333,8 @@ func _separate() -> void:
 			var b := fighters[j]
 			if not b.alive:
 				continue
+			if a.is_dummy or b.is_dummy:
+				continue # Keep practice dummy fixed in place.
 			var d := b.pos - a.pos
 			var m := a.radius + b.radius
 			var l := d.length()

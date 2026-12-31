@@ -149,7 +149,16 @@ func challenge(id: String) -> Dictionary:
 	return CHALLENGES[0]
 
 func _on_net_match(config: Dictionary) -> void:
-	var cfg := {"mode": Net.role, "arena": config.arena, "players": config.players, "difficulty": 1}
+	var cfg := {
+		"mode": Net.role,
+		"arena": str(config.get("arena", "forest")),
+		"players": config.get("players", []).duplicate(true),
+		"difficulty": int(config.get("difficulty", 1)),
+		"ai_count": int(config.get("ai_count", 0)),
+		"ai_pets": config.get("ai_pets", []).duplicate(true),
+		"team_mode": bool(config.get("team_mode", false)),
+		"team_colors": config.get("team_colors", [0, 2]).duplicate(true)
+	}
 	goto("battle", cfg)
 
 func _on_peer_left() -> void:

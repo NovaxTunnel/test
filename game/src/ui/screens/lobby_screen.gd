@@ -1,101 +1,133 @@
 extends Control
-## Pre-match lobby shared by host and guest.
+## Host-configurable local lobby for up to eight players, AI, teams and map.
 
-const SKINS := ["اصلی", "درخشان", "شبانه", "زرین"]
+const SKINS := ["آبی", "قرمز", "بنفش", "زرد", "سبز", "نارنجی", "صورتی", "فیروزه‌ای"]
 const HATS := ["none", "crown", "cap", "flower", "halo", "scarf", "glasses"]
 const HAT_NAMES := ["هیچ", "تاج", "کلاه", "گل", "هاله", "شال", "عینک"]
+const DIFFICULTIES := ["آسان", "معمولی", "سخت", "افسانه‌ای"]
 
 var mine: Dictionary
-var cards := [null, null]
+var cards: Array = []
 var status: Label
 var start_button: Button
 var ready_button: Button
 var arena_button: Button
+var ai_label: Label
+var difficulty_label: Label
 var picker: Control
 
 func _ready() -> void:
 	var idx := Net.my_index()
-	var current: Variant = Net.lobby.players[idx]
+	var current: Variant = Net.lobby.players[idx] if idx < Net.lobby.players.size() else null
 	if current:
 		mine = current.duplicate(true)
 	else:
-		var c := Save.cosmetic(Save.data.selected)
-		mine = Net.profile(Save.data.selected, c, c.alt)
+		mine = Net.profile(Save.data.selected, Save.cosmetic(Save.data.selected), Save.cosmetic(Save.data.selected).alt)
 	mine.ready = false
-
-	var v := UI.page(self, "اتاق مبارزه", on_back)
-	var top := UI.hbox(20)
+	var v := UI.page(self, "لابی بازی محلی · حداکثر ۸ نفر", on_back)
+	var top := UI.hbox(16)
 	v.add_child(top)
-	top.add_child(UI.label("کد اتاق:", 30, UI.MUTED))
-	var code := UI.label(Net.code, 48, UI.GOLD)
+	top.add_child(UI.label("کد اتاق:", 28, UI.MUTED))
+	var code := UI.label(Net.code, 42, UI.GOLD)
 	code.text_direction = Control.TEXT_DIRECTION_LTR
 	top.add_child(code)
 	top.add_child(UI.spacer())
-	arena_button = UI.button("", func():
-		var i := 0
-		for k in ArenaDefs.LIST.size():
-			if ArenaDefs.LIST[k].id == Net.lobby.arena:
-				i = k
-		Net.set_arena(ArenaDefs.LIST[(i + 1) % ArenaDefs.LIST.size()].id), UI.VIOLET, 26, Vector2(380, 66))
+	arena_button = UI.button("انتخاب میدان", _open_arenas, UI.VIOLET, 24, Vector2(280, 64))
 	arena_button.disabled = Net.role != "host"
 	top.add_child(arena_button)
-
-	var row := UI.hbox(24)
-	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	v.add_child(row)
-	for i in 2:
-		var p := UI.panel(Color(0.12, 0.18, 0.38, 0.95) if i == 0 else Color(0.34, 0.1, 0.24, 0.95))
-		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(p)
-		var h := UI.hbox(12)
-		p.add_child(h)
-		var left := UI.vbox(6)
-		left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(left)
-		var title := UI.label(("بازیکن اول (میزبان)" if i == 0 else "بازیکن دوم") + (" · شما" if i == idx else ""), 25, UI.GOLD)
-		left.add_child(title)
-		var preview := PetPreview.new()
-		preview.custom_minimum_size = Vector2(200, 200)
-		left.add_child(preview)
-		var ready_label := UI.label("", 30, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
-		left.add_child(ready_label)
-		var info := UI.vbox(6)
-		var sc := UI.scroll(info)
-		sc.custom_minimum_size.x = 360
-		h.add_child(sc)
-		cards[i] = {"preview": preview, "info": info, "ready": ready_label, "key": ""}
-
-	var bottom := UI.hbox(14)
+	var opts := UI.panel()
+	v.add_child(opts)
+	var oh := UI.hbox(12)
+	opts.add_child(oh)
+	ai_label = UI.label("", 24, UI.GOLD)
+	oh.add_child(ai_label)
+	oh.add_child(UI.button("AI −", func(): _set_ai(maxi(0, int(Net.lobby.ai_count) - 1)), UI.BLUE, 22))
+	oh.add_child(UI.button("AI +", func(): _set_ai(mini(6, int(Net.lobby.ai_count) + 1)), UI.BLUE, 22))
+	difficulty_label = UI.label("", 24, UI.GOLD)
+	oh.add_child(difficulty_label)
+	for i in 4:
+		oh.add_child(UI.button(DIFFICULTIES[i], func(): Net.set_lobby_option("difficulty", i), [UI.GREEN, UI.BLUE, UI.VIOLET, UI.PINK][i], 20))
+	oh.add_child(UI.button("تیمی: " + ("روشن" if Net.lobby.team_mode else "خاموش"), func():
+		Net.set_lobby_option("team_mode", not bool(Net.lobby.team_mode)), UI.GOLD, 22))
+	oh.add_child(UI.button("رنگ تیم ۱", func(): _cycle_color(0), UI.CYAN, 20))
+	oh.add_child(UI.button("رنگ تیم ۲", func(): _cycle_color(1), UI.PINK, 20))
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(UI.scroll(grid))
+	for slot in Net.lobby.players.size():
+		var panel := UI.panel()
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var box := UI.vbox(8)
+		panel.add_child(box)
+		var title := UI.label("", 23, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+		box.add_child(title)
+		var pet := UI.label("", 25, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+		box.add_child(pet)
+		var state := UI.label("", 21, UI.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+		box.add_child(state)
+		var team := UI.button("", func(): _toggle_team(slot), UI.BLUE, 20)
+		box.add_child(team)
+		cards.append({"title": title, "pet": pet, "state": state, "team": team, "slot": slot})
+		grid.add_child(panel)
+	var bottom := UI.hbox(12)
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(bottom)
-	bottom.add_child(UI.button("تغییر پت", _open_picker, UI.VIOLET, 28))
-	bottom.add_child(UI.button("رنگ", func(): _change("skin", (int(mine.cos.get("skin", 0)) + 1) % 4), UI.VIOLET, 28, Vector2(120, 76)))
-	bottom.add_child(UI.button("زیور", func(): _change("hat", HATS[(HATS.find(mine.cos.get("hat", "none")) + 1) % HATS.size()]), UI.VIOLET, 28, Vector2(120, 76)))
-	bottom.add_child(UI.button("توانایی ویژه", func():
-		mine.alt = not mine.alt
-		_push(), UI.BLUE, 28))
+	bottom.add_child(UI.button("انتخاب پت خودم", _open_picker, UI.VIOLET, 24))
+	bottom.add_child(UI.button("زیور", func(): _change("hat", HATS[(HATS.find(mine.cos.get("hat", "none")) + 1) % HATS.size()]), UI.VIOLET, 22))
+	bottom.add_child(UI.button("تیم من", func(): _change_team(), UI.BLUE, 22))
 	ready_button = UI.button("آماده‌ام", func():
 		mine.ready = not mine.ready
 		Net.set_profile(mine)
-		_refresh(), UI.GREEN, 34, Vector2(230, 80))
+		_refresh(), UI.GREEN, 30, Vector2(210, 76))
 	bottom.add_child(ready_button)
-	start_button = UI.button("شروع مسابقه", func(): Net.start_match(), UI.PINK, 34, Vector2(260, 80))
+	start_button = UI.button("شروع مسابقه", func(): Net.start_match(), UI.PINK, 30, Vector2(250, 76))
 	start_button.visible = Net.role == "host"
 	bottom.add_child(start_button)
-	status = UI.label(Net.last_status, 24, UI.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	status = UI.label(Net.last_status, 23, UI.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
 	v.add_child(status)
-
 	Net.lobby_changed.connect(_refresh)
 	Net.status_changed.connect(func(t): status.text = t)
 	Net.set_profile(mine)
 	_refresh()
+
+func _set_ai(value: int) -> void:
+	Net.set_lobby_option("ai_count", value)
+	var pets: Array = Net.lobby.get("ai_pets", [])
+	while pets.size() < value:
+		pets.append(Save.data.selected)
+	while pets.size() > value:
+		pets.pop_back()
+	Net.set_lobby_option("ai_pets", pets)
+
+func _cycle_color(team: int) -> void:
+	if Net.role != "host":
+		return
+	var colors: Array = Net.lobby.team_colors.duplicate()
+	colors[team] = (int(colors[team]) + 1) % SKINS.size()
+	if colors[0] == colors[1]:
+		colors[team] = (colors[team] + 1) % SKINS.size()
+	Net.set_lobby_option("team_colors", colors)
+
+func _toggle_team(slot: int) -> void:
+	if slot < 0 or slot >= Net.lobby.players.size() or Net.lobby.players[slot] == null:
+		return
+	if Net.role == "host":
+		Net.assign_team(slot, 1 - int(Net.lobby.players[slot].team))
+	elif slot == Net.local_slot:
+		_change_team()
+
+func _change_team() -> void:
+	mine.team = 1 - int(mine.get("team", 0))
+	_push()
 
 func _change(key: String, value: Variant) -> void:
 	mine.cos = mine.cos.duplicate()
 	mine.cos[key] = value
 	_push()
 
-## Any change to the selection cancels readiness.
 func _push() -> void:
 	mine.ready = false
 	Net.set_profile(mine)
@@ -103,37 +135,31 @@ func _push() -> void:
 
 func _refresh() -> void:
 	arena_button.text = "میدان: " + ArenaDefs.get_def(Net.lobby.arena).name
-	for i in 2:
-		var card: Dictionary = cards[i]
-		var prof: Variant = mine if i == Net.my_index() else Net.lobby.players[i]
-		var key := "" if prof == null else "%d%s%s" % [prof.pet, prof.cos, prof.alt]
+	ai_label.text = "تعداد هوش مصنوعی: %s" % Fa.num(int(Net.lobby.ai_count))
+	difficulty_label.text = "سختی AI: " + DIFFICULTIES[clampi(int(Net.lobby.difficulty), 0, 3)]
+	for card in cards:
+		var slot: int = card.slot
+		var prof: Variant = mine if slot == Net.my_index() else Net.lobby.players[slot]
+		card.team.visible = bool(Net.lobby.team_mode) and prof != null
+		card.team.disabled = Net.role != "host" and slot != Net.local_slot
 		if prof == null:
-			card.ready.text = "در انتظار بازیکن…"
+			card.title.text = "جایگاه %s" % Fa.num(slot + 1)
+			card.pet.text = "در انتظار بازیکن"
+			card.state.text = "خالی"
+			card.team.text = "تیم"
 		else:
-			card.ready.text = "آماده ✓" if prof.ready else "در حال انتخاب"
-			card.ready.add_theme_color_override("font_color", Color(0.45, 1.0, 0.55) if prof.ready else UI.MUTED)
-		if key == card.key:
-			continue
-		card.key = key
-		for c in card.info.get_children():
-			c.queue_free()
-		card.preview.visible = prof != null
-		if prof == null:
-			continue
-		var p := PetDB.get_pet(prof.pet)
-		card.preview.show_pet(p, Net.FAIR_STAGE, prof.cos)
-		card.info.add_child(PetInfo.header(p))
-		var hat: int = maxi(0, HATS.find(prof.cos.get("hat", "none")))
-		card.info.add_child(UI.label("رنگ: %s · زیور: %s" % [SKINS[int(prof.cos.get("skin", 0))], HAT_NAMES[hat]], 20, UI.MUTED))
-		card.info.add_child(PetInfo.stats(p, Net.FAIR_LEVEL, Net.FAIR_STAGE))
-		card.info.add_child(PetInfo.abilities(p, prof.alt))
-	ready_button.text = "انصراف" if mine.ready else "آماده‌ام"
+			card.title.text = ("میزبان" if slot == 0 else "بازیکن %s" % Fa.num(slot + 1)) + (" · شما" if slot == Net.my_index() else "")
+			card.pet.text = PetDB.get_pet(int(prof.pet)).display_name
+			card.state.text = "آماده ✓" if prof.ready else "در حال انتخاب"
+			card.state.add_theme_color_override("font_color", Color(0.45, 1.0, 0.55) if prof.ready else UI.MUTED)
+			card.team.text = "تیم %s" % Fa.num(int(prof.team) + 1)
+	ready_button.text = "انصراف از آمادگی" if mine.ready else "آماده‌ام"
 	start_button.disabled = not Net.can_start()
 
 func _open_picker() -> void:
 	picker = Control.new()
-	var v := UI.page(picker, "همه‌ی پت‌ها در بازی دونفره آزادند", func(): picker.queue_free())
-	var browser := PetBrowser.new().setup(mine.pet, {"columns": 8, "show_lock": false})
+	var v := UI.page(picker, "پت‌های آزادشده‌ی شما", func(): picker.queue_free())
+	var browser := PetBrowser.new().setup(mine.pet, {"columns": 8, "owned_only": true, "show_lock": true})
 	browser.picked.connect(func(id):
 		var c := Save.cosmetic(id)
 		mine.pet = id
@@ -143,6 +169,12 @@ func _open_picker() -> void:
 		_push())
 	v.add_child(browser)
 	add_child(picker)
+
+func _open_arenas() -> void:
+	if Net.role != "host":
+		return
+	Game.setup.mode = "local"
+	Game.goto("arena")
 
 func on_back() -> void:
 	if is_instance_valid(picker):

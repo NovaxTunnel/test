@@ -27,7 +27,9 @@ func _ready() -> void:
 	sim.obstacles = ArenaDefs.obstacles(cfg.arena)
 	view = BattleView.new()
 	add_child(view)
-	view.setup(sim, cfg.arena, int(Save.data.settings.quality))\n\tif cfg.mode in ["host", "client"]:\n\t\tview.team_colors = cfg.get("team_colors", [0, 2])
+	view.setup(sim, cfg.arena, int(Save.data.settings.quality))
+\tif cfg.mode in ["host", "client"]:
+\t\tview.team_colors = cfg.get("team_colors", [0, 2])
 	if cfg.mode in ["host", "client"]:
 		_setup_network()
 	else:

@@ -166,10 +166,7 @@ func _fighter_for_slot(slot: int) -> Fighter:
 	return null
 
 func _client_step(delta: float, me: Fighter, mv: Vector2, held: int, pressed: int) -> void:
-	if pressed != 0:
-		Net.send_press(pressed)
-	# Inputs are sent every physics tick for responsiveness; movement is unreliable-ordered.
-	Net.send_input(mv, held)
+	Net.send_input(mv, held, pressed)
 	if Net.snapshot_serial != _serial and not Net.latest_snapshot.is_empty():
 		_serial = Net.snapshot_serial
 		sim.apply_snapshot(Net.latest_snapshot)

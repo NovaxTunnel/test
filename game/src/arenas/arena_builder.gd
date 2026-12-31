@@ -291,10 +291,10 @@ func _obstacles() -> void:
 
 func _scenery() -> void:
 	var r := ArenaDefs.RADIUS
-	var count := (26 if quality == 0 else 46) if def.id == "forest" else [18, 30, 38][clampi(quality, 0, 2)]
+	var count: int = (26 if quality == 0 else 46) if def.id == "forest" else [18, 30, 38][clampi(quality, 0, 2)]
 	for i in count:
 		var kind: String = def.props[i % def.props.size()]
-		var a := TAU * i / count + rng.randf_range(-0.05, 0.05)
+		var a: float = TAU * i / count + rng.randf_range(-0.05, 0.05)
 		var dist := r + rng.randf_range(3.2, 9.0)
 		var s := rng.randf_range(0.7, 1.25)
 		var y := -0.7

@@ -44,7 +44,7 @@ func _ready() -> void:
 	oh.add_child(ai_label)
 	oh.add_child(UI.button("AI −", func(): _set_ai(maxi(0, int(Net.lobby.ai_count) - 1)), UI.BLUE, 22))
 	oh.add_child(UI.button("AI +", func(): _set_ai(mini(6, int(Net.lobby.ai_count) + 1)), UI.BLUE, 22))
-\toh.add_child(UI.button("انتخاب پت AI", _open_ai_picker, UI.VIOLET, 20))
+	oh.add_child(UI.button("انتخاب پت AI", _open_ai_picker, UI.VIOLET, 20))
 	difficulty_label = UI.label("", 24, UI.GOLD)
 	oh.add_child(difficulty_label)
 	for i in 4:
@@ -105,25 +105,25 @@ func _set_ai(value: int) -> void:
 	Net.set_lobby_option("ai_pets", pets)
 
 func _open_ai_picker() -> void:
-\tif Net.role != "host":
-\t\treturn
-\tvar count := maxi(1, int(Net.lobby.ai_count))
-\t_set_ai(count)
-\tselected_ai = clampi(selected_ai, 0, count - 1)
-\tpicker = Control.new()
-\tvar v := UI.page(picker, "پت هوش مصنوعی شماره %s" % Fa.num(selected_ai + 1), func(): picker.queue_free())
-\tvar pets: Array = Net.lobby.get("ai_pets", [])
-\tvar current := int(pets[selected_ai]) if selected_ai < pets.size() else Save.data.selected
-\tvar browser := PetBrowser.new().setup(current, {"columns": 8, "show_lock": false})
-\tbrowser.picked.connect(func(id):
-\t\tvar selected: Array = Net.lobby.get("ai_pets", []).duplicate()
-\t\twhile selected.size() < count:
-\t\t\tselected.append(Save.data.selected)
-\t\tselected[selected_ai] = id
-\t\tNet.set_lobby_option("ai_pets", selected)
-\t\tpicker.queue_free())
-\tv.add_child(browser)
-\tadd_child(picker)
+	if Net.role != "host":
+		return
+	var count := maxi(1, int(Net.lobby.ai_count))
+	_set_ai(count)
+	selected_ai = clampi(selected_ai, 0, count - 1)
+	picker = Control.new()
+	var v := UI.page(picker, "پت هوش مصنوعی شماره %s" % Fa.num(selected_ai + 1), func(): picker.queue_free())
+	var pets: Array = Net.lobby.get("ai_pets", [])
+	var current := int(pets[selected_ai]) if selected_ai < pets.size() else Save.data.selected
+	var browser := PetBrowser.new().setup(current, {"columns": 8, "show_lock": false})
+	browser.picked.connect(func(id):
+		var selected: Array = Net.lobby.get("ai_pets", []).duplicate()
+		while selected.size() < count:
+			selected.append(Save.data.selected)
+		selected[selected_ai] = id
+		Net.set_lobby_option("ai_pets", selected)
+		picker.queue_free())
+	v.add_child(browser)
+	add_child(picker)
 
 func _cycle_color(team: int) -> void:
 	if Net.role != "host":

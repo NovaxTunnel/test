@@ -1,0 +1,72 @@
+name: Godot Android APK → GitHub Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release
+  cancel-in-progress: true
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Godot 4.8
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8
+          use-mono: false
+          include-templates: true
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        run: |
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+
+      - name: Validate Godot project and Android preset
+        run: |
+          test -f godot/project.godot
+          test -f godot/export_presets.cfg
+          grep -q 'name="Android"' godot/export_presets.cfg
+          godot --version
+
+      - name: Import project resources
+        run: godot --headless --editor --path godot --quit
+
+      - name: Export debug APK
+        run: |
+          mkdir -p build
+          godot --headless --path godot --export-debug "Android" build/fanoosban.apk
+          test -s build/fanoosban.apk
+
+      - name: Publish APK directly to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-build
+          name: Latest Android APK
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          files: build/fanoosban.apk
+          body: |
+            Automatically built Android debug APK from the latest main branch.
+            Download fanoosban.apk below and install it on your Android device.

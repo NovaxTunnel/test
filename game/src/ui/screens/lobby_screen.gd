@@ -136,6 +136,9 @@ func _toggle_team(slot: int) -> void:
 	var next_team := (int(Net.lobby.players[slot].team) + 1) % 8
 	if Net.role == "host":
 		Net.assign_team(slot, next_team)
+		if slot == Net.local_slot:
+			mine.team = next_team
+			mine.ready = false
 	elif slot == Net.local_slot:
 		mine.team = next_team
 		_push()

@@ -18,6 +18,9 @@ var presses := 0
 var _basic_held := false
 var _font: Font
 
+func _fixed_stick_origin() -> Vector2:
+	return Vector2(200, canvas.size.y - 160)
+
 const SLOT_COLORS := [Color(0.95, 0.45, 0.3), Color(0.55, 0.4, 0.95), Color(0.25, 0.68, 0.95), Color(0.25, 0.75, 0.5), Color(1.0, 0.72, 0.2), Color(0.6, 0.62, 0.75)]
 const SLOT_NAMES := ["ضربه", "ویژه", "دفاع", "حرکت", "نهایی", "جاخالی"]
 const KEYS := [KEY_J, KEY_K, KEY_L, KEY_I, KEY_U, KEY_SPACE]

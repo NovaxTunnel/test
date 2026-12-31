@@ -21,6 +21,7 @@ func _ready() -> void:
 		Game.apply_fps())
 	_option(box, "لرزش دوربین", "روشن" if s.shake else "خاموش", func(): s.shake = not s.shake)
 	_option(box, "نمایش عدد آسیب", "روشن" if s.numbers else "خاموش", func(): s.numbers = not s.numbers)
+	_option(box, "جوی‌استیک ثابت", "روشن" if s.get("stick_fixed", false) else "خاموش", func(): s.stick_fixed = not s.get("stick_fixed", false))
 	box.add_child(UI.button("پاک کردن همه‌ی پیشرفت" if not confirm_reset else "برای تأیید دوباره بزن", func():
 		if confirm_reset:
 			Save.data = Save.defaults()

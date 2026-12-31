@@ -11,18 +11,30 @@ var team_mode_button: Button
 func _ready() -> void:
 	Net.leave()
 	var v := UI.page(self, "بازی محلی روی وای‌فای", on_back)
-	v.add_child(UI.paragraph("همه‌ی گوشی‌ها باید به یک وای‌فای یا هات‌اسپات وصل باشند. میزبان ظرفیت اتاق را از ۲ تا ۸ نفر انتخاب می‌کند؛ اینترنت لازم نیست.", 24))
-	var count_row := UI.hbox(12)
-	count_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_child(count_row)
-	count_label = UI.label("ظرفیت اتاق: ۴ نفر", 28, UI.GOLD)
+	var compact := get_viewport_rect().size.x < 1050.0
+	var body_scroll := ScrollContainer.new()
+	body_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(body_scroll)
+	var body := UI.vbox(12 if compact else 16)
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body_scroll.add_child(body)
+	body.add_child(UI.paragraph("همه‌ی گوشی‌ها باید به یک وای‌فای یا هات‌اسپات وصل باشند. اینترنت لازم نیست.", 18 if compact else 24))
+	var count_row: Container = GridContainer.new() if compact else UI.hbox(12)
+	if compact:
+		(count_row as GridContainer).columns = 4
+	else:
+		(count_row as HBoxContainer).alignment = BoxContainer.ALIGNMENT_CENTER
+	body.add_child(count_row)
+	count_label = UI.label("ظرفیت اتاق: ۴ نفر", 22 if compact else 28, UI.GOLD)
 	count_row.add_child(count_label)
 	for n in range(2, 9):
-		count_row.add_child(UI.button(Fa.num(n), func(): _set_player_count(n), UI.BLUE, 24))
+		count_row.add_child(UI.button(Fa.num(n), func(): _set_player_count(n), UI.BLUE, 20 if compact else 24, Vector2(76, 54) if compact else Vector2(180, 76)))
 
 	var mode_row := UI.hbox(12)
 	mode_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_child(mode_row)
+	body.add_child(mode_row)
 	mode_row.add_child(UI.label("قانون بازی:", 24, UI.GOLD))
 	team_mode_button = UI.button("تکی", func():
 		team_mode = not team_mode
@@ -31,11 +43,10 @@ func _ready() -> void:
 	mode_row.add_child(team_mode_button)
 	# On phones the two panels must stack vertically; a horizontal row
 	# places the join panel outside the visible viewport.
-	var compact := get_viewport_rect().size.x < 1050.0
 	var row: BoxContainer = UI.vbox(18) if compact else UI.hbox(24)
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	v.add_child(row)
+	body.add_child(row)
 	var host_panel := UI.panel()
 	host_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if compact:
@@ -64,18 +75,25 @@ func _ready() -> void:
 	join_panel.add_child(j)
 	j.add_child(UI.label("پیوستن به اتاق", 34, UI.GOLD))
 	code_edit = LineEdit.new()
-	code_edit.placeholder_text = "کد هشت‌نویسه‌ای اتاق"
-	code_edit.max_length = 8
+	code_edit.placeholder_text = "کد ۷ نویسه‌ای اتاق"
+	code_edit.max_length = 7
 	code_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	code_edit.custom_minimum_size.y = 76
-	code_edit.add_theme_font_size_override("font_size", 36)
+	code_edit.custom_minimum_size.y = 62 if compact else 76
+	code_edit.add_theme_font_size_override("font_size", 28 if compact else 36)
+	rooms_box = UI.vbox(6)
+	var room_scroll := UI.scroll(rooms_box)
+	room_scroll.custom_minimum_size.y = 116 if compact else 150
+	room_scroll.size_flags_vertical = Control.SIZE_SHRINK_BEGIN if compact else Control.SIZE_EXPAND_FILL
+	if compact:
+		j.add_child(UI.label("اتاق‌های پیدا‌شده در شبکه:", 20, UI.MUTED))
+		j.add_child(room_scroll)
 	j.add_child(code_edit)
-	j.add_child(UI.button("پیوستن", func(): _join(code_edit.text), UI.BLUE, 36, Vector2(340, 90)))
-	j.add_child(UI.label("اتاق‌های پیدا‌شده در شبکه:", 24, UI.MUTED))
-	rooms_box = UI.vbox(8)
-	j.add_child(UI.scroll(rooms_box))
+	j.add_child(UI.button("پیوستن", func(): _join(code_edit.text), UI.BLUE, 30 if compact else 36, Vector2(280, 72) if compact else Vector2(340, 90)))
+	if not compact:
+		j.add_child(UI.label("اتاق‌های پیدا‌شده در شبکه:", 24, UI.MUTED))
+		j.add_child(room_scroll)
 	status = UI.label("", 28, Color(1.0, 0.75, 0.75), HORIZONTAL_ALIGNMENT_CENTER)
-	v.add_child(status)
+	body.add_child(status)
 	Net.status_changed.connect(_on_status)
 	Net.lobby_changed.connect(_on_lobby)
 	Net.rooms_changed.connect(_rooms)

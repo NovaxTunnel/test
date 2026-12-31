@@ -14,7 +14,8 @@ var ready_button: Button
 var arena_button: Button
 var ai_label: Label
 var difficulty_label: Label
-var picker: Control\nvar selected_ai := 0
+var picker: Control
+var selected_ai := 0
 
 func _ready() -> void:
 	var idx := Net.my_index()
@@ -42,7 +43,8 @@ func _ready() -> void:
 	ai_label = UI.label("", 24, UI.GOLD)
 	oh.add_child(ai_label)
 	oh.add_child(UI.button("AI −", func(): _set_ai(maxi(0, int(Net.lobby.ai_count) - 1)), UI.BLUE, 22))
-	oh.add_child(UI.button("AI +", func(): _set_ai(mini(6, int(Net.lobby.ai_count) + 1)), UI.BLUE, 22))\n\toh.add_child(UI.button("انتخاب پت AI", _open_ai_picker, UI.VIOLET, 20))
+	oh.add_child(UI.button("AI +", func(): _set_ai(mini(6, int(Net.lobby.ai_count) + 1)), UI.BLUE, 22))
+\toh.add_child(UI.button("انتخاب پت AI", _open_ai_picker, UI.VIOLET, 20))
 	difficulty_label = UI.label("", 24, UI.GOLD)
 	oh.add_child(difficulty_label)
 	for i in 4:
@@ -102,7 +104,28 @@ func _set_ai(value: int) -> void:
 		pets.pop_back()
 	Net.set_lobby_option("ai_pets", pets)
 
-func _open_ai_picker() -> void:\n\tif Net.role != "host":\n\t\treturn\n\tvar count := maxi(1, int(Net.lobby.ai_count))\n\t_set_ai(count)\n\tselected_ai = clampi(selected_ai, 0, count - 1)\n\tpicker = Control.new()\n\tvar v := UI.page(picker, "پت هوش مصنوعی شماره %s" % Fa.num(selected_ai + 1), func(): picker.queue_free())\n\tvar pets: Array = Net.lobby.get("ai_pets", [])\n\tvar current := int(pets[selected_ai]) if selected_ai < pets.size() else Save.data.selected\n\tvar browser := PetBrowser.new().setup(current, {"columns": 8, "show_lock": false})\n\tbrowser.picked.connect(func(id):\n\t\tvar selected: Array = Net.lobby.get("ai_pets", []).duplicate()\n\t\twhile selected.size() < count:\n\t\t\tselected.append(Save.data.selected)\n\t\tselected[selected_ai] = id\n\t\tNet.set_lobby_option("ai_pets", selected)\n\t\tpicker.queue_free())\n\tv.add_child(browser)\n\tadd_child(picker)\n\nfunc _cycle_color(team: int) -> void:
+func _open_ai_picker() -> void:
+\tif Net.role != "host":
+\t\treturn
+\tvar count := maxi(1, int(Net.lobby.ai_count))
+\t_set_ai(count)
+\tselected_ai = clampi(selected_ai, 0, count - 1)
+\tpicker = Control.new()
+\tvar v := UI.page(picker, "پت هوش مصنوعی شماره %s" % Fa.num(selected_ai + 1), func(): picker.queue_free())
+\tvar pets: Array = Net.lobby.get("ai_pets", [])
+\tvar current := int(pets[selected_ai]) if selected_ai < pets.size() else Save.data.selected
+\tvar browser := PetBrowser.new().setup(current, {"columns": 8, "show_lock": false})
+\tbrowser.picked.connect(func(id):
+\t\tvar selected: Array = Net.lobby.get("ai_pets", []).duplicate()
+\t\twhile selected.size() < count:
+\t\t\tselected.append(Save.data.selected)
+\t\tselected[selected_ai] = id
+\t\tNet.set_lobby_option("ai_pets", selected)
+\t\tpicker.queue_free())
+\tv.add_child(browser)
+\tadd_child(picker)
+
+func _cycle_color(team: int) -> void:
 	if Net.role != "host":
 		return
 	var colors: Array = Net.lobby.team_colors.duplicate()

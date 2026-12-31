@@ -57,8 +57,9 @@ func _ready() -> void:
 	join_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if compact:
 		join_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		row.move_child(join_panel, 0)
 	row.add_child(join_panel)
+	if compact:
+		row.move_child(join_panel, 0)
 	var j := UI.vbox(14)
 	join_panel.add_child(j)
 	j.add_child(UI.label("پیوستن به اتاق", 34, UI.GOLD))

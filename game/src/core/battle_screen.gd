@@ -101,7 +101,8 @@ func _setup_network() -> void:
 		view.cosmetics[f.id] = p.get("cos", {})
 		if slot == local_slot:
 			local_id = f.id
-		elif slot == 0:
+		elif remote_id < 0:
+			# First non-local human is the remote fighter reference.
 			remote_id = f.id
 	var ai_count := clampi(int(cfg.get("ai_count", 0)), 0, 6)
 	var ai_pets: Array = cfg.get("ai_pets", [])

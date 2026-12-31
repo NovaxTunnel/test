@@ -8,7 +8,8 @@ func _ready() -> void:
 	grid.add_theme_constant_override("v_separation", 16)
 	v.add_child(UI.scroll(grid))
 	for a in ArenaDefs.LIST:
-		var local_match: bool = Game.setup.mode == "local" and Net.role == "host"\n\t\tvar open: bool = Save.player_level() >= a.unlock or Game.setup.mode == "practice" or local_match
+		var local_match := Game.setup.mode == "local" and Net.role == "host"
+		var open := Save.player_level() >= a.unlock or Game.setup.mode == "practice" or local_match
 		var p := UI.panel((a.a as Color).darkened(0.35))
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var box := UI.vbox(8)
@@ -22,11 +23,19 @@ func _ready() -> void:
 		d.custom_minimum_size.y = 62
 		box.add_child(d)
 		var b := UI.button("انتخاب" if open else "سطح " + Fa.num(a.unlock), func():
-			Game.setup.arena = a.id
-			Game.goto("setup"), UI.VIOLET if open else Color(0.3, 0.3, 0.4), 24, Vector2(160, 62))
+			if local_match:
+				Net.set_arena(a.id)
+				Game.goto("lobby")
+			else:
+				Game.setup.arena = a.id
+				Game.goto("setup")
+		, UI.VIOLET if open else Color(0.3, 0.3, 0.4), 24, Vector2(160, 62))
 		b.disabled = not open
 		box.add_child(b)
 		grid.add_child(p)
 
 func on_back() -> void:
-	Game.goto("modes")
+	if Game.setup.mode == "local" and Net.role == "host":
+		Game.goto("lobby")
+	else:
+		Game.goto("modes")

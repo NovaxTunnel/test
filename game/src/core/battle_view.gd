@@ -223,7 +223,7 @@ func _add_model(f: Fighter) -> void:
 		col = Color(1.0, 0.3, 0.3, 0.85) if f.team == 0 else Color(0.25, 0.8, 1.0, 0.85)
 	if f.id == local_id:
 		col = Color(0.3, 1.0, 0.45, 0.95)
-	var ring := _mi(_torus(f.radius * 1.15, f.radius * 1.35), mat(col))
+	var ring := _mi(_torus(f.radius * 1.08, f.radius * 1.48), mat(col))
 	add_child(ring)
 	var c := Elements.color(f.pet.element)
 	var shield := _mi(_sphere(1.0), mat(Color(c.r, c.g, c.b, 0.22), true))

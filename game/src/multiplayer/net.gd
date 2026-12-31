@@ -210,6 +210,8 @@ func _valid(prof: Variant) -> Dictionary:
 	var p := profile(id, cos if cos is Dictionary else {}, bool(prof.get("alt", false)))
 	p.ready = bool(prof.get("ready", false))
 	p.team = clampi(int(prof.get("team", 0)), 0, 1)
+	p.level = clampi(int(prof.get("level", FAIR_LEVEL)), 1, 20)
+	p.stage = clampi(int(prof.get("stage", FAIR_STAGE)), 1, 3)
 	return p
 
 @rpc("any_peer", "reliable")
@@ -320,7 +322,7 @@ func can_start() -> bool:
 func start_match() -> bool:
 	if not can_start():
 		return false
-	var cfg := {"arena": lobby.arena, "players": lobby.players.duplicate(true), "ai_count": int(lobby.ai_count), "difficulty": int(lobby.difficulty), "team_mode": bool(lobby.team_mode), "team_colors": lobby.team_colors.duplicate(true)}
+	var cfg := {"arena": lobby.arena, "players": lobby.players.duplicate(true), "ai_count": int(lobby.ai_count), "difficulty": int(lobby.difficulty), "team_mode": bool(lobby.team_mode), "team_colors": lobby.team_colors.duplicate(true), "ai_pets": lobby.get("ai_pets", []).duplicate(true)}
 	_prepare_match()
 	_start.rpc(cfg)
 	match_starting.emit(cfg)

@@ -90,14 +90,27 @@ static func spacer() -> Control:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
 
+static func _scroll_child_added(child: Node) -> void:
+	_make_scroll_controls_pass(child)
+
+static func _make_scroll_controls_pass(node: Node) -> void:
+	if node is Control and not node is ScrollContainer:
+		(node as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+	if not node.child_entered_tree.is_connected(_scroll_child_added):
+		node.child_entered_tree.connect(_scroll_child_added)
+	for child in node.get_children():
+		_make_scroll_controls_pass(child)
+
 static func scroll(child: Control) -> ScrollContainer:
 	var s := ScrollContainer.new()
 	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	s.scroll_deadzone = 12
-	s.mouse_filter = Control.MOUSE_FILTER_PASS
+	s.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	s.scroll_deadzone = 6
+	s.mouse_filter = Control.MOUSE_FILTER_STOP
 	s.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_make_scroll_controls_pass(child)
 	s.add_child(child)
 	return s
 

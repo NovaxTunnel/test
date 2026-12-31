@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_t1s6p"]
+
+[resource]
+script = ExtResource("1_t1s6p")
+id = 52
+display_name = "اردک جویبار"
+element = "water"
+role = "support"
+rarity = 3
+personality = "مغرور"
+description = "اردک جویبار، از تیره‌ی آب. هیچ‌وقت خیس نمی‌شود. موجودی مغرور است و در میدان نقش «پشتیبان» دارد."
+body_plan = "bird"
+ears = "none"
+horns = "none"
+tail = "fan"
+back = "wings"
+color_main = Color(0.277581, 0.543723, 0.917493, 1)
+color_belly = Color(0.725481, 0.801815, 0.894247, 1)
+color_accent = Color(0.2328, 0.5396, 0.6935, 1)
+model_scale = 1.0
+model_seed = 411805
+hp = 1170
+attack = 96
+defense = 107
+speed = 6.3
+energy_regen = 13.0
+move_style = "fly"
+abilities = {
+"basic": {
+"cd": 0.79,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی آبی",
+"power": 30.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "wet"
+},
+"defense": {
+"cd": 10.01,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر آبی",
+"power": 207.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "wet"
+},
+"move": {
+"cd": 7.99,
+"cost": 0.0,
+"count": 1,
+"desc": "برای چند ثانیه بسیار تندتر می‌دود.",
+"kind": "sprint",
+"name": "شتاب آبی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "wet"
+},
+"special": {
+"cd": 9.51,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی آبی",
+"power": 39.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "wet"
+},
+"special_alt": {
+"cd": 7.07,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام آبی",
+"power": 125.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "wet"
+},
+"ultimate": {
+"cd": 2.14,
+"cost": 0.0,
+"count": 4,
+"desc": "لشکری از یاران کوچک فرامی‌خواند و سلامت می‌گیرد.",
+"kind": "legion",
+"name": "لشکر آبی «اردک جویبار»",
+"power": 31.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 10.0,
+"status": "wet"
+}
+}

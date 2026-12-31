@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_hr2ag"]
+
+[resource]
+script = ExtResource("1_hr2ag")
+id = 19
+display_name = "یوزِ تندر"
+element = "lightning"
+role = "speedster"
+rarity = 0
+personality = "زیرک"
+description = "یوزِ تندر، از تیره‌ی صاعقه. پیش از صدایش می‌رسد. موجودی زیرک است و در میدان نقش «چابک» دارد."
+body_plan = "quad"
+ears = "round"
+horns = "none"
+tail = "thin"
+back = "spikes"
+color_main = Color(0.828703, 0.494172, 0.127294, 1)
+color_belly = Color(0.934907, 0.782986, 0.593972, 1)
+color_accent = Color(0.55, 0.5871, 0.4495, 1)
+model_scale = 1.0
+model_seed = 150478
+hp = 858
+attack = 99
+defense = 94
+speed = 7.5
+energy_regen = 11.0
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.64,
+"cost": 0.0,
+"count": 2,
+"desc": "دو تیرک سریع پشت‌سرهم می‌زند.",
+"kind": "twin",
+"name": "تیرک‌های جفت برقی",
+"power": 37.0,
+"radius": 0.35,
+"range": 9.0,
+"speed": 19.0,
+"st": 0.0,
+"status": "shock"
+},
+"defense": {
+"cd": 9.47,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر برقی",
+"power": 217.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "shock"
+},
+"move": {
+"cd": 8.46,
+"cost": 0.0,
+"count": 1,
+"desc": "لحظه‌ای آسیب‌ناپذیر و سبک‌پا می‌شود.",
+"kind": "phase",
+"name": "گریز شبح‌وار برقی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "shock"
+},
+"special": {
+"cd": 6.11,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر برقی",
+"power": 126.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "shock"
+},
+"special_alt": {
+"cd": 5.51,
+"cost": 28.0,
+"count": 1,
+"desc": "تیغی چرخان می‌فرستد که برمی‌گردد.",
+"kind": "boomerang",
+"name": "چرخ‌تیغ برقی",
+"power": 85.0,
+"radius": 0.8,
+"range": 8.0,
+"speed": 14.0,
+"st": 1.2,
+"status": "shock"
+},
+"ultimate": {
+"cd": 1.96,
+"cost": 0.0,
+"count": 1,
+"desc": "انفجاری بزرگ پیرامون خود به راه می‌اندازد.",
+"kind": "nova",
+"name": "انفجار برقی «یوزِ تندر»",
+"power": 342.0,
+"radius": 5.5,
+"range": 9.0,
+"speed": 15.0,
+"st": 2.2,
+"status": "shock"
+}
+}

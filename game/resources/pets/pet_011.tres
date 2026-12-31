@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_omryr"]
+
+[resource]
+script = ExtResource("1_omryr")
+id = 11
+display_name = "خرگوش بلورِبرف"
+element = "ice"
+role = "speedster"
+rarity = 1
+personality = "شیطون"
+description = "خرگوش بلورِبرف، از تیره‌ی یخ. دانه‌های برف را می‌شمارد. موجودی شیطون است و در میدان نقش «چابک» دارد."
+body_plan = "hopper"
+ears = "long"
+horns = "none"
+tail = "bushy"
+back = "none"
+color_main = Color(0.436236, 0.777517, 0.822883, 1)
+color_belly = Color(0.785769, 0.890656, 0.858296, 1)
+color_accent = Color(0.93, 0.98, 1, 1)
+model_scale = 0.94
+model_seed = 87126
+hp = 937
+attack = 104
+defense = 90
+speed = 7.2
+energy_regen = 11.0
+move_style = "hop"
+abilities = {
+"basic": {
+"cd": 0.59,
+"cost": 0.0,
+"count": 1,
+"desc": "ضربه‌ای نزدیک و پرقدرت می‌زند.",
+"kind": "claw",
+"name": "پنجه‌ی یخی",
+"power": 89.0,
+"radius": 2.6,
+"range": 2.6,
+"speed": 15.0,
+"st": 0.0,
+"status": "freeze"
+},
+"defense": {
+"cd": 9.18,
+"cost": 26.0,
+"count": 1,
+"desc": "دشمنان نزدیک را پس می‌زند و سپر کوچکی می‌دهد.",
+"kind": "counter",
+"name": "پس‌زننده‌ی یخی",
+"power": 80.0,
+"radius": 3.2,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.0,
+"status": "freeze"
+},
+"move": {
+"cd": 6.3,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر یخی",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "freeze"
+},
+"special": {
+"cd": 6.38,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر یخی",
+"power": 124.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "freeze"
+},
+"special_alt": {
+"cd": 7.28,
+"cost": 30.0,
+"count": 6,
+"desc": "رشته‌ای از تیرهای تند شلیک می‌کند.",
+"kind": "volley",
+"name": "تندباران یخی",
+"power": 31.0,
+"radius": 0.35,
+"range": 11.0,
+"speed": 18.0,
+"st": 0.9,
+"status": "freeze"
+},
+"ultimate": {
+"cd": 1.87,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان یخی «خرگوش بلورِبرف»",
+"power": 59.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "freeze"
+}
+}

@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_676vh"]
+
+[resource]
+script = ExtResource("1_676vh")
+id = 12
+display_name = "گوزن قطبی"
+element = "ice"
+role = "support"
+rarity = 0
+personality = "مغرور"
+description = "گوزن قطبی، از تیره‌ی یخ. شاخ‌هایش زیر مهتاب می‌درخشند. موجودی مغرور است و در میدان نقش «پشتیبان» دارد."
+body_plan = "deer"
+ears = "long"
+horns = "antlers"
+tail = "thin"
+back = "mane"
+color_main = Color(0.678396, 0.85216, 0.90516, 1)
+color_belly = Color(0.877791, 0.919021, 0.889561, 1)
+color_accent = Color(0.93, 0.98, 1, 1)
+model_scale = 1.0
+model_seed = 95045
+hp = 1113
+attack = 94
+defense = 107
+speed = 5.7
+energy_regen = 13.0
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.78,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی یخی",
+"power": 33.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "freeze"
+},
+"defense": {
+"cd": 11.39,
+"cost": 24.0,
+"count": 1,
+"desc": "دیواری جلوی خود می‌کارد که تیرها را متوقف می‌کند.",
+"kind": "barrier",
+"name": "دیوار یخی",
+"power": 0.0,
+"radius": 1.3,
+"range": 9.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "freeze"
+},
+"move": {
+"cd": 8.6,
+"cost": 0.0,
+"count": 1,
+"desc": "لحظه‌ای آسیب‌ناپذیر و سبک‌پا می‌شود.",
+"kind": "phase",
+"name": "گریز شبح‌وار یخی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "freeze"
+},
+"special": {
+"cd": 6.69,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر یخی",
+"power": 142.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "freeze"
+},
+"special_alt": {
+"cd": 6.53,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام یخی",
+"power": 122.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "freeze"
+},
+"ultimate": {
+"cd": 1.99,
+"cost": 0.0,
+"count": 1,
+"desc": "قلمرویی می‌گشاید که دشمن را می‌سوزاند و خودی را ترمیم می‌کند.",
+"kind": "domain",
+"name": "قلمرو یخی «گوزن قطبی»",
+"power": 53.0,
+"radius": 5.0,
+"range": 9.0,
+"speed": 15.0,
+"st": 5.0,
+"status": "freeze"
+}
+}

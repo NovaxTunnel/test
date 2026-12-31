@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_bvjg5"]
+
+[resource]
+script = ExtResource("1_bvjg5")
+id = 10
+display_name = "خرس یخچال"
+element = "ice"
+role = "tank"
+rarity = 0
+personality = "مهربان"
+description = "خرس یخچال، از تیره‌ی یخ. خواب زمستانی‌اش تابستان‌ها هم ادامه دارد. موجودی مهربان است و در میدان نقش «مدافع» دارد."
+body_plan = "quad"
+ears = "round"
+horns = "none"
+tail = "none"
+back = "crystals"
+color_main = Color(0.608776, 0.996349, 1, 1)
+color_belly = Color(0.851335, 0.973812, 0.9256, 1)
+color_accent = Color(0.5535, 0.6725, 0.73, 1)
+model_scale = 1.0
+model_seed = 79207
+hp = 1303
+attack = 87
+defense = 117
+speed = 5.2
+energy_regen = 9.0
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.77,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی یخی",
+"power": 27.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "freeze"
+},
+"defense": {
+"cd": 11.57,
+"cost": 25.0,
+"count": 1,
+"desc": "مدتی آسیب دریافتی را بسیار کم می‌کند.",
+"kind": "armor",
+"name": "زره یخی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 4.0,
+"status": "freeze"
+},
+"move": {
+"cd": 6.87,
+"cost": 0.0,
+"count": 1,
+"desc": "می‌پرد و محل فرود را می‌لرزاند.",
+"kind": "leap",
+"name": "جهش کوبنده‌ی یخی",
+"power": 92.0,
+"radius": 2.4,
+"range": 6.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "freeze"
+},
+"special": {
+"cd": 6.59,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام یخی",
+"power": 138.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "freeze"
+},
+"special_alt": {
+"cd": 8.51,
+"cost": 36.0,
+"count": 1,
+"desc": "شهابی سنگین روی هدف می‌اندازد.",
+"kind": "meteor",
+"name": "شهاب یخی",
+"power": 201.0,
+"radius": 2.4,
+"range": 10.0,
+"speed": 15.0,
+"st": 1.6,
+"status": "freeze"
+},
+"ultimate": {
+"cd": 2.08,
+"cost": 0.0,
+"count": 1,
+"desc": "قلمرویی می‌گشاید که دشمن را می‌سوزاند و خودی را ترمیم می‌کند.",
+"kind": "domain",
+"name": "قلمرو یخی «خرس یخچال»",
+"power": 53.0,
+"radius": 5.0,
+"range": 9.0,
+"speed": 15.0,
+"st": 5.0,
+"status": "freeze"
+}
+}

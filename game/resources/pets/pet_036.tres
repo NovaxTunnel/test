@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_5b5tg"]
+
+[resource]
+script = ExtResource("1_5b5tg")
+id = 36
+display_name = "موش کور معدنی"
+element = "earth"
+role = "controller"
+rarity = 3
+personality = "مغرور"
+description = "موش کور معدنی، از تیره‌ی خاک. زیر زمین میان‌بر می‌زند. موجودی مغرور است و در میدان نقش «کنترل‌گر» دارد."
+body_plan = "biped"
+ears = "round"
+horns = "none"
+tail = "thin"
+back = "spikes"
+color_main = Color(0.655095, 0.315499, 0.290722, 1)
+color_belly = Color(0.868936, 0.71509, 0.656074, 1)
+color_accent = Color(0.9, 0.74, 0.45, 1)
+model_scale = 1.0
+model_seed = 285101
+hp = 1037
+attack = 108
+defense = 100
+speed = 5.8
+energy_regen = 11.5
+move_style = "walk"
+abilities = {
+"basic": {
+"cd": 0.73,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی سنگی",
+"power": 31.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "break"
+},
+"defense": {
+"cd": 10.28,
+"cost": 24.0,
+"count": 1,
+"desc": "دیواری جلوی خود می‌کارد که تیرها را متوقف می‌کند.",
+"kind": "barrier",
+"name": "دیوار سنگی",
+"power": 0.0,
+"radius": 1.3,
+"range": 9.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "break"
+},
+"move": {
+"cd": 9.4,
+"cost": 0.0,
+"count": 1,
+"desc": "لحظه‌ای آسیب‌ناپذیر و سبک‌پا می‌شود.",
+"kind": "phase",
+"name": "گریز شبح‌وار سنگی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "break"
+},
+"special": {
+"cd": 6.08,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج سنگی",
+"power": 150.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "break"
+},
+"special_alt": {
+"cd": 6.52,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر سنگی",
+"power": 122.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "break"
+},
+"ultimate": {
+"cd": 1.98,
+"cost": 0.0,
+"count": 4,
+"desc": "لشکری از یاران کوچک فرامی‌خواند و سلامت می‌گیرد.",
+"kind": "legion",
+"name": "لشکر سنگی «موش کور معدنی»",
+"power": 27.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 10.0,
+"status": "break"
+}
+}

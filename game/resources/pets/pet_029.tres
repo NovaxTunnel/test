@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_m2tp1"]
+
+[resource]
+script = ExtResource("1_m2tp1")
+id = 29
+display_name = "جوانه‌ی خندان"
+element = "nature"
+role = "support"
+rarity = 3
+personality = "بازیگوش"
+description = "جوانه‌ی خندان، از تیره‌ی طبیعت. اگر آفتاب ببیند قد می‌کشد. موجودی بازیگوش است و در میدان نقش «پشتیبان» دارد."
+body_plan = "biped"
+ears = "none"
+horns = "single"
+tail = "none"
+back = "leaves"
+color_main = Color(0.410081, 0.713415, 0.235771, 1)
+color_belly = Color(0.775831, 0.866298, 0.635193, 1)
+color_accent = Color(1, 0.6, 0.75, 1)
+model_scale = 1.0
+model_seed = 229668
+hp = 1166
+attack = 101
+defense = 116
+speed = 5.7
+energy_regen = 13.0
+move_style = "walk"
+abilities = {
+"basic": {
+"cd": 0.74,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی سبز",
+"power": 31.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "root"
+},
+"defense": {
+"cd": 9.32,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر سبز",
+"power": 225.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "root"
+},
+"move": {
+"cd": 6.12,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر سبز",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "root"
+},
+"special": {
+"cd": 14.54,
+"cost": 40.0,
+"count": 2,
+"desc": "دو یار کوچک را به کمک می‌خواند.",
+"kind": "summon",
+"name": "احضار یار سبز",
+"power": 22.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 8.0,
+"status": "root"
+},
+"special_alt": {
+"cd": 8.36,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی سبز",
+"power": 35.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "root"
+},
+"ultimate": {
+"cd": 1.92,
+"cost": 0.0,
+"count": 1,
+"desc": "قلمرویی می‌گشاید که دشمن را می‌سوزاند و خودی را ترمیم می‌کند.",
+"kind": "domain",
+"name": "قلمرو سبز «جوانه‌ی خندان»",
+"power": 50.0,
+"radius": 5.0,
+"range": 9.0,
+"speed": 15.0,
+"st": 5.0,
+"status": "root"
+}
+}

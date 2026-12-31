@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_fj2nb"]
+
+[resource]
+script = ExtResource("1_fj2nb")
+id = 57
+display_name = "سنجاقک نسیم"
+element = "wind"
+role = "artillery"
+rarity = 1
+personality = "پرانرژی"
+description = "سنجاقک نسیم، از تیره‌ی باد. از قطره‌ی باران هم سبک‌تر است. موجودی پرانرژی است و در میدان نقش «دورزن» دارد."
+body_plan = "insect"
+ears = "none"
+horns = "none"
+tail = "thin"
+back = "wings"
+color_main = Color(0.674442, 0.960861, 0.820292, 1)
+color_belly = Color(0.876288, 0.960327, 0.857311, 1)
+color_accent = Color(0.88, 1, 0.95, 1)
+model_scale = 0.92
+model_seed = 451400
+hp = 946
+attack = 119
+defense = 86
+speed = 5.4
+energy_regen = 10.5
+move_style = "fly"
+abilities = {
+"basic": {
+"cd": 0.7,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی بادی",
+"power": 27.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "slow"
+},
+"defense": {
+"cd": 10.77,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر بادی",
+"power": 220.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "slow"
+},
+"move": {
+"cd": 6.43,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر بادی",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"special": {
+"cd": 7.59,
+"cost": 36.0,
+"count": 1,
+"desc": "شهابی سنگین روی هدف می‌اندازد.",
+"kind": "meteor",
+"name": "شهاب بادی",
+"power": 194.0,
+"radius": 2.4,
+"range": 10.0,
+"speed": 15.0,
+"st": 1.6,
+"status": "slow"
+},
+"special_alt": {
+"cd": 5.5,
+"cost": 28.0,
+"count": 1,
+"desc": "تیغی چرخان می‌فرستد که برمی‌گردد.",
+"kind": "boomerang",
+"name": "چرخ‌تیغ بادی",
+"power": 95.0,
+"radius": 0.8,
+"range": 8.0,
+"speed": 14.0,
+"st": 1.2,
+"status": "slow"
+},
+"ultimate": {
+"cd": 1.98,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان بادی «سنجاقک نسیم»",
+"power": 65.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "slow"
+}
+}

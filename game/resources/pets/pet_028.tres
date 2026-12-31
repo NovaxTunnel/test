@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_56wil"]
+
+[resource]
+script = ExtResource("1_56wil")
+id = 28
+display_name = "قورباغه‌ی نیلوفر"
+element = "nature"
+role = "controller"
+rarity = 2
+personality = "خواب‌آلود"
+description = "قورباغه‌ی نیلوفر، از تیره‌ی طبیعت. از روی برگی به برگ دیگر می‌جهد. موجودی خواب‌آلود است و در میدان نقش «کنترل‌گر» دارد."
+body_plan = "hopper"
+ears = "none"
+horns = "none"
+tail = "none"
+back = "leaves"
+color_main = Color(0.417238, 0.603094, 0.250468, 1)
+color_belly = Color(0.77855, 0.824376, 0.640778, 1)
+color_accent = Color(0.5155, 0.4875, 0.3924, 1)
+model_scale = 0.94
+model_seed = 221749
+hp = 1020
+attack = 99
+defense = 98
+speed = 6.0
+energy_regen = 11.5
+move_style = "hop"
+abilities = {
+"basic": {
+"cd": 0.72,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی سبز",
+"power": 33.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "root"
+},
+"defense": {
+"cd": 10.73,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر سبز",
+"power": 219.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "root"
+},
+"move": {
+"cd": 7.56,
+"cost": 0.0,
+"count": 1,
+"desc": "می‌پرد و محل فرود را می‌لرزاند.",
+"kind": "leap",
+"name": "جهش کوبنده‌ی سبز",
+"power": 89.0,
+"radius": 2.4,
+"range": 6.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "root"
+},
+"special": {
+"cd": 6.19,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر سبز",
+"power": 129.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "root"
+},
+"special_alt": {
+"cd": 9.12,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی سبز",
+"power": 37.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "root"
+},
+"ultimate": {
+"cd": 1.94,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان سبز «قورباغه‌ی نیلوفر»",
+"power": 57.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "root"
+}
+}

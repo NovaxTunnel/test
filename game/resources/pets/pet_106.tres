@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_xgdkg"]
+
+[resource]
+script = ExtResource("1_xgdkg")
+id = 106
+display_name = "سنجاب طلسم"
+element = "mystic"
+role = "speedster"
+rarity = 2
+personality = "وفادار"
+description = "سنجاب طلسم، از تیره‌ی راز. وِرد را لای فندق پنهان می‌کند. موجودی وفادار است و در میدان نقش «چابک» دارد."
+body_plan = "hopper"
+ears = "pointed"
+horns = "antlers"
+tail = "bushy"
+back = "leaves"
+color_main = Color(0.480908, 0.51181, 0.761264, 1)
+color_belly = Color(0.802745, 0.789688, 0.83488, 1)
+color_accent = Color(0.425, 0.451, 0.5844, 1)
+model_scale = 0.94
+model_seed = 839431
+hp = 927
+attack = 106
+defense = 95
+speed = 7.1
+energy_regen = 11.0
+move_style = "hop"
+abilities = {
+"basic": {
+"cd": 0.56,
+"cost": 0.0,
+"count": 2,
+"desc": "دو تیرک سریع پشت‌سرهم می‌زند.",
+"kind": "twin",
+"name": "تیرک‌های جفت رازآلود",
+"power": 33.0,
+"radius": 0.35,
+"range": 9.0,
+"speed": 19.0,
+"st": 0.0,
+"status": "weaken"
+},
+"defense": {
+"cd": 10.07,
+"cost": 24.0,
+"count": 1,
+"desc": "کوتاه‌مدت تیرهای دشمن را بازمی‌تاباند.",
+"kind": "mirror",
+"name": "آینه‌ی رازآلود",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "weaken"
+},
+"move": {
+"cd": 4.93,
+"cost": 0.0,
+"count": 1,
+"desc": "با سرعت به جلو یورش می‌برد و آسیب می‌زند.",
+"kind": "dash",
+"name": "یورش رازآلود",
+"power": 76.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "weaken"
+},
+"special": {
+"cd": 5.93,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج رازآلود",
+"power": 152.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "weaken"
+},
+"special_alt": {
+"cd": 5.59,
+"cost": 28.0,
+"count": 1,
+"desc": "تیغی چرخان می‌فرستد که برمی‌گردد.",
+"kind": "boomerang",
+"name": "چرخ‌تیغ رازآلود",
+"power": 98.0,
+"radius": 0.8,
+"range": 8.0,
+"speed": 14.0,
+"st": 1.2,
+"status": "weaken"
+},
+"ultimate": {
+"cd": 2.12,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان رازآلود «سنجاب طلسم»",
+"power": 66.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "weaken"
+}
+}

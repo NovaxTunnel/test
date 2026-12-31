@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_d2rvu"]
+
+[resource]
+script = ExtResource("1_d2rvu")
+id = 72
+display_name = "تک‌شاخ سپیده"
+element = "light"
+role = "support"
+rarity = 2
+personality = "خواب‌آلود"
+description = "تک‌شاخ سپیده، از تیره‌ی نور. یالش رنگ طلوع است. موجودی خواب‌آلود است و در میدان نقش «پشتیبان» دارد."
+body_plan = "deer"
+ears = "pointed"
+horns = "single"
+tail = "bushy"
+back = "mane"
+color_main = Color(0.983428, 0.778054, 0.661465, 1)
+color_belly = Color(0.993703, 0.89086, 0.796957, 1)
+color_accent = Color(1, 0.72, 0.3, 1)
+model_scale = 1.0
+model_seed = 570185
+hp = 1093
+attack = 102
+defense = 110
+speed = 6.3
+energy_regen = 13.0
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.75,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی نورانی",
+"power": 33.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "blind"
+},
+"defense": {
+"cd": 9.41,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر نورانی",
+"power": 229.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "blind"
+},
+"move": {
+"cd": 9.29,
+"cost": 0.0,
+"count": 1,
+"desc": "لحظه‌ای آسیب‌ناپذیر و سبک‌پا می‌شود.",
+"kind": "phase",
+"name": "گریز شبح‌وار نورانی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "blind"
+},
+"special": {
+"cd": 14.32,
+"cost": 40.0,
+"count": 2,
+"desc": "دو یار کوچک را به کمک می‌خواند.",
+"kind": "summon",
+"name": "احضار یار نورانی",
+"power": 23.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 8.0,
+"status": "blind"
+},
+"special_alt": {
+"cd": 6.67,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام نورانی",
+"power": 133.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "blind"
+},
+"ultimate": {
+"cd": 1.92,
+"cost": 0.0,
+"count": 4,
+"desc": "لشکری از یاران کوچک فرامی‌خواند و سلامت می‌گیرد.",
+"kind": "legion",
+"name": "لشکر نورانی «تک‌شاخ سپیده»",
+"power": 26.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 10.0,
+"status": "blind"
+}
+}

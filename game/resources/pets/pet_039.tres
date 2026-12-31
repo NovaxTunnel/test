@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_5jtb3"]
+
+[resource]
+script = ExtResource("1_5jtb3")
+id = 39
+display_name = "گولم صخره"
+element = "earth"
+role = "tank"
+rarity = 2
+personality = "زیرک"
+description = "گولم صخره، از تیره‌ی خاک. آرام، اما فراموش‌نشدنی. موجودی زیرک است و در میدان نقش «مدافع» دارد."
+body_plan = "golem"
+ears = "none"
+horns = "none"
+tail = "none"
+back = "crystals"
+color_main = Color(0.763847, 0.559036, 0.342908, 1)
+color_belly = Color(0.910262, 0.807634, 0.675905, 1)
+color_accent = Color(0.9, 0.74, 0.45, 1)
+model_scale = 1.14
+model_seed = 308858
+hp = 1337
+attack = 96
+defense = 128
+speed = 5.5
+energy_regen = 9.0
+move_style = "heavy"
+abilities = {
+"basic": {
+"cd": 0.64,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی سنگی",
+"power": 60.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "break"
+},
+"defense": {
+"cd": 10.71,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر سنگی",
+"power": 207.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "break"
+},
+"move": {
+"cd": 5.37,
+"cost": 0.0,
+"count": 1,
+"desc": "با سرعت به جلو یورش می‌برد و آسیب می‌زند.",
+"kind": "dash",
+"name": "یورش سنگی",
+"power": 75.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "break"
+},
+"special": {
+"cd": 7.96,
+"cost": 36.0,
+"count": 1,
+"desc": "شهابی سنگین روی هدف می‌اندازد.",
+"kind": "meteor",
+"name": "شهاب سنگی",
+"power": 230.0,
+"radius": 2.4,
+"range": 10.0,
+"speed": 15.0,
+"st": 1.6,
+"status": "break"
+},
+"special_alt": {
+"cd": 5.83,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج سنگی",
+"power": 150.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "break"
+},
+"ultimate": {
+"cd": 2.09,
+"cost": 0.0,
+"count": 1,
+"desc": "انفجاری بزرگ پیرامون خود به راه می‌اندازد.",
+"kind": "nova",
+"name": "انفجار سنگی «گولم صخره»",
+"power": 324.0,
+"radius": 5.5,
+"range": 9.0,
+"speed": 15.0,
+"st": 2.2,
+"status": "break"
+}
+}

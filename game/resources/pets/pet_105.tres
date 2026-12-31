@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_rb5xw"]
+
+[resource]
+script = ExtResource("1_rb5xw")
+id = 105
+display_name = "کتیبه‌بان"
+element = "mystic"
+role = "tank"
+rarity = 1
+personality = "خجالتی"
+description = "کتیبه‌بان، از تیره‌ی راز. خط‌های باستانی را می‌خواند. موجودی خجالتی است و در میدان نقش «مدافع» دارد."
+body_plan = "golem"
+ears = "fin"
+horns = "antlers"
+tail = "none"
+back = "shell"
+color_main = Color(0.123894, 0.512927, 0.599872, 1)
+color_belly = Color(0.66708, 0.790112, 0.773552, 1)
+color_accent = Color(0.98, 0.55, 0.9, 1)
+model_scale = 1.14
+model_seed = 831512
+hp = 1397
+attack = 91
+defense = 122
+speed = 5.6
+energy_regen = 9.0
+move_style = "heavy"
+abilities = {
+"basic": {
+"cd": 0.6,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی رازآلود",
+"power": 65.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "weaken"
+},
+"defense": {
+"cd": 10.64,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر رازآلود",
+"power": 199.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "weaken"
+},
+"move": {
+"cd": 5.03,
+"cost": 0.0,
+"count": 1,
+"desc": "با سرعت به جلو یورش می‌برد و آسیب می‌زند.",
+"kind": "dash",
+"name": "یورش رازآلود",
+"power": 66.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "weaken"
+},
+"special": {
+"cd": 5.91,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج رازآلود",
+"power": 146.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "weaken"
+},
+"special_alt": {
+"cd": 8.5,
+"cost": 36.0,
+"count": 1,
+"desc": "شهابی سنگین روی هدف می‌اندازد.",
+"kind": "meteor",
+"name": "شهاب رازآلود",
+"power": 209.0,
+"radius": 2.4,
+"range": 10.0,
+"speed": 15.0,
+"st": 1.6,
+"status": "weaken"
+},
+"ultimate": {
+"cd": 1.89,
+"cost": 0.0,
+"count": 8,
+"desc": "بارانی از ضربه‌ها روی ناحیه‌ی دشمن فرو می‌ریزد.",
+"kind": "rain",
+"name": "بارش رازآلود «کتیبه‌بان»",
+"power": 100.0,
+"radius": 1.7,
+"range": 12.0,
+"speed": 15.0,
+"st": 1.0,
+"status": "weaken"
+}
+}

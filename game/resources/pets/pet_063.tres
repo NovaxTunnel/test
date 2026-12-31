@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_5ivvi"]
+
+[resource]
+script = ExtResource("1_5ivvi")
+id = 63
+display_name = "گربه‌ی شبگرد"
+element = "shadow"
+role = "speedster"
+rarity = 0
+personality = "زیرک"
+description = "گربه‌ی شبگرد، از تیره‌ی سایه. فقط وقتی بخواهد دیده می‌شود. موجودی زیرک است و در میدان نقش «چابک» دارد."
+body_plan = "quad"
+ears = "pointed"
+horns = "none"
+tail = "thin"
+back = "none"
+color_main = Color(0.232398, 0.212931, 0.449516, 1)
+color_belly = Color(0.708311, 0.676114, 0.716416, 1)
+color_accent = Color(0.9, 0.25, 0.65, 1)
+model_scale = 1.0
+model_seed = 498914
+hp = 873
+attack = 102
+defense = 91
+speed = 7.2
+energy_regen = 11.0
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.53,
+"cost": 0.0,
+"count": 1,
+"desc": "ضربه‌ای نزدیک و پرقدرت می‌زند.",
+"kind": "claw",
+"name": "پنجه‌ی تاریک",
+"power": 83.0,
+"radius": 2.6,
+"range": 2.6,
+"speed": 15.0,
+"st": 0.0,
+"status": "weaken"
+},
+"defense": {
+"cd": 9.54,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر تاریک",
+"power": 213.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "weaken"
+},
+"move": {
+"cd": 5.56,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر تاریک",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "weaken"
+},
+"special": {
+"cd": 6.32,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج تاریک",
+"power": 142.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "weaken"
+},
+"special_alt": {
+"cd": 6.84,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر تاریک",
+"power": 143.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "weaken"
+},
+"ultimate": {
+"cd": 1.95,
+"cost": 0.0,
+"count": 1,
+"desc": "پرتویی ویرانگر در یک خط شلیک می‌کند.",
+"kind": "beam",
+"name": "پرتو تاریک «گربه‌ی شبگرد»",
+"power": 345.0,
+"radius": 1.3,
+"range": 16.0,
+"speed": 15.0,
+"st": 2.0,
+"status": "weaken"
+}
+}

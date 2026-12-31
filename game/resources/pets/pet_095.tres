@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_dur7v"]
+
+[resource]
+script = ExtResource("1_dur7v")
+id = 95
+display_name = "اژدهای سحابی"
+element = "cosmic"
+role = "striker"
+rarity = 2
+personality = "شیطون"
+description = "اژدهای سحابی، از تیره‌ی کیهان. از غبار ستاره‌ها زاده شده. موجودی شیطون است و در میدان نقش «مهاجم» دارد."
+body_plan = "dragon"
+ears = "fin"
+horns = "ram"
+tail = "flame"
+back = "wings"
+color_main = Color(0.33152, 0.261102, 0.664262, 1)
+color_belly = Color(0.745978, 0.694419, 0.79802, 1)
+color_accent = Color(0.75, 0.6, 1, 1)
+model_scale = 1.08
+model_seed = 752322
+hp = 1089
+attack = 117
+defense = 97
+speed = 6.2
+energy_regen = 10.0
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.57,
+"cost": 0.0,
+"count": 1,
+"desc": "ضربه‌ای نزدیک و پرقدرت می‌زند.",
+"kind": "claw",
+"name": "پنجه‌ی کیهانی",
+"power": 88.0,
+"radius": 2.6,
+"range": 2.6,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"defense": {
+"cd": 10.14,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر کیهانی",
+"power": 240.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "slow"
+},
+"move": {
+"cd": 4.74,
+"cost": 0.0,
+"count": 1,
+"desc": "با سرعت به جلو یورش می‌برد و آسیب می‌زند.",
+"kind": "dash",
+"name": "یورش کیهانی",
+"power": 73.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"special": {
+"cd": 5.74,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج کیهانی",
+"power": 150.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "slow"
+},
+"special_alt": {
+"cd": 6.92,
+"cost": 30.0,
+"count": 6,
+"desc": "رشته‌ای از تیرهای تند شلیک می‌کند.",
+"kind": "volley",
+"name": "تندباران کیهانی",
+"power": 34.0,
+"radius": 0.35,
+"range": 11.0,
+"speed": 18.0,
+"st": 0.9,
+"status": "slow"
+},
+"ultimate": {
+"cd": 1.84,
+"cost": 0.0,
+"count": 1,
+"desc": "انفجاری بزرگ پیرامون خود به راه می‌اندازد.",
+"kind": "nova",
+"name": "انفجار کیهانی «اژدهای سحابی»",
+"power": 351.0,
+"radius": 5.5,
+"range": 9.0,
+"speed": 15.0,
+"st": 2.2,
+"status": "slow"
+}
+}

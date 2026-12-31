@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_p47ao"]
+
+[resource]
+script = ExtResource("1_p47ao")
+id = 84
+display_name = "مار زمرد"
+element = "crystal"
+role = "controller"
+rarity = 0
+personality = "شجاع"
+description = "مار زمرد، از تیره‌ی بلور. پولک‌هایش گنج‌اند. موجودی شجاع است و در میدان نقش «کنترل‌گر» دارد."
+body_plan = "serpent"
+ears = "none"
+horns = "single"
+tail = "spikes"
+back = "crystals"
+color_main = Color(0.728185, 0.711905, 0.977659, 1)
+color_belly = Color(0.89671, 0.865724, 0.91711, 1)
+color_accent = Color(0.55, 0.95, 1, 1)
+model_scale = 1.0
+model_seed = 665213
+hp = 1006
+attack = 97
+defense = 102
+speed = 6.2
+energy_regen = 11.5
+move_style = "slither"
+abilities = {
+"basic": {
+"cd": 0.89,
+"cost": 0.0,
+"count": 1,
+"desc": "نیزه‌ای دوربرد و نفوذکننده پرتاب می‌کند.",
+"kind": "lance",
+"name": "نیزه‌ی بلورین",
+"power": 84.0,
+"radius": 0.4,
+"range": 13.0,
+"speed": 22.0,
+"st": 0.0,
+"status": "break"
+},
+"defense": {
+"cd": 9.82,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر بلورین",
+"power": 208.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "break"
+},
+"move": {
+"cd": 6.28,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر بلورین",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "break"
+},
+"special": {
+"cd": 6.57,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام بلورین",
+"power": 120.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "break"
+},
+"special_alt": {
+"cd": 9.07,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی بلورین",
+"power": 37.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "break"
+},
+"ultimate": {
+"cd": 2.01,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان بلورین «مار زمرد»",
+"power": 59.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "break"
+}
+}

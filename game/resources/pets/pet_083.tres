@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_4rwfq"]
+
+[resource]
+script = ExtResource("1_4rwfq")
+id = 83
+display_name = "گولم یاقوت"
+element = "crystal"
+role = "tank"
+rarity = 2
+personality = "زیرک"
+description = "گولم یاقوت، از تیره‌ی بلور. برق انداختن خودش را دوست دارد. موجودی زیرک است و در میدان نقش «مدافع» دارد."
+body_plan = "golem"
+ears = "none"
+horns = "single"
+tail = "club"
+back = "crystals"
+color_main = Color(0.752789, 0.462476, 0.877866, 1)
+color_belly = Color(0.90606, 0.770941, 0.879189, 1)
+color_accent = Color(0.55, 0.95, 1, 1)
+model_scale = 1.14
+model_seed = 657294
+hp = 1345
+attack = 91
+defense = 127
+speed = 5.5
+energy_regen = 9.0
+move_style = "heavy"
+abilities = {
+"basic": {
+"cd": 0.79,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی بلورین",
+"power": 31.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "break"
+},
+"defense": {
+"cd": 10.53,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر بلورین",
+"power": 230.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "break"
+},
+"move": {
+"cd": 7.54,
+"cost": 0.0,
+"count": 1,
+"desc": "برای چند ثانیه بسیار تندتر می‌دود.",
+"kind": "sprint",
+"name": "شتاب بلورین",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "break"
+},
+"special": {
+"cd": 7.25,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام بلورین",
+"power": 123.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "break"
+},
+"special_alt": {
+"cd": 9.5,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی بلورین",
+"power": 40.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "break"
+},
+"ultimate": {
+"cd": 1.89,
+"cost": 0.0,
+"count": 1,
+"desc": "انفجاری بزرگ پیرامون خود به راه می‌اندازد.",
+"kind": "nova",
+"name": "انفجار بلورین «گولم یاقوت»",
+"power": 314.0,
+"radius": 5.5,
+"range": 9.0,
+"speed": 15.0,
+"st": 2.2,
+"status": "break"
+}
+}

@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_jbnqs"]
+
+[resource]
+script = ExtResource("1_jbnqs")
+id = 42
+display_name = "لاک‌پشت تپه"
+element = "earth"
+role = "support"
+rarity = 0
+personality = "وفادار"
+description = "لاک‌پشت تپه، از تیره‌ی خاک. روی پشتش باغچه‌ای کوچک دارد. موجودی وفادار است و در میدان نقش «پشتیبان» دارد."
+body_plan = "turtle"
+ears = "none"
+horns = "none"
+tail = "thin"
+back = "spikes"
+color_main = Color(0.691857, 0.587222, 0.323424, 1)
+color_belly = Color(0.882906, 0.818344, 0.668501, 1)
+color_accent = Color(0.9, 0.74, 0.45, 1)
+model_scale = 1.05
+model_seed = 332615
+hp = 1105
+attack = 96
+defense = 100
+speed = 5.8
+energy_regen = 13.0
+move_style = "heavy"
+abilities = {
+"basic": {
+"cd": 0.57,
+"cost": 0.0,
+"count": 2,
+"desc": "دو تیرک سریع پشت‌سرهم می‌زند.",
+"kind": "twin",
+"name": "تیرک‌های جفت سنگی",
+"power": 33.0,
+"radius": 0.35,
+"range": 9.0,
+"speed": 19.0,
+"st": 0.0,
+"status": "break"
+},
+"defense": {
+"cd": 12.78,
+"cost": 40.0,
+"count": 1,
+"desc": "بخشی از سلامت را برمی‌گرداند.",
+"kind": "heal",
+"name": "مرهم سنگی",
+"power": 208.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "break"
+},
+"move": {
+"cd": 7.38,
+"cost": 0.0,
+"count": 1,
+"desc": "برای چند ثانیه بسیار تندتر می‌دود.",
+"kind": "sprint",
+"name": "شتاب سنگی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "break"
+},
+"special": {
+"cd": 6.96,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر سنگی",
+"power": 128.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "break"
+},
+"special_alt": {
+"cd": 8.4,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی سنگی",
+"power": 36.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "break"
+},
+"ultimate": {
+"cd": 1.97,
+"cost": 0.0,
+"count": 1,
+"desc": "قلمرویی می‌گشاید که دشمن را می‌سوزاند و خودی را ترمیم می‌کند.",
+"kind": "domain",
+"name": "قلمرو سنگی «لاک‌پشت تپه»",
+"power": 53.0,
+"radius": 5.0,
+"range": 9.0,
+"speed": 15.0,
+"st": 5.0,
+"status": "break"
+}
+}

@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_kgrpn"]
+
+[resource]
+script = ExtResource("1_kgrpn")
+id = 30
+display_name = "کفشدوزک بهاری"
+element = "nature"
+role = "tank"
+rarity = 0
+personality = "مهربان"
+description = "کفشدوزک بهاری، از تیره‌ی طبیعت. خال‌هایش را هر روز می‌شمارد. موجودی مهربان است و در میدان نقش «مدافع» دارد."
+body_plan = "insect"
+ears = "none"
+horns = "pair"
+tail = "none"
+back = "shell"
+color_main = Color(0.67906, 0.683493, 0.502787, 1)
+color_belly = Color(0.878043, 0.854928, 0.736659, 1)
+color_accent = Color(1, 0.6, 0.75, 1)
+model_scale = 0.92
+model_seed = 237587
+hp = 1367
+attack = 95
+defense = 123
+speed = 5.6
+energy_regen = 9.0
+move_style = "fly"
+abilities = {
+"basic": {
+"cd": 0.54,
+"cost": 0.0,
+"count": 1,
+"desc": "ضربه‌ای نزدیک و پرقدرت می‌زند.",
+"kind": "claw",
+"name": "پنجه‌ی سبز",
+"power": 84.0,
+"radius": 2.6,
+"range": 2.6,
+"speed": 15.0,
+"st": 0.0,
+"status": "root"
+},
+"defense": {
+"cd": 8.47,
+"cost": 26.0,
+"count": 1,
+"desc": "دشمنان نزدیک را پس می‌زند و سپر کوچکی می‌دهد.",
+"kind": "counter",
+"name": "پس‌زننده‌ی سبز",
+"power": 77.0,
+"radius": 3.2,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.0,
+"status": "root"
+},
+"move": {
+"cd": 8.48,
+"cost": 0.0,
+"count": 1,
+"desc": "برای چند ثانیه بسیار تندتر می‌دود.",
+"kind": "sprint",
+"name": "شتاب سبز",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "root"
+},
+"special": {
+"cd": 6.34,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج سبز",
+"power": 144.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "root"
+},
+"special_alt": {
+"cd": 7.85,
+"cost": 36.0,
+"count": 1,
+"desc": "شهابی سنگین روی هدف می‌اندازد.",
+"kind": "meteor",
+"name": "شهاب سبز",
+"power": 221.0,
+"radius": 2.4,
+"range": 10.0,
+"speed": 15.0,
+"st": 1.6,
+"status": "root"
+},
+"ultimate": {
+"cd": 1.88,
+"cost": 0.0,
+"count": 1,
+"desc": "انفجاری بزرگ پیرامون خود به راه می‌اندازد.",
+"kind": "nova",
+"name": "انفجار سبز «کفشدوزک بهاری»",
+"power": 356.0,
+"radius": 5.5,
+"range": 9.0,
+"speed": 15.0,
+"st": 2.2,
+"status": "root"
+}
+}

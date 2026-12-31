@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_dkbjt"]
+
+[resource]
+script = ExtResource("1_dkbjt")
+id = 90
+display_name = "نهنگ ستاره‌ای"
+element = "cosmic"
+role = "tank"
+rarity = 2
+personality = "وفادار"
+description = "نهنگ ستاره‌ای، از تیره‌ی کیهان. در خوابش کهکشان می‌بیند. موجودی وفادار است و در میدان نقش «مدافع» دارد."
+body_plan = "fish"
+ears = "none"
+horns = "antlers"
+tail = "fan"
+back = "fins"
+color_main = Color(0.293015, 0.427507, 0.66115, 1)
+color_belly = Color(0.731346, 0.757653, 0.796837, 1)
+color_accent = Color(0.75, 0.6, 1, 1)
+model_scale = 1.0
+model_seed = 712727
+hp = 1390
+attack = 96
+defense = 118
+speed = 5.1
+energy_regen = 9.0
+move_style = "float"
+abilities = {
+"basic": {
+"cd": 0.66,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی کیهانی",
+"power": 64.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"defense": {
+"cd": 11.64,
+"cost": 25.0,
+"count": 1,
+"desc": "مدتی آسیب دریافتی را بسیار کم می‌کند.",
+"kind": "armor",
+"name": "زره کیهانی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 4.0,
+"status": "slow"
+},
+"move": {
+"cd": 6.67,
+"cost": 0.0,
+"count": 1,
+"desc": "می‌پرد و محل فرود را می‌لرزاند.",
+"kind": "leap",
+"name": "جهش کوبنده‌ی کیهانی",
+"power": 98.0,
+"radius": 2.4,
+"range": 6.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"special": {
+"cd": 6.7,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام کیهانی",
+"power": 120.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "slow"
+},
+"special_alt": {
+"cd": 6.18,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج کیهانی",
+"power": 155.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "slow"
+},
+"ultimate": {
+"cd": 1.94,
+"cost": 0.0,
+"count": 1,
+"desc": "قلمرویی می‌گشاید که دشمن را می‌سوزاند و خودی را ترمیم می‌کند.",
+"kind": "domain",
+"name": "قلمرو کیهانی «نهنگ ستاره‌ای»",
+"power": 55.0,
+"radius": 5.0,
+"range": 9.0,
+"speed": 15.0,
+"st": 5.0,
+"status": "slow"
+}
+}

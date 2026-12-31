@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_jtjx6"]
+
+[resource]
+script = ExtResource("1_jtjx6")
+id = 102
+display_name = "گربه‌ی جادوگر"
+element = "mystic"
+role = "artillery"
+rarity = 2
+personality = "آرام"
+description = "گربه‌ی جادوگر، از تیره‌ی راز. وردهایش را گاهی قاطی می‌کند. موجودی آرام است و در میدان نقش «دورزن» دارد."
+body_plan = "biped"
+ears = "pointed"
+horns = "crest"
+tail = "bushy"
+back = "none"
+color_main = Color(0.521711, 0.577332, 0.699623, 1)
+color_belly = Color(0.81825, 0.814586, 0.811457, 1)
+color_accent = Color(0.98, 0.55, 0.9, 1)
+model_scale = 1.0
+model_seed = 807755
+hp = 900
+attack = 123
+defense = 88
+speed = 5.9
+energy_regen = 10.5
+move_style = "walk"
+abilities = {
+"basic": {
+"cd": 0.91,
+"cost": 0.0,
+"count": 1,
+"desc": "نیزه‌ای دوربرد و نفوذکننده پرتاب می‌کند.",
+"kind": "lance",
+"name": "نیزه‌ی رازآلود",
+"power": 70.0,
+"radius": 0.4,
+"range": 13.0,
+"speed": 22.0,
+"st": 0.0,
+"status": "weaken"
+},
+"defense": {
+"cd": 10.11,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر رازآلود",
+"power": 207.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "weaken"
+},
+"move": {
+"cd": 7.65,
+"cost": 0.0,
+"count": 1,
+"desc": "برای چند ثانیه بسیار تندتر می‌دود.",
+"kind": "sprint",
+"name": "شتاب رازآلود",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "weaken"
+},
+"special": {
+"cd": 6.55,
+"cost": 30.0,
+"count": 6,
+"desc": "رشته‌ای از تیرهای تند شلیک می‌کند.",
+"kind": "volley",
+"name": "تندباران رازآلود",
+"power": 35.0,
+"radius": 0.35,
+"range": 11.0,
+"speed": 18.0,
+"st": 0.9,
+"status": "weaken"
+},
+"special_alt": {
+"cd": 6.58,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر رازآلود",
+"power": 138.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "weaken"
+},
+"ultimate": {
+"cd": 1.98,
+"cost": 0.0,
+"count": 1,
+"desc": "پرتویی ویرانگر در یک خط شلیک می‌کند.",
+"kind": "beam",
+"name": "پرتو رازآلود «گربه‌ی جادوگر»",
+"power": 395.0,
+"radius": 1.3,
+"range": 16.0,
+"speed": 15.0,
+"st": 2.0,
+"status": "weaken"
+}
+}

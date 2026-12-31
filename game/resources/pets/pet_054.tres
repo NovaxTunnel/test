@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_5jl5w"]
+
+[resource]
+script = ExtResource("1_5jl5w")
+id = 54
+display_name = "شاهین نسیم"
+element = "wind"
+role = "speedster"
+rarity = 0
+personality = "مهربان"
+description = "شاهین نسیم، از تیره‌ی باد. سایه‌اش را هم جا می‌گذارد. موجودی مهربان است و در میدان نقش «چابک» دارد."
+body_plan = "bird"
+ears = "none"
+horns = "none"
+tail = "spikes"
+back = "wings"
+color_main = Color(0.51038, 0.886598, 0.573584, 1)
+color_belly = Color(0.813944, 0.932107, 0.763562, 1)
+color_accent = Color(0.88, 1, 0.95, 1)
+model_scale = 1.0
+model_seed = 427643
+hp = 935
+attack = 102
+defense = 87
+speed = 6.9
+energy_regen = 11.0
+move_style = "fly"
+abilities = {
+"basic": {
+"cd": 0.55,
+"cost": 0.0,
+"count": 1,
+"desc": "ضربه‌ای نزدیک و پرقدرت می‌زند.",
+"kind": "claw",
+"name": "پنجه‌ی بادی",
+"power": 90.0,
+"radius": 2.6,
+"range": 2.6,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"defense": {
+"cd": 10.78,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر بادی",
+"power": 216.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "slow"
+},
+"move": {
+"cd": 9.67,
+"cost": 0.0,
+"count": 1,
+"desc": "لحظه‌ای آسیب‌ناپذیر و سبک‌پا می‌شود.",
+"kind": "phase",
+"name": "گریز شبح‌وار بادی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "slow"
+},
+"special": {
+"cd": 5.93,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج بادی",
+"power": 155.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "slow"
+},
+"special_alt": {
+"cd": 6.53,
+"cost": 30.0,
+"count": 6,
+"desc": "رشته‌ای از تیرهای تند شلیک می‌کند.",
+"kind": "volley",
+"name": "تندباران بادی",
+"power": 37.0,
+"radius": 0.35,
+"range": 11.0,
+"speed": 18.0,
+"st": 0.9,
+"status": "slow"
+},
+"ultimate": {
+"cd": 2.01,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان بادی «شاهین نسیم»",
+"power": 65.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "slow"
+}
+}

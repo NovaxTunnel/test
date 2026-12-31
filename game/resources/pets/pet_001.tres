@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_1erer"]
+
+[resource]
+script = ExtResource("1_1erer")
+id = 1
+display_name = "اژدرک گدازه"
+element = "fire"
+role = "striker"
+rarity = 1
+personality = "خجالتی"
+description = "اژدرک گدازه، از تیره‌ی آتش. هنوز در حال تمرینِ غرش است. موجودی خجالتی است و در میدان نقش «مهاجم» دارد."
+body_plan = "dragon"
+ears = "none"
+horns = "pair"
+tail = "club"
+back = "wings"
+color_main = Color(0.955037, 0.152552, 0.151281, 1)
+color_belly = Color(0.982914, 0.65317, 0.603087, 1)
+color_accent = Color(0.73, 0.4666, 0.1662, 1)
+model_scale = 1.08
+model_seed = 7936
+hp = 959
+attack = 116
+defense = 95
+speed = 6.0
+energy_regen = 10.0
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.59,
+"cost": 0.0,
+"count": 2,
+"desc": "دو تیرک سریع پشت‌سرهم می‌زند.",
+"kind": "twin",
+"name": "تیرک‌های جفت آتشین",
+"power": 33.0,
+"radius": 0.35,
+"range": 9.0,
+"speed": 19.0,
+"st": 0.0,
+"status": "burn"
+},
+"defense": {
+"cd": 9.37,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر آتشین",
+"power": 215.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "burn"
+},
+"move": {
+"cd": 5.18,
+"cost": 0.0,
+"count": 1,
+"desc": "با سرعت به جلو یورش می‌برد و آسیب می‌زند.",
+"kind": "dash",
+"name": "یورش آتشین",
+"power": 67.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "burn"
+},
+"special": {
+"cd": 5.41,
+"cost": 28.0,
+"count": 1,
+"desc": "تیغی چرخان می‌فرستد که برمی‌گردد.",
+"kind": "boomerang",
+"name": "چرخ‌تیغ آتشین",
+"power": 83.0,
+"radius": 0.8,
+"range": 8.0,
+"speed": 14.0,
+"st": 1.2,
+"status": "burn"
+},
+"special_alt": {
+"cd": 7.31,
+"cost": 30.0,
+"count": 6,
+"desc": "رشته‌ای از تیرهای تند شلیک می‌کند.",
+"kind": "volley",
+"name": "تندباران آتشین",
+"power": 37.0,
+"radius": 0.35,
+"range": 11.0,
+"speed": 18.0,
+"st": 0.9,
+"status": "burn"
+},
+"ultimate": {
+"cd": 2.1,
+"cost": 0.0,
+"count": 1,
+"desc": "انفجاری بزرگ پیرامون خود به راه می‌اندازد.",
+"kind": "nova",
+"name": "انفجار آتشین «اژدرک گدازه»",
+"power": 370.0,
+"radius": 5.5,
+"range": 9.0,
+"speed": 15.0,
+"st": 2.2,
+"status": "burn"
+}
+}

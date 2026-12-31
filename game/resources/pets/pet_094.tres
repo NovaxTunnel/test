@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_516cq"]
+
+[resource]
+script = ExtResource("1_516cq")
+id = 94
+display_name = "مار کهکشان"
+element = "cosmic"
+role = "artillery"
+rarity = 1
+personality = "مهربان"
+description = "مار کهکشان، از تیره‌ی کیهان. دمش به دوردست‌ها می‌رسد. موجودی مهربان است و در میدان نقش «دورزن» دارد."
+body_plan = "serpent"
+ears = "long"
+horns = "crest"
+tail = "fan"
+back = "crystals"
+color_main = Color(0.273741, 0.24114, 0.730159, 1)
+color_belly = Color(0.724022, 0.686833, 0.823061, 1)
+color_accent = Color(0.399, 0.3291, 0.6376, 1)
+model_scale = 1.0
+model_seed = 744403
+hp = 918
+attack = 120
+defense = 88
+speed = 5.7
+energy_regen = 10.5
+move_style = "slither"
+abilities = {
+"basic": {
+"cd": 0.65,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی کیهانی",
+"power": 71.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"defense": {
+"cd": 10.37,
+"cost": 24.0,
+"count": 1,
+"desc": "کوتاه‌مدت تیرهای دشمن را بازمی‌تاباند.",
+"kind": "mirror",
+"name": "آینه‌ی کیهانی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "slow"
+},
+"move": {
+"cd": 8.03,
+"cost": 0.0,
+"count": 1,
+"desc": "برای چند ثانیه بسیار تندتر می‌دود.",
+"kind": "sprint",
+"name": "شتاب کیهانی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "slow"
+},
+"special": {
+"cd": 7.86,
+"cost": 36.0,
+"count": 1,
+"desc": "شهابی سنگین روی هدف می‌اندازد.",
+"kind": "meteor",
+"name": "شهاب کیهانی",
+"power": 226.0,
+"radius": 2.4,
+"range": 10.0,
+"speed": 15.0,
+"st": 1.6,
+"status": "slow"
+},
+"special_alt": {
+"cd": 5.15,
+"cost": 28.0,
+"count": 1,
+"desc": "تیغی چرخان می‌فرستد که برمی‌گردد.",
+"kind": "boomerang",
+"name": "چرخ‌تیغ کیهانی",
+"power": 85.0,
+"radius": 0.8,
+"range": 8.0,
+"speed": 14.0,
+"st": 1.2,
+"status": "slow"
+},
+"ultimate": {
+"cd": 1.95,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان کیهانی «مار کهکشان»",
+"power": 58.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "slow"
+}
+}

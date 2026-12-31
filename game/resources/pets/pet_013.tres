@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_m43mo"]
+
+[resource]
+script = ExtResource("1_m43mo")
+id = 13
+display_name = "ماهی یخ‌باله"
+element = "ice"
+role = "artillery"
+rarity = 1
+personality = "پرانرژی"
+description = "ماهی یخ‌باله، از تیره‌ی یخ. در هوای سرد شنا می‌کند. موجودی پرانرژی است و در میدان نقش «دورزن» دارد."
+body_plan = "fish"
+ears = "none"
+horns = "none"
+tail = "fan"
+back = "fins"
+color_main = Color(0.537325, 0.845775, 1, 1)
+color_belly = Color(0.824183, 0.916595, 0.9256, 1)
+color_accent = Color(0.5535, 0.6725, 0.73, 1)
+model_scale = 1.0
+model_seed = 102964
+hp = 979
+attack = 121
+defense = 87
+speed = 5.8
+energy_regen = 10.5
+move_style = "float"
+abilities = {
+"basic": {
+"cd": 0.67,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی یخی",
+"power": 60.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "freeze"
+},
+"defense": {
+"cd": 9.52,
+"cost": 24.0,
+"count": 1,
+"desc": "کوتاه‌مدت تیرهای دشمن را بازمی‌تاباند.",
+"kind": "mirror",
+"name": "آینه‌ی یخی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "freeze"
+},
+"move": {
+"cd": 6.43,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر یخی",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "freeze"
+},
+"special": {
+"cd": 7.43,
+"cost": 36.0,
+"count": 1,
+"desc": "شهابی سنگین روی هدف می‌اندازد.",
+"kind": "meteor",
+"name": "شهاب یخی",
+"power": 194.0,
+"radius": 2.4,
+"range": 10.0,
+"speed": 15.0,
+"st": 1.6,
+"status": "freeze"
+},
+"special_alt": {
+"cd": 6.57,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر یخی",
+"power": 148.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "freeze"
+},
+"ultimate": {
+"cd": 1.94,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان یخی «ماهی یخ‌باله»",
+"power": 66.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "freeze"
+}
+}

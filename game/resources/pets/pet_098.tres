@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_sxj5s"]
+
+[resource]
+script = ExtResource("1_sxj5s")
+id = 98
+display_name = "عروس سحابی"
+element = "cosmic"
+role = "controller"
+rarity = 1
+personality = "آرام"
+description = "عروس سحابی، از تیره‌ی کیهان. بی‌وزن و رؤیایی شناور است. موجودی آرام است و در میدان نقش «کنترل‌گر» دارد."
+body_plan = "jelly"
+ears = "none"
+horns = "antlers"
+tail = "none"
+back = "crystals"
+color_main = Color(0.429482, 0.225348, 0.634707, 1)
+color_belly = Color(0.783203, 0.680832, 0.786789, 1)
+color_accent = Color(0.75, 0.6, 1, 1)
+model_scale = 1.0
+model_seed = 776079
+hp = 1056
+attack = 97
+defense = 103
+speed = 5.9
+energy_regen = 11.5
+move_style = "float"
+abilities = {
+"basic": {
+"cd": 0.6,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی کیهانی",
+"power": 70.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"defense": {
+"cd": 10.7,
+"cost": 24.0,
+"count": 1,
+"desc": "دیواری جلوی خود می‌کارد که تیرها را متوقف می‌کند.",
+"kind": "barrier",
+"name": "دیوار کیهانی",
+"power": 0.0,
+"radius": 1.3,
+"range": 9.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "slow"
+},
+"move": {
+"cd": 6.72,
+"cost": 0.0,
+"count": 1,
+"desc": "می‌پرد و محل فرود را می‌لرزاند.",
+"kind": "leap",
+"name": "جهش کوبنده‌ی کیهانی",
+"power": 99.0,
+"radius": 2.4,
+"range": 6.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"special": {
+"cd": 13.64,
+"cost": 40.0,
+"count": 2,
+"desc": "دو یار کوچک را به کمک می‌خواند.",
+"kind": "summon",
+"name": "احضار یار کیهانی",
+"power": 23.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 8.0,
+"status": "slow"
+},
+"special_alt": {
+"cd": 7.55,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام کیهانی",
+"power": 134.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "slow"
+},
+"ultimate": {
+"cd": 2.11,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان کیهانی «عروس سحابی»",
+"power": 58.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "slow"
+}
+}

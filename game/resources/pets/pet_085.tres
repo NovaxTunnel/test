@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_1ejdl"]
+
+[resource]
+script = ExtResource("1_1ejdl")
+id = 85
+display_name = "آهوی الماس"
+element = "crystal"
+role = "speedster"
+rarity = 1
+personality = "خجالتی"
+description = "آهوی الماس، از تیره‌ی بلور. ظریف اما نشکن. موجودی خجالتی است و در میدان نقش «چابک» دارد."
+body_plan = "deer"
+ears = "long"
+horns = "antlers"
+tail = "thin"
+back = "crystals"
+color_main = Color(0.843539, 0.505959, 0.874941, 1)
+color_belly = Color(0.940545, 0.787464, 0.878078, 1)
+color_accent = Color(0.5104, 0.5285, 0.7036, 1)
+model_scale = 1.0
+model_seed = 673132
+hp = 936
+attack = 105
+defense = 91
+speed = 7.7
+energy_regen = 11.0
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.54,
+"cost": 0.0,
+"count": 1,
+"desc": "ضربه‌ای نزدیک و پرقدرت می‌زند.",
+"kind": "claw",
+"name": "پنجه‌ی بلورین",
+"power": 84.0,
+"radius": 2.6,
+"range": 2.6,
+"speed": 15.0,
+"st": 0.0,
+"status": "break"
+},
+"defense": {
+"cd": 9.73,
+"cost": 24.0,
+"count": 1,
+"desc": "کوتاه‌مدت تیرهای دشمن را بازمی‌تاباند.",
+"kind": "mirror",
+"name": "آینه‌ی بلورین",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "break"
+},
+"move": {
+"cd": 4.88,
+"cost": 0.0,
+"count": 1,
+"desc": "با سرعت به جلو یورش می‌برد و آسیب می‌زند.",
+"kind": "dash",
+"name": "یورش بلورین",
+"power": 76.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "break"
+},
+"special": {
+"cd": 6.84,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر بلورین",
+"power": 131.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "break"
+},
+"special_alt": {
+"cd": 6.46,
+"cost": 30.0,
+"count": 6,
+"desc": "رشته‌ای از تیرهای تند شلیک می‌کند.",
+"kind": "volley",
+"name": "تندباران بلورین",
+"power": 32.0,
+"radius": 0.35,
+"range": 11.0,
+"speed": 18.0,
+"st": 0.9,
+"status": "break"
+},
+"ultimate": {
+"cd": 1.88,
+"cost": 0.0,
+"count": 1,
+"desc": "انفجاری بزرگ پیرامون خود به راه می‌اندازد.",
+"kind": "nova",
+"name": "انفجار بلورین «آهوی الماس»",
+"power": 315.0,
+"radius": 5.5,
+"range": 9.0,
+"speed": 15.0,
+"st": 2.2,
+"status": "break"
+}
+}

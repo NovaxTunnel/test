@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_atvhd"]
+
+[resource]
+script = ExtResource("1_atvhd")
+id = 59
+display_name = "کایت‌ماهی آسمان"
+element = "wind"
+role = "artillery"
+rarity = 3
+personality = "زیرک"
+description = "کایت‌ماهی آسمان، از تیره‌ی باد. خیال می‌کند آسمان دریاست. موجودی زیرک است و در میدان نقش «دورزن» دارد."
+body_plan = "fish"
+ears = "none"
+horns = "single"
+tail = "spikes"
+back = "wings"
+color_main = Color(0.416769, 0.895238, 0.755525, 1)
+color_belly = Color(0.778372, 0.93539, 0.832699, 1)
+color_accent = Color(0.88, 1, 0.95, 1)
+model_scale = 1.0
+model_seed = 467238
+hp = 981
+attack = 118
+defense = 95
+speed = 5.7
+energy_regen = 10.5
+move_style = "float"
+abilities = {
+"basic": {
+"cd": 0.94,
+"cost": 0.0,
+"count": 1,
+"desc": "نیزه‌ای دوربرد و نفوذکننده پرتاب می‌کند.",
+"kind": "lance",
+"name": "نیزه‌ی بادی",
+"power": 85.0,
+"radius": 0.4,
+"range": 13.0,
+"speed": 22.0,
+"st": 0.0,
+"status": "slow"
+},
+"defense": {
+"cd": 9.57,
+"cost": 24.0,
+"count": 1,
+"desc": "کوتاه‌مدت تیرهای دشمن را بازمی‌تاباند.",
+"kind": "mirror",
+"name": "آینه‌ی بادی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "slow"
+},
+"move": {
+"cd": 7.06,
+"cost": 0.0,
+"count": 1,
+"desc": "می‌پرد و محل فرود را می‌لرزاند.",
+"kind": "leap",
+"name": "جهش کوبنده‌ی بادی",
+"power": 93.0,
+"radius": 2.4,
+"range": 6.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"special": {
+"cd": 7.22,
+"cost": 30.0,
+"count": 6,
+"desc": "رشته‌ای از تیرهای تند شلیک می‌کند.",
+"kind": "volley",
+"name": "تندباران بادی",
+"power": 37.0,
+"radius": 0.35,
+"range": 11.0,
+"speed": 18.0,
+"st": 0.9,
+"status": "slow"
+},
+"special_alt": {
+"cd": 6.18,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر بادی",
+"power": 131.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "slow"
+},
+"ultimate": {
+"cd": 1.94,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان بادی «کایت‌ماهی آسمان»",
+"power": 67.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "slow"
+}
+}

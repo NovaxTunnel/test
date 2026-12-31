@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_rfhpy"]
+
+[resource]
+script = ExtResource("1_rfhpy")
+id = 92
+display_name = "شهاب‌سگ"
+element = "cosmic"
+role = "speedster"
+rarity = 1
+personality = "خواب‌آلود"
+description = "شهاب‌سگ، از تیره‌ی کیهان. دنباله‌دارها را دنبال می‌کند. موجودی خواب‌آلود است و در میدان نقش «چابک» دارد."
+body_plan = "quad"
+ears = "pointed"
+horns = "single"
+tail = "flame"
+back = "none"
+color_main = Color(0.296381, 0.361985, 0.735693, 1)
+color_belly = Color(0.732625, 0.732754, 0.825163, 1)
+color_accent = Color(0.75, 0.6, 1, 1)
+model_scale = 1.0
+model_seed = 728565
+hp = 914
+attack = 101
+defense = 88
+speed = 7.2
+energy_regen = 11.0
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.61,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی کیهانی",
+"power": 72.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"defense": {
+"cd": 8.75,
+"cost": 26.0,
+"count": 1,
+"desc": "دشمنان نزدیک را پس می‌زند و سپر کوچکی می‌دهد.",
+"kind": "counter",
+"name": "پس‌زننده‌ی کیهانی",
+"power": 86.0,
+"radius": 3.2,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.0,
+"status": "slow"
+},
+"move": {
+"cd": 5.84,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر کیهانی",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"special": {
+"cd": 6.12,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج کیهانی",
+"power": 155.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "slow"
+},
+"special_alt": {
+"cd": 6.79,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر کیهانی",
+"power": 129.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "slow"
+},
+"ultimate": {
+"cd": 1.85,
+"cost": 0.0,
+"count": 1,
+"desc": "انفجاری بزرگ پیرامون خود به راه می‌اندازد.",
+"kind": "nova",
+"name": "انفجار کیهانی «شهاب‌سگ»",
+"power": 313.0,
+"radius": 5.5,
+"range": 9.0,
+"speed": 15.0,
+"st": 2.2,
+"status": "slow"
+}
+}

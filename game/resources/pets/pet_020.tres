@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_njhbc"]
+
+[resource]
+script = ExtResource("1_njhbc")
+id = 20
+display_name = "پرنده‌ی رعد"
+element = "lightning"
+role = "artillery"
+rarity = 1
+personality = "شجاع"
+description = "پرنده‌ی رعد، از تیره‌ی صاعقه. ابرهای سیاه را دنبال می‌کند. موجودی شجاع است و در میدان نقش «دورزن» دارد."
+body_plan = "bird"
+ears = "none"
+horns = "single"
+tail = "spikes"
+back = "wings"
+color_main = Color(0.817767, 0.587758, 0.194337, 1)
+color_belly = Color(0.930751, 0.818548, 0.619448, 1)
+color_accent = Color(0.55, 0.75, 1, 1)
+model_scale = 1.0
+model_seed = 158397
+hp = 926
+attack = 123
+defense = 86
+speed = 6.0
+energy_regen = 10.5
+move_style = "fly"
+abilities = {
+"basic": {
+"cd": 0.8,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی برقی",
+"power": 32.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "shock"
+},
+"defense": {
+"cd": 10.4,
+"cost": 24.0,
+"count": 1,
+"desc": "کوتاه‌مدت تیرهای دشمن را بازمی‌تاباند.",
+"kind": "mirror",
+"name": "آینه‌ی برقی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "shock"
+},
+"move": {
+"cd": 7.12,
+"cost": 0.0,
+"count": 1,
+"desc": "می‌پرد و محل فرود را می‌لرزاند.",
+"kind": "leap",
+"name": "جهش کوبنده‌ی برقی",
+"power": 97.0,
+"radius": 2.4,
+"range": 6.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "shock"
+},
+"special": {
+"cd": 7.43,
+"cost": 30.0,
+"count": 6,
+"desc": "رشته‌ای از تیرهای تند شلیک می‌کند.",
+"kind": "volley",
+"name": "تندباران برقی",
+"power": 31.0,
+"radius": 0.35,
+"range": 11.0,
+"speed": 18.0,
+"st": 0.9,
+"status": "shock"
+},
+"special_alt": {
+"cd": 5.71,
+"cost": 28.0,
+"count": 1,
+"desc": "تیغی چرخان می‌فرستد که برمی‌گردد.",
+"kind": "boomerang",
+"name": "چرخ‌تیغ برقی",
+"power": 84.0,
+"radius": 0.8,
+"range": 8.0,
+"speed": 14.0,
+"st": 1.2,
+"status": "shock"
+},
+"ultimate": {
+"cd": 1.99,
+"cost": 0.0,
+"count": 8,
+"desc": "بارانی از ضربه‌ها روی ناحیه‌ی دشمن فرو می‌ریزد.",
+"kind": "rain",
+"name": "بارش برقی «پرنده‌ی رعد»",
+"power": 97.0,
+"radius": 1.7,
+"range": 12.0,
+"speed": 15.0,
+"st": 1.0,
+"status": "shock"
+}
+}

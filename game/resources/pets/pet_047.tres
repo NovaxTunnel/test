@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_1gqf3"]
+
+[resource]
+script = ExtResource("1_1gqf3")
+id = 47
+display_name = "عروس دریایی مروارید"
+element = "water"
+role = "support"
+rarity = 0
+personality = "کنجکاو"
+description = "عروس دریایی مروارید، از تیره‌ی آب. نور ملایمش آرامش می‌آورد. موجودی کنجکاو است و در میدان نقش «پشتیبان» دارد."
+body_plan = "jelly"
+ears = "none"
+horns = "none"
+tail = "none"
+back = "none"
+color_main = Color(0.111924, 0.601922, 0.841417, 1)
+color_belly = Color(0.662531, 0.82393, 0.865339, 1)
+color_accent = Color(0.45, 0.92, 0.95, 1)
+model_scale = 1.0
+model_seed = 372210
+hp = 1052
+attack = 94
+defense = 101
+speed = 6.0
+energy_regen = 13.0
+move_style = "float"
+abilities = {
+"basic": {
+"cd": 0.56,
+"cost": 0.0,
+"count": 2,
+"desc": "دو تیرک سریع پشت‌سرهم می‌زند.",
+"kind": "twin",
+"name": "تیرک‌های جفت آبی",
+"power": 31.0,
+"radius": 0.35,
+"range": 9.0,
+"speed": 19.0,
+"st": 0.0,
+"status": "wet"
+},
+"defense": {
+"cd": 13.26,
+"cost": 40.0,
+"count": 1,
+"desc": "بخشی از سلامت را برمی‌گرداند.",
+"kind": "heal",
+"name": "مرهم آبی",
+"power": 177.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "wet"
+},
+"move": {
+"cd": 5.92,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر آبی",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "wet"
+},
+"special": {
+"cd": 6.19,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر آبی",
+"power": 148.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "wet"
+},
+"special_alt": {
+"cd": 8.63,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی آبی",
+"power": 35.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "wet"
+},
+"ultimate": {
+"cd": 2.08,
+"cost": 0.0,
+"count": 4,
+"desc": "لشکری از یاران کوچک فرامی‌خواند و سلامت می‌گیرد.",
+"kind": "legion",
+"name": "لشکر آبی «عروس دریایی مروارید»",
+"power": 27.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 10.0,
+"status": "wet"
+}
+}

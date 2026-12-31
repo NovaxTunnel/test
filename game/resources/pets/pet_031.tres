@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_fqaf2"]
+
+[resource]
+script = ExtResource("1_fqaf2")
+id = 31
+display_name = "مار پیچک"
+element = "nature"
+role = "controller"
+rarity = 1
+personality = "شیطون"
+description = "مار پیچک، از تیره‌ی طبیعت. دور شاخه‌ها خواب می‌بیند. موجودی شیطون است و در میدان نقش «کنترل‌گر» دارد."
+body_plan = "serpent"
+ears = "none"
+horns = "none"
+tail = "fan"
+back = "leaves"
+color_main = Color(0.361338, 0.711103, 0.300129, 1)
+color_belly = Color(0.757308, 0.865419, 0.659649, 1)
+color_accent = Color(0.5155, 0.4875, 0.3924, 1)
+model_scale = 1.0
+model_seed = 245506
+hp = 980
+attack = 99
+defense = 105
+speed = 5.9
+energy_regen = 11.5
+move_style = "slither"
+abilities = {
+"basic": {
+"cd": 0.64,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی سبز",
+"power": 67.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "root"
+},
+"defense": {
+"cd": 9.37,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر سبز",
+"power": 234.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "root"
+},
+"move": {
+"cd": 5.58,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر سبز",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "root"
+},
+"special": {
+"cd": 13.26,
+"cost": 40.0,
+"count": 2,
+"desc": "دو یار کوچک را به کمک می‌خواند.",
+"kind": "summon",
+"name": "احضار یار سبز",
+"power": 24.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 8.0,
+"status": "root"
+},
+"special_alt": {
+"cd": 6.07,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج سبز",
+"power": 139.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "root"
+},
+"ultimate": {
+"cd": 2.09,
+"cost": 0.0,
+"count": 4,
+"desc": "لشکری از یاران کوچک فرامی‌خواند و سلامت می‌گیرد.",
+"kind": "legion",
+"name": "لشکر سبز «مار پیچک»",
+"power": 27.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 10.0,
+"status": "root"
+}
+}

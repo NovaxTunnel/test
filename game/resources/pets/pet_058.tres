@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_ijh80"]
+
+[resource]
+script = ExtResource("1_ijh80")
+id = 58
+display_name = "ابرک بازیگوش"
+element = "wind"
+role = "support"
+rarity = 2
+personality = "آرام"
+description = "ابرک بازیگوش، از تیره‌ی باد. گاهی بی‌هوا باران می‌بارد. موجودی آرام است و در میدان نقش «پشتیبان» دارد."
+body_plan = "blob"
+ears = "round"
+horns = "none"
+tail = "none"
+back = "wings"
+color_main = Color(0.441967, 0.778656, 0.64398, 1)
+color_belly = Color(0.787947, 0.891089, 0.790313, 1)
+color_accent = Color(0.5005, 0.697, 0.6176, 1)
+model_scale = 0.96
+model_seed = 459319
+hp = 1123
+attack = 97
+defense = 111
+speed = 5.7
+energy_regen = 13.0
+move_style = "hop"
+abilities = {
+"basic": {
+"cd": 0.62,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی بادی",
+"power": 72.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "slow"
+},
+"defense": {
+"cd": 13.31,
+"cost": 40.0,
+"count": 1,
+"desc": "بخشی از سلامت را برمی‌گرداند.",
+"kind": "heal",
+"name": "مرهم بادی",
+"power": 196.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "slow"
+},
+"move": {
+"cd": 7.57,
+"cost": 0.0,
+"count": 1,
+"desc": "برای چند ثانیه بسیار تندتر می‌دود.",
+"kind": "sprint",
+"name": "شتاب بادی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "slow"
+},
+"special": {
+"cd": 9.66,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی بادی",
+"power": 37.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "slow"
+},
+"special_alt": {
+"cd": 6.8,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر بادی",
+"power": 147.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "slow"
+},
+"ultimate": {
+"cd": 2.02,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان بادی «ابرک بازیگوش»",
+"power": 62.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "slow"
+}
+}

@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_v1fiu"]
+
+[resource]
+script = ExtResource("1_v1fiu")
+id = 45
+display_name = "دلفین ابری"
+element = "water"
+role = "speedster"
+rarity = 1
+personality = "خجالتی"
+description = "دلفین ابری، از تیره‌ی آب. با حباب‌ها حلقه می‌سازد. موجودی خجالتی است و در میدان نقش «چابک» دارد."
+body_plan = "fish"
+ears = "none"
+horns = "none"
+tail = "fan"
+back = "none"
+color_main = Color(0.169084, 0.755686, 0.829898, 1)
+color_belly = Color(0.684252, 0.882361, 0.860961, 1)
+color_accent = Color(0.45, 0.92, 0.95, 1)
+model_scale = 1.0
+model_seed = 356372
+hp = 918
+attack = 102
+defense = 90
+speed = 7.1
+energy_regen = 11.0
+move_style = "float"
+abilities = {
+"basic": {
+"cd": 0.53,
+"cost": 0.0,
+"count": 1,
+"desc": "ضربه‌ای نزدیک و پرقدرت می‌زند.",
+"kind": "claw",
+"name": "پنجه‌ی آبی",
+"power": 78.0,
+"radius": 2.6,
+"range": 2.6,
+"speed": 15.0,
+"st": 0.0,
+"status": "wet"
+},
+"defense": {
+"cd": 10.27,
+"cost": 24.0,
+"count": 1,
+"desc": "کوتاه‌مدت تیرهای دشمن را بازمی‌تاباند.",
+"kind": "mirror",
+"name": "آینه‌ی آبی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "wet"
+},
+"move": {
+"cd": 4.69,
+"cost": 0.0,
+"count": 1,
+"desc": "با سرعت به جلو یورش می‌برد و آسیب می‌زند.",
+"kind": "dash",
+"name": "یورش آبی",
+"power": 64.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "wet"
+},
+"special": {
+"cd": 6.96,
+"cost": 30.0,
+"count": 6,
+"desc": "رشته‌ای از تیرهای تند شلیک می‌کند.",
+"kind": "volley",
+"name": "تندباران آبی",
+"power": 36.0,
+"radius": 0.35,
+"range": 11.0,
+"speed": 18.0,
+"st": 0.9,
+"status": "wet"
+},
+"special_alt": {
+"cd": 5.17,
+"cost": 28.0,
+"count": 1,
+"desc": "تیغی چرخان می‌فرستد که برمی‌گردد.",
+"kind": "boomerang",
+"name": "چرخ‌تیغ آبی",
+"power": 82.0,
+"radius": 0.8,
+"range": 8.0,
+"speed": 14.0,
+"st": 1.2,
+"status": "wet"
+},
+"ultimate": {
+"cd": 2.15,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان آبی «دلفین ابری»",
+"power": 57.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "wet"
+}
+}

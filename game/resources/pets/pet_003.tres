@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_qxtju"]
+
+[resource]
+script = ExtResource("1_qxtju")
+id = 3
+display_name = "لاک‌پشت کوره"
+element = "fire"
+role = "tank"
+rarity = 0
+personality = "کنجکاو"
+description = "لاک‌پشت کوره، از تیره‌ی آتش. روی لاکش دانه بو می‌دهد. موجودی کنجکاو است و در میدان نقش «مدافع» دارد."
+body_plan = "turtle"
+ears = "none"
+horns = "single"
+tail = "club"
+back = "shell"
+color_main = Color(0.902783, 0.494837, 0.169917, 1)
+color_belly = Color(0.963057, 0.783238, 0.610169, 1)
+color_accent = Color(1, 0.82, 0.3, 1)
+model_scale = 1.05
+model_seed = 23774
+hp = 1377
+attack = 88
+defense = 115
+speed = 5.1
+energy_regen = 9.0
+move_style = "heavy"
+abilities = {
+"basic": {
+"cd": 0.58,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی آتشین",
+"power": 70.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "burn"
+},
+"defense": {
+"cd": 9.13,
+"cost": 26.0,
+"count": 1,
+"desc": "دشمنان نزدیک را پس می‌زند و سپر کوچکی می‌دهد.",
+"kind": "counter",
+"name": "پس‌زننده‌ی آتشین",
+"power": 79.0,
+"radius": 3.2,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.0,
+"status": "burn"
+},
+"move": {
+"cd": 6.86,
+"cost": 0.0,
+"count": 1,
+"desc": "می‌پرد و محل فرود را می‌لرزاند.",
+"kind": "leap",
+"name": "جهش کوبنده‌ی آتشین",
+"power": 97.0,
+"radius": 2.4,
+"range": 6.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "burn"
+},
+"special": {
+"cd": 9.5,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی آتشین",
+"power": 39.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "burn"
+},
+"special_alt": {
+"cd": 8.15,
+"cost": 36.0,
+"count": 1,
+"desc": "شهابی سنگین روی هدف می‌اندازد.",
+"kind": "meteor",
+"name": "شهاب آتشین",
+"power": 204.0,
+"radius": 2.4,
+"range": 10.0,
+"speed": 15.0,
+"st": 1.6,
+"status": "burn"
+},
+"ultimate": {
+"cd": 2.11,
+"cost": 0.0,
+"count": 8,
+"desc": "بارانی از ضربه‌ها روی ناحیه‌ی دشمن فرو می‌ریزد.",
+"kind": "rain",
+"name": "بارش آتشین «لاک‌پشت کوره»",
+"power": 102.0,
+"radius": 1.7,
+"range": 12.0,
+"speed": 15.0,
+"st": 1.0,
+"status": "burn"
+}
+}

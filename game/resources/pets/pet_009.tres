@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_hfqou"]
+
+[resource]
+script = ExtResource("1_hfqou")
+id = 9
+display_name = "پنگوئن برفی"
+element = "ice"
+role = "controller"
+rarity = 2
+personality = "بازیگوش"
+description = "پنگوئن برفی، از تیره‌ی یخ. با وقار روی شکم سُر می‌خورد. موجودی بازیگوش است و در میدان نقش «کنترل‌گر» دارد."
+body_plan = "biped"
+ears = "none"
+horns = "none"
+tail = "fan"
+back = "fins"
+color_main = Color(0.48205, 0.922456, 0.879003, 1)
+color_belly = Color(0.803179, 0.945733, 0.879621, 1)
+color_accent = Color(0.93, 0.98, 1, 1)
+model_scale = 1.0
+model_seed = 71288
+hp = 1060
+attack = 107
+defense = 106
+speed = 5.9
+energy_regen = 11.5
+move_style = "walk"
+abilities = {
+"basic": {
+"cd": 0.72,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی یخی",
+"power": 33.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "freeze"
+},
+"defense": {
+"cd": 9.81,
+"cost": 24.0,
+"count": 1,
+"desc": "کوتاه‌مدت تیرهای دشمن را بازمی‌تاباند.",
+"kind": "mirror",
+"name": "آینه‌ی یخی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "freeze"
+},
+"move": {
+"cd": 8.8,
+"cost": 0.0,
+"count": 1,
+"desc": "لحظه‌ای آسیب‌ناپذیر و سبک‌پا می‌شود.",
+"kind": "phase",
+"name": "گریز شبح‌وار یخی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "freeze"
+},
+"special": {
+"cd": 5.55,
+"cost": 30.0,
+"count": 1,
+"desc": "موجی مخروطی روبه‌رو را می‌کوبد و عقب می‌راند.",
+"kind": "wave",
+"name": "موج یخی",
+"power": 137.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 1.6,
+"status": "freeze"
+},
+"special_alt": {
+"cd": 9.54,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی یخی",
+"power": 33.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "freeze"
+},
+"ultimate": {
+"cd": 2.14,
+"cost": 0.0,
+"count": 4,
+"desc": "لشکری از یاران کوچک فرامی‌خواند و سلامت می‌گیرد.",
+"kind": "legion",
+"name": "لشکر یخی «پنگوئن برفی»",
+"power": 29.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 10.0,
+"status": "freeze"
+}
+}

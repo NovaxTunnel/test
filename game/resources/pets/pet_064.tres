@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_uycbd"]
+
+[resource]
+script = ExtResource("1_uycbd")
+id = 64
+display_name = "کلاغ مه‌آلود"
+element = "shadow"
+role = "controller"
+rarity = 1
+personality = "شجاع"
+description = "کلاغ مه‌آلود، از تیره‌ی سایه. رازهای شب را جمع می‌کند. موجودی شجاع است و در میدان نقش «کنترل‌گر» دارد."
+body_plan = "bird"
+ears = "none"
+horns = "crest"
+tail = "spikes"
+back = "wings"
+color_main = Color(0.273037, 0.224884, 0.477944, 1)
+color_belly = Color(0.723754, 0.680656, 0.727219, 1)
+color_accent = Color(0.4854, 0.166, 0.4415, 1)
+model_scale = 1.0
+model_seed = 506833
+hp = 1006
+attack = 98
+defense = 97
+speed = 5.8
+energy_regen = 11.5
+move_style = "fly"
+abilities = {
+"basic": {
+"cd": 0.62,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی تاریک",
+"power": 68.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "weaken"
+},
+"defense": {
+"cd": 10.46,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر تاریک",
+"power": 225.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "weaken"
+},
+"move": {
+"cd": 6.18,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر تاریک",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "weaken"
+},
+"special": {
+"cd": 6.77,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر تاریک",
+"power": 147.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "weaken"
+},
+"special_alt": {
+"cd": 13.02,
+"cost": 40.0,
+"count": 2,
+"desc": "دو یار کوچک را به کمک می‌خواند.",
+"kind": "summon",
+"name": "احضار یار تاریک",
+"power": 25.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 8.0,
+"status": "weaken"
+},
+"ultimate": {
+"cd": 2.11,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان تاریک «کلاغ مه‌آلود»",
+"power": 65.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "weaken"
+}
+}

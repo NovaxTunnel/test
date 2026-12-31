@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_5n4wp"]
+
+[resource]
+script = ExtResource("1_5n4wp")
+id = 68
+display_name = "دیو خواب‌گرد"
+element = "shadow"
+role = "artillery"
+rarity = 1
+personality = "خواب‌آلود"
+description = "دیو خواب‌گرد، از تیره‌ی سایه. کابوس‌ها را قورت می‌دهد. موجودی خواب‌آلود است و در میدان نقش «دورزن» دارد."
+body_plan = "biped"
+ears = "long"
+horns = "ram"
+tail = "spikes"
+back = "wings"
+color_main = Color(0.42793, 0.216053, 0.556535, 1)
+color_belly = Color(0.782613, 0.6773, 0.757083, 1)
+color_accent = Color(0.9, 0.25, 0.65, 1)
+model_scale = 1.0
+model_seed = 538509
+hp = 888
+attack = 121
+defense = 88
+speed = 6.0
+energy_regen = 10.5
+move_style = "walk"
+abilities = {
+"basic": {
+"cd": 0.71,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی تاریک",
+"power": 31.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "weaken"
+},
+"defense": {
+"cd": 10.39,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر تاریک",
+"power": 200.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "weaken"
+},
+"move": {
+"cd": 8.43,
+"cost": 0.0,
+"count": 1,
+"desc": "برای چند ثانیه بسیار تندتر می‌دود.",
+"kind": "sprint",
+"name": "شتاب تاریک",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "weaken"
+},
+"special": {
+"cd": 8.47,
+"cost": 36.0,
+"count": 1,
+"desc": "شهابی سنگین روی هدف می‌اندازد.",
+"kind": "meteor",
+"name": "شهاب تاریک",
+"power": 229.0,
+"radius": 2.4,
+"range": 10.0,
+"speed": 15.0,
+"st": 1.6,
+"status": "weaken"
+},
+"special_alt": {
+"cd": 6.67,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر تاریک",
+"power": 124.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "weaken"
+},
+"ultimate": {
+"cd": 1.95,
+"cost": 0.0,
+"count": 1,
+"desc": "پرتویی ویرانگر در یک خط شلیک می‌کند.",
+"kind": "beam",
+"name": "پرتو تاریک «دیو خواب‌گرد»",
+"power": 381.0,
+"radius": 1.3,
+"range": 16.0,
+"speed": 15.0,
+"st": 2.0,
+"status": "weaken"
+}
+}

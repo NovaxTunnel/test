@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_ccm53"]
+
+[resource]
+script = ExtResource("1_ccm53")
+id = 103
+display_name = "سیمرغک"
+element = "mystic"
+role = "support"
+rarity = 3
+personality = "زیرک"
+description = "سیمرغک، از تیره‌ی راز. مهربان‌ترین دانای کوه قاف. موجودی زیرک است و در میدان نقش «پشتیبان» دارد."
+body_plan = "bird"
+ears = "pointed"
+horns = "crest"
+tail = "bushy"
+back = "wings"
+color_main = Color(0.0919989, 0.58178, 0.565454, 1)
+color_belly = Color(0.65496, 0.816276, 0.760472, 1)
+color_accent = Color(0.425, 0.451, 0.5844, 1)
+model_scale = 1.0
+model_seed = 815674
+hp = 1154
+attack = 103
+defense = 116
+speed = 6.1
+energy_regen = 13.0
+move_style = "fly"
+abilities = {
+"basic": {
+"cd": 0.58,
+"cost": 0.0,
+"count": 2,
+"desc": "دو تیرک سریع پشت‌سرهم می‌زند.",
+"kind": "twin",
+"name": "تیرک‌های جفت رازآلود",
+"power": 32.0,
+"radius": 0.35,
+"range": 9.0,
+"speed": 19.0,
+"st": 0.0,
+"status": "weaken"
+},
+"defense": {
+"cd": 10.66,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر رازآلود",
+"power": 220.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "weaken"
+},
+"move": {
+"cd": 5.84,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر رازآلود",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "weaken"
+},
+"special": {
+"cd": 7.5,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام رازآلود",
+"power": 117.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "weaken"
+},
+"special_alt": {
+"cd": 6.8,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر رازآلود",
+"power": 140.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "weaken"
+},
+"ultimate": {
+"cd": 2.03,
+"cost": 0.0,
+"count": 4,
+"desc": "لشکری از یاران کوچک فرامی‌خواند و سلامت می‌گیرد.",
+"kind": "legion",
+"name": "لشکر رازآلود «سیمرغک»",
+"power": 26.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 10.0,
+"status": "weaken"
+}
+}

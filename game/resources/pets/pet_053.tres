@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_sn7yf"]
+
+[resource]
+script = ExtResource("1_sn7yf")
+id = 53
+display_name = "اختاپوس حبابی"
+element = "water"
+role = "controller"
+rarity = 0
+personality = "پرانرژی"
+description = "اختاپوس حبابی، از تیره‌ی آب. هشت بازو و هشت نقشه دارد. موجودی پرانرژی است و در میدان نقش «کنترل‌گر» دارد."
+body_plan = "jelly"
+ears = "fin"
+horns = "crest"
+tail = "none"
+back = "fins"
+color_main = Color(0.136056, 0.151202, 0.775245, 1)
+color_belly = Color(0.671701, 0.652657, 0.840193, 1)
+color_accent = Color(0.45, 0.92, 0.95, 1)
+model_scale = 1.0
+model_seed = 419724
+hp = 951
+attack = 98
+defense = 98
+speed = 5.7
+energy_regen = 11.5
+move_style = "float"
+abilities = {
+"basic": {
+"cd": 0.95,
+"cost": 0.0,
+"count": 1,
+"desc": "نیزه‌ای دوربرد و نفوذکننده پرتاب می‌کند.",
+"kind": "lance",
+"name": "نیزه‌ی آبی",
+"power": 75.0,
+"radius": 0.4,
+"range": 13.0,
+"speed": 22.0,
+"st": 0.0,
+"status": "wet"
+},
+"defense": {
+"cd": 11.31,
+"cost": 24.0,
+"count": 1,
+"desc": "دیواری جلوی خود می‌کارد که تیرها را متوقف می‌کند.",
+"kind": "barrier",
+"name": "دیوار آبی",
+"power": 0.0,
+"radius": 1.3,
+"range": 9.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "wet"
+},
+"move": {
+"cd": 8.51,
+"cost": 0.0,
+"count": 1,
+"desc": "لحظه‌ای آسیب‌ناپذیر و سبک‌پا می‌شود.",
+"kind": "phase",
+"name": "گریز شبح‌وار آبی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "wet"
+},
+"special": {
+"cd": 9.27,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی آبی",
+"power": 36.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "wet"
+},
+"special_alt": {
+"cd": 6.11,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر آبی",
+"power": 124.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "wet"
+},
+"ultimate": {
+"cd": 1.89,
+"cost": 0.0,
+"count": 4,
+"desc": "لشکری از یاران کوچک فرامی‌خواند و سلامت می‌گیرد.",
+"kind": "legion",
+"name": "لشکر آبی «اختاپوس حبابی»",
+"power": 27.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 10.0,
+"status": "wet"
+}
+}

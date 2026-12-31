@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_gna7o"]
+
+[resource]
+script = ExtResource("1_gna7o")
+id = 80
+display_name = "گوی تابان"
+element = "light"
+role = "support"
+rarity = 1
+personality = "شجاع"
+description = "گوی تابان، از تیره‌ی نور. از دور شبیه خورشیدی کوچک است. موجودی شجاع است و در میدان نقش «پشتیبان» دارد."
+body_plan = "blob"
+ears = "none"
+horns = "crest"
+tail = "none"
+back = "none"
+color_main = Color(0.880326, 0.958138, 0.614015, 1)
+color_belly = Color(0.954524, 0.959293, 0.778926, 1)
+color_accent = Color(1, 0.72, 0.3, 1)
+model_scale = 0.96
+model_seed = 633537
+hp = 1096
+attack = 99
+defense = 108
+speed = 6.3
+energy_regen = 13.0
+move_style = "hop"
+abilities = {
+"basic": {
+"cd": 0.62,
+"cost": 0.0,
+"count": 2,
+"desc": "دو تیرک سریع پشت‌سرهم می‌زند.",
+"kind": "twin",
+"name": "تیرک‌های جفت نورانی",
+"power": 34.0,
+"radius": 0.35,
+"range": 9.0,
+"speed": 19.0,
+"st": 0.0,
+"status": "blind"
+},
+"defense": {
+"cd": 10.4,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر نورانی",
+"power": 216.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "blind"
+},
+"move": {
+"cd": 8.28,
+"cost": 0.0,
+"count": 1,
+"desc": "لحظه‌ای آسیب‌ناپذیر و سبک‌پا می‌شود.",
+"kind": "phase",
+"name": "گریز شبح‌وار نورانی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "blind"
+},
+"special": {
+"cd": 7.26,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام نورانی",
+"power": 136.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "blind"
+},
+"special_alt": {
+"cd": 6.25,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر نورانی",
+"power": 134.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "blind"
+},
+"ultimate": {
+"cd": 1.95,
+"cost": 0.0,
+"count": 4,
+"desc": "لشکری از یاران کوچک فرامی‌خواند و سلامت می‌گیرد.",
+"kind": "legion",
+"name": "لشکر نورانی «گوی تابان»",
+"power": 28.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 10.0,
+"status": "blind"
+}
+}

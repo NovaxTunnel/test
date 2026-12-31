@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_era21"]
+
+[resource]
+script = ExtResource("1_era21")
+id = 50
+display_name = "لاک‌پشت اقیانوس"
+element = "water"
+role = "tank"
+rarity = 1
+personality = "مهربان"
+description = "لاک‌پشت اقیانوس، از تیره‌ی آب. نقشه‌ی همه‌ی جزیره‌ها را بلد است. موجودی مهربان است و در میدان نقش «مدافع» دارد."
+body_plan = "turtle"
+ears = "fin"
+horns = "none"
+tail = "fan"
+back = "shell"
+color_main = Color(0.223648, 0.490798, 0.99199, 1)
+color_belly = Color(0.704986, 0.781703, 0.922556, 1)
+color_accent = Color(0.45, 0.92, 0.95, 1)
+model_scale = 1.05
+model_seed = 395967
+hp = 1386
+attack = 94
+defense = 117
+speed = 5.5
+energy_regen = 9.0
+move_style = "heavy"
+abilities = {
+"basic": {
+"cd": 0.75,
+"cost": 0.0,
+"count": 3,
+"desc": "سه گلوله‌ی بادبزنی می‌فرستد.",
+"kind": "spread",
+"name": "رگبار سه‌تایی آبی",
+"power": 30.0,
+"radius": 0.4,
+"range": 8.0,
+"speed": 13.0,
+"st": 0.0,
+"status": "wet"
+},
+"defense": {
+"cd": 11.47,
+"cost": 24.0,
+"count": 1,
+"desc": "دیواری جلوی خود می‌کارد که تیرها را متوقف می‌کند.",
+"kind": "barrier",
+"name": "دیوار آبی",
+"power": 0.0,
+"radius": 1.3,
+"range": 9.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "wet"
+},
+"move": {
+"cd": 7.16,
+"cost": 0.0,
+"count": 1,
+"desc": "می‌پرد و محل فرود را می‌لرزاند.",
+"kind": "leap",
+"name": "جهش کوبنده‌ی آبی",
+"power": 91.0,
+"radius": 2.4,
+"range": 6.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "wet"
+},
+"special": {
+"cd": 7.28,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام آبی",
+"power": 127.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "wet"
+},
+"special_alt": {
+"cd": 9.46,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی آبی",
+"power": 38.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "wet"
+},
+"ultimate": {
+"cd": 2.08,
+"cost": 0.0,
+"count": 1,
+"desc": "قلمرویی می‌گشاید که دشمن را می‌سوزاند و خودی را ترمیم می‌کند.",
+"kind": "domain",
+"name": "قلمرو آبی «لاک‌پشت اقیانوس»",
+"power": 50.0,
+"radius": 5.0,
+"range": 9.0,
+"speed": 15.0,
+"st": 5.0,
+"status": "wet"
+}
+}

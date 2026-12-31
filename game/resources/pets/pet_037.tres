@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_ipkdc"]
+
+[resource]
+script = ExtResource("1_ipkdc")
+id = 37
+display_name = "کرگدن سنگی"
+element = "earth"
+role = "tank"
+rarity = 0
+personality = "پرانرژی"
+description = "کرگدن سنگی، از تیره‌ی خاک. با هیچ‌کس رودربایستی ندارد. موجودی پرانرژی است و در میدان نقش «مدافع» دارد."
+body_plan = "quad"
+ears = "round"
+horns = "single"
+tail = "thin"
+back = "spikes"
+color_main = Color(0.698751, 0.340944, 0.264519, 1)
+color_belly = Color(0.885525, 0.724759, 0.646117, 1)
+color_accent = Color(0.5844, 0.4544, 0.2724, 1)
+model_scale = 1.0
+model_seed = 293020
+hp = 1314
+attack = 96
+defense = 117
+speed = 5.2
+energy_regen = 9.0
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.53,
+"cost": 0.0,
+"count": 1,
+"desc": "ضربه‌ای نزدیک و پرقدرت می‌زند.",
+"kind": "claw",
+"name": "پنجه‌ی سنگی",
+"power": 85.0,
+"radius": 2.6,
+"range": 2.6,
+"speed": 15.0,
+"st": 0.0,
+"status": "break"
+},
+"defense": {
+"cd": 9.48,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر سنگی",
+"power": 199.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "break"
+},
+"move": {
+"cd": 7.41,
+"cost": 0.0,
+"count": 1,
+"desc": "برای چند ثانیه بسیار تندتر می‌دود.",
+"kind": "sprint",
+"name": "شتاب سنگی",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.0,
+"status": "break"
+},
+"special": {
+"cd": 6.75,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام سنگی",
+"power": 129.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "break"
+},
+"special_alt": {
+"cd": 9.1,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی سنگی",
+"power": 37.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "break"
+},
+"ultimate": {
+"cd": 2.04,
+"cost": 0.0,
+"count": 1,
+"desc": "انفجاری بزرگ پیرامون خود به راه می‌اندازد.",
+"kind": "nova",
+"name": "انفجار سنگی «کرگدن سنگی»",
+"power": 310.0,
+"radius": 5.5,
+"range": 9.0,
+"speed": 15.0,
+"st": 2.2,
+"status": "break"
+}
+}

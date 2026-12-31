@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_2bakm"]
+
+[resource]
+script = ExtResource("1_2bakm")
+id = 22
+display_name = "مارماهی صاعقه"
+element = "lightning"
+role = "controller"
+rarity = 3
+personality = "وفادار"
+description = "مارماهی صاعقه، از تیره‌ی صاعقه. قلقلک دادنش خطرناک است. موجودی وفادار است و در میدان نقش «کنترل‌گر» دارد."
+body_plan = "serpent"
+ears = "fin"
+horns = "none"
+tail = "fan"
+back = "fins"
+color_main = Color(0.856353, 0.751529, 0.170967, 1)
+color_belly = Color(0.945414, 0.880781, 0.610568, 1)
+color_accent = Color(0.55, 0.5871, 0.4495, 1)
+model_scale = 1.0
+model_seed = 174235
+hp = 1029
+attack = 108
+defense = 104
+speed = 6.0
+energy_regen = 11.5
+move_style = "slither"
+abilities = {
+"basic": {
+"cd": 0.57,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی برقی",
+"power": 67.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "shock"
+},
+"defense": {
+"cd": 10.07,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر برقی",
+"power": 236.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "shock"
+},
+"move": {
+"cd": 5.74,
+"cost": 0.0,
+"count": 1,
+"desc": "در یک چشم‌به‌هم‌زدن جابه‌جا می‌شود.",
+"kind": "blink",
+"name": "گذر برقی",
+"power": 0.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "shock"
+},
+"special": {
+"cd": 8.83,
+"cost": 36.0,
+"count": 1,
+"desc": "حلقه‌ای می‌سازد که پیوسته آسیب می‌زند.",
+"kind": "field",
+"name": "حلقه‌ی برقی",
+"power": 39.0,
+"radius": 3.0,
+"range": 7.0,
+"speed": 15.0,
+"st": 0.8,
+"status": "shock"
+},
+"special_alt": {
+"cd": 7.17,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام برقی",
+"power": 130.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "shock"
+},
+"ultimate": {
+"cd": 1.97,
+"cost": 0.0,
+"count": 1,
+"desc": "توفانی بر سر دشمن می‌سازد که او را دنبال می‌کند.",
+"kind": "storm",
+"name": "توفان برقی «مارماهی صاعقه»",
+"power": 57.0,
+"radius": 3.2,
+"range": 12.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "shock"
+}
+}

@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_kmagn"]
+
+[resource]
+script = ExtResource("1_kmagn")
+id = 87
+display_name = "عنکبوت کوارتز"
+element = "crystal"
+role = "controller"
+rarity = 1
+personality = "کنجکاو"
+description = "عنکبوت کوارتز، از تیره‌ی بلور. تارهایش مثل شیشه می‌درخشند. موجودی کنجکاو است و در میدان نقش «کنترل‌گر» دارد."
+body_plan = "spider"
+ears = "none"
+horns = "single"
+tail = "none"
+back = "crystals"
+color_main = Color(0.902097, 0.495418, 0.848866, 1)
+color_belly = Color(0.962797, 0.783459, 0.868169, 1)
+color_accent = Color(0.55, 0.95, 1, 1)
+model_scale = 1.0
+model_seed = 688970
+hp = 1051
+attack = 106
+defense = 101
+speed = 5.9
+energy_regen = 11.5
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.62,
+"cost": 0.0,
+"count": 1,
+"desc": "یک گوی پرتاب می‌کند.",
+"kind": "bolt",
+"name": "گوی بلورین",
+"power": 72.0,
+"radius": 0.5,
+"range": 10.0,
+"speed": 15.0,
+"st": 0.0,
+"status": "break"
+},
+"defense": {
+"cd": 11.87,
+"cost": 24.0,
+"count": 1,
+"desc": "دیواری جلوی خود می‌کارد که تیرها را متوقف می‌کند.",
+"kind": "barrier",
+"name": "دیوار بلورین",
+"power": 0.0,
+"radius": 1.3,
+"range": 9.0,
+"speed": 15.0,
+"st": 4.5,
+"status": "break"
+},
+"move": {
+"cd": 8.37,
+"cost": 0.0,
+"count": 1,
+"desc": "لحظه‌ای آسیب‌ناپذیر و سبک‌پا می‌شود.",
+"kind": "phase",
+"name": "گریز شبح‌وار بلورین",
+"power": 0.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "break"
+},
+"special": {
+"cd": 6.42,
+"cost": 32.0,
+"count": 3,
+"desc": "ضربه‌ای که میان دشمنان می‌پرد.",
+"kind": "chain",
+"name": "زنجیر بلورین",
+"power": 144.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 1.4,
+"status": "break"
+},
+"special_alt": {
+"cd": 6.47,
+"cost": 28.0,
+"count": 1,
+"desc": "دامی پنهان روی زمین می‌کارد.",
+"kind": "trap",
+"name": "دام بلورین",
+"power": 124.0,
+"radius": 1.7,
+"range": 5.0,
+"speed": 15.0,
+"st": 1.8,
+"status": "break"
+},
+"ultimate": {
+"cd": 2.0,
+"cost": 0.0,
+"count": 1,
+"desc": "قلمرویی می‌گشاید که دشمن را می‌سوزاند و خودی را ترمیم می‌کند.",
+"kind": "domain",
+"name": "قلمرو بلورین «عنکبوت کوارتز»",
+"power": 56.0,
+"radius": 5.0,
+"range": 9.0,
+"speed": 15.0,
+"st": 5.0,
+"status": "break"
+}
+}

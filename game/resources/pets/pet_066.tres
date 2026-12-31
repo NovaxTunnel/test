@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="PetDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/pets/pet_def.gd" id="1_r4mla"]
+
+[resource]
+script = ExtResource("1_r4mla")
+id = 66
+display_name = "عقرب تاریکی"
+element = "shadow"
+role = "striker"
+rarity = 3
+personality = "وفادار"
+description = "عقرب تاریکی، از تیره‌ی سایه. نیشش بیشتر از زبانش کند نیست. موجودی وفادار است و در میدان نقش «مهاجم» دارد."
+body_plan = "spider"
+ears = "none"
+horns = "pair"
+tail = "spikes"
+back = "spikes"
+color_main = Color(0.596866, 0.219201, 0.608821, 1)
+color_belly = Color(0.846809, 0.678496, 0.776952, 1)
+color_accent = Color(0.9, 0.25, 0.65, 1)
+model_scale = 1.0
+model_seed = 522671
+hp = 1038
+attack = 114
+defense = 97
+speed = 6.5
+energy_regen = 10.0
+move_style = "run"
+abilities = {
+"basic": {
+"cd": 0.55,
+"cost": 0.0,
+"count": 1,
+"desc": "ضربه‌ای نزدیک و پرقدرت می‌زند.",
+"kind": "claw",
+"name": "پنجه‌ی تاریک",
+"power": 81.0,
+"radius": 2.6,
+"range": 2.6,
+"speed": 15.0,
+"st": 0.0,
+"status": "weaken"
+},
+"defense": {
+"cd": 9.99,
+"cost": 25.0,
+"count": 1,
+"desc": "سپری می‌سازد که آسیب را می‌گیرد.",
+"kind": "shield",
+"name": "سپر تاریک",
+"power": 223.0,
+"radius": 0.45,
+"range": 9.0,
+"speed": 15.0,
+"st": 3.5,
+"status": "weaken"
+},
+"move": {
+"cd": 4.82,
+"cost": 0.0,
+"count": 1,
+"desc": "با سرعت به جلو یورش می‌برد و آسیب می‌زند.",
+"kind": "dash",
+"name": "یورش تاریک",
+"power": 75.0,
+"radius": 0.45,
+"range": 5.5,
+"speed": 15.0,
+"st": 0.0,
+"status": "weaken"
+},
+"special": {
+"cd": 7.37,
+"cost": 36.0,
+"count": 1,
+"desc": "شهابی سنگین روی هدف می‌اندازد.",
+"kind": "meteor",
+"name": "شهاب تاریک",
+"power": 218.0,
+"radius": 2.4,
+"range": 10.0,
+"speed": 15.0,
+"st": 1.6,
+"status": "weaken"
+},
+"special_alt": {
+"cd": 7.35,
+"cost": 30.0,
+"count": 6,
+"desc": "رشته‌ای از تیرهای تند شلیک می‌کند.",
+"kind": "volley",
+"name": "تندباران تاریک",
+"power": 33.0,
+"radius": 0.35,
+"range": 11.0,
+"speed": 18.0,
+"st": 0.9,
+"status": "weaken"
+},
+"ultimate": {
+"cd": 2.14,
+"cost": 0.0,
+"count": 1,
+"desc": "انفجاری بزرگ پیرامون خود به راه می‌اندازد.",
+"kind": "nova",
+"name": "انفجار تاریک «عقرب تاریکی»",
+"power": 325.0,
+"radius": 5.5,
+"range": 9.0,
+"speed": 15.0,
+"st": 2.2,
+"status": "weaken"
+}
+}

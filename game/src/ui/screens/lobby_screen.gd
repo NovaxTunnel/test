@@ -1,5 +1,5 @@
 extends Control
-## Host-configurable local lobby for up to eight players, AI, teams and map.
+## Human-only local lobby for up to eight players, team colors and map.
 
 const SKINS := ["آبی", "قرمز", "بنفش", "زرد", "سبز", "نارنجی", "صورتی", "فیروزه‌ای"]
 const HATS := ["none", "crown", "cap", "flower", "halo", "scarf", "glasses"]
@@ -12,9 +12,7 @@ var start_button: Button
 var ready_button: Button
 var arena_button: Button
 var picker: Control
-var selected_ai := 0
 var team_mode_button: Button
-var team_color_buttons: Array[Button] = []
 
 func _ready() -> void:
 	var idx := Net.my_index()
@@ -86,49 +84,6 @@ func _ready() -> void:
 	Net.status_changed.connect(func(t): status.text = t)
 	Net.set_profile(mine)
 	_refresh()
-
-func _set_ai(value: int) -> void:
-	Net.set_lobby_option("ai_count", value)
-	var pets: Array = Net.lobby.get("ai_pets", [])
-	while pets.size() < value:
-		pets.append(Save.data.selected)
-	while pets.size() > value:
-		pets.pop_back()
-	Net.set_lobby_option("ai_pets", pets)
-
-func _open_ai_picker() -> void:
-	if Net.role != "host":
-		return
-	var count := maxi(1, int(Net.lobby.ai_count))
-	_set_ai(count)
-	selected_ai = clampi(selected_ai, 0, count - 1)
-	picker = Control.new()
-	var v := UI.page(picker, "پت هوش مصنوعی شماره %s" % Fa.num(selected_ai + 1), func(): picker.queue_free())
-	var pets: Array = Net.lobby.get("ai_pets", [])
-	var current: int = int(pets[selected_ai]) if selected_ai < pets.size() else int(Save.data.selected)
-	var browser := PetBrowser.new().setup(current, {"columns": 8, "show_lock": false})
-	browser.picked.connect(func(id):
-		var selected: Array = Net.lobby.get("ai_pets", []).duplicate()
-		while selected.size() < count:
-			selected.append(Save.data.selected)
-		selected[selected_ai] = id
-		Net.set_lobby_option("ai_pets", selected)
-		picker.queue_free())
-	v.add_child(browser)
-	add_child(picker)
-
-func _toggle_team_mode() -> void:
-	if Net.role == "host":
-		Net.set_lobby_option("team_mode", not bool(Net.lobby.team_mode))
-
-func _cycle_color(team: int) -> void:
-	if Net.role != "host":
-		return
-	var colors: Array = Net.lobby.team_colors.duplicate()
-	colors[team] = (int(colors[team]) + 1) % SKINS.size()
-	if colors[0] == colors[1]:
-		colors[team] = (colors[team] + 1) % SKINS.size()
-	Net.set_lobby_option("team_colors", colors)
 
 func _toggle_team(slot: int) -> void:
 	if not bool(Net.lobby.team_mode) or slot < 0 or slot >= Net.lobby.players.size() or Net.lobby.players[slot] == null:

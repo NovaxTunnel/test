@@ -211,7 +211,7 @@ func _rules(dt: float) -> void:
 					winner_team = 0
 				score[winner_team] += 1
 				emit("round", {"winner": winner_team})
-				if score[winner_team] >= rounds_to_win or living_teams <= 1:
+				if score[winner_team] >= rounds_to_win:
 					_finish(winner_team)
 				else:
 					state = "round_end"

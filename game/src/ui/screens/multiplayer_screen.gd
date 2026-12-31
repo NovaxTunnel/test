@@ -103,7 +103,19 @@ func _on_status(text: String) -> void:
 	status.text = text
 
 func _on_lobby() -> void:
+	# Defer scene replacement until the incoming RPC/signal has fully returned.
+	# This avoids freeing this screen from inside its own signal callback.
 	if Net.role == "client" and not Net.lobby.players.is_empty() and Net.lobby.players[0] != null:
+		call_deferred("_enter_joined_lobby")
+
+func _enter_joined_lobby() -> void:
+	if not is_inside_tree() or Net.role != "client":
+		return
+	if Net.local_slot < 1 or Net.local_slot >= Net.lobby.players.size():
+		return
+	if Net.lobby.players[Net.local_slot] == null:
+		return
+	if Game.screen_name == "multiplayer":
 		Game.goto("lobby")
 
 func on_back() -> void:

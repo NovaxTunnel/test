@@ -104,22 +104,14 @@ func _setup_network() -> void:
 		elif remote_id < 0:
 			# First non-local human is the remote fighter reference.
 			remote_id = f.id
-	var ai_count := clampi(int(cfg.get("ai_count", 0)), 0, 6)
-	var ai_pets: Array = cfg.get("ai_pets", [])
-	for i in ai_count:
-		var pet_id := int(ai_pets[i]) if i < ai_pets.size() else Net.FAIR_LEVEL % PetDB.count()
-		pet_id = clampi(pet_id, 0, PetDB.count() - 1)
-		var team := (i + count) % 2
-		var angle := TAU * float(count + i) / float(count + ai_count)
-		var f := sim.add_fighter(PetDB.get_pet(pet_id), team, Vector2(cos(angle), sin(angle)) * 7.2, Net.FAIR_LEVEL, Net.FAIR_STAGE, false)
-		ais[f.id] = AIController.new(int(cfg.get("difficulty", 1)))
+
 
 func _physics_process(delta: float) -> void:
 	if paused or _finished:
 		return
 	var me := sim.get_fighter(local_id)
 	var mv := hud.move_vector()
-	if me and me.team == 1:
+	if me and me.team != 0:
 		mv = -mv
 	var pressed := hud.take_presses()
 	var held := hud.held_bits()

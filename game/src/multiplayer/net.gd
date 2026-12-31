@@ -23,7 +23,7 @@ var peer_id := 0
 var local_slot := 0
 var host_player_count := MAX_PLAYERS
 var peer_slots: Dictionary = {}
-var lobby: Dictionary = {"players": [], "arena": "forest", "ai_count": 0, "difficulty": 1, "team_mode": false, "team_colors": [0, 2, 3, 4, 5, 6, 7, 1]}
+var lobby: Dictionary = {"players": [], "arena": "forest", "ai_count": 0, "difficulty": 1, "team_mode": false, "team_colors": [0, 1, 2, 3, 4, 5, 6, 7]}
 var in_match := false
 var loaded_peers: Dictionary = {}
 var remote_inputs: Dictionary = {}
@@ -233,6 +233,7 @@ func _hello(tok: int, version: int, prof: Dictionary) -> void:
 	peer_id = sender
 	peer_slots[sender] = slot
 	lobby.players[slot] = _valid(prof)
+	lobby.players[slot].team = slot % 2
 	lobby.players[slot].ready = false
 	_assigned.rpc_id(sender, slot)
 	_status("بازیکن تازه پیوست.")
@@ -280,9 +281,6 @@ func _profile(prof: Dictionary) -> void:
 	var slot := int(peer_slots.get(sender, -1))
 	if slot >= 1 and slot < lobby.players.size():
 		var p := _valid(prof)
-		# Team assignment is host-controlled when team mode is enabled.
-		if bool(lobby.team_mode):
-			p.team = int(lobby.players[slot].team)
 		lobby.players[slot] = p
 		_sync_lobby()
 
@@ -312,12 +310,16 @@ func can_start() -> bool:
 	if role != "host" or lobby.players.is_empty() or lobby.players[0] == null:
 		return false
 	var humans := 0
+	var teams := {}
 	for p in lobby.players:
 		if p != null:
 			humans += 1
 			if not p.ready:
 				return false
-	return humans >= 2
+			teams[int(p.get("team", 0))] = true
+	if humans < 2:
+		return false
+	return teams.size() >= 2 if bool(lobby.team_mode) else true
 
 func start_match() -> bool:
 	if not can_start():

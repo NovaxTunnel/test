@@ -10,7 +10,7 @@ signal rooms_changed
 
 const PORT := 24517
 const DISCOVERY_PORT := 24518
-const VERSION := 3
+const VERSION := 4
 const MAX_PLAYERS := 8
 const ALPHABET := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 const FAIR_LEVEL := 10
@@ -55,33 +55,17 @@ func _status(text: String) -> void:
 	last_status = text
 	status_changed.emit(text)
 
-static func encode_code(ip: String, tok: int) -> String:
-	var parts := ip.split(".")
-	if parts.size() != 4:
-		return ""
-	var v := 0
-	for p in parts:
-		v = (v << 8) | int(p)
-	v = (v << 8) | (tok & 255)
+static func make_room_code() -> String:
+	var alphabet := "ABCDEFGHJKLMNPQRSTUVWXYZ"
+	var value := randi()
 	var out := ""
-	for i in 7:
-		out = ALPHABET[v % 62] + out
-		v = int(v / 62)
+	for i in 3:
+		out += alphabet[value % alphabet.length()]
+		value = int(value / alphabet.length())
 	return out
 
 static func decode_code(text: String) -> Dictionary:
-	text = text.strip_edges()
-	if text.length() != 7:
-		return {}
-	var v: int = 0
-	for c in text:
-		var i := ALPHABET.find(c)
-		if i < 0:
-			return {}
-		v = v * 62 + i
-	if v >= (1 << 40):
-		return {}
-	return {"ip": "%d.%d.%d.%d" % [(v >> 32) & 255, (v >> 24) & 255, (v >> 16) & 255, (v >> 8) & 255], "token": v & 255}
+	return {}
 
 static func local_ip() -> String:
 	var best := ""
@@ -122,7 +106,7 @@ func host(prof: Dictionary, max_players := MAX_PLAYERS, port := PORT) -> bool:
 	role = "host"
 	local_slot = 0
 	token = randi() % 256
-	code = encode_code(local_ip(), token)
+	code = make_room_code()
 	var roster: Array = []
 	roster.resize(host_player_count)
 	roster.fill(null)
@@ -136,18 +120,19 @@ func host(prof: Dictionary, max_players := MAX_PLAYERS, port := PORT) -> bool:
 
 func join(text: String, prof: Dictionary, port := PORT) -> bool:
 	leave()
-	var target := decode_code(text)
-	if target.is_empty():
-		_status("کد اتاق نادرست است؛ کد ۷ نویسه دارد.")
+	var room_code := text.strip_edges().to_upper()
+	var target: Dictionary = rooms.get(room_code, {})
+	if room_code.length() != 3 or target.is_empty():
+		_status("کد سه‌حرفی پیدا نشد؛ هر دو گوشی باید روی یک شبکه باشند.")
 		return false
 	var peer := ENetMultiplayerPeer.new()
-	if peer.create_client(target.ip, port) != OK:
+	if peer.create_client(str(target.get("ip", "")), port) != OK:
 		_status("اتصال ممکن نشد؛ وای‌فای یا هات‌اسپات را بررسی کن.")
 		return false
 	multiplayer.multiplayer_peer = peer
 	role = "client"
-	code = text.strip_edges()
-	token = target.token
+	code = room_code
+	token = int(target.get("token", -1))
 	_join_profile = _valid(prof)
 	_connect_timeout = 8.0
 	_status("در حال اتصال به اتاق…")
@@ -442,7 +427,7 @@ func _process(delta: float) -> void:
 	_timer -= delta
 	if _broadcast and role == "host" and peer_slots.size() < host_player_count - 1 and _timer <= 0.0:
 		_timer = 1.0
-		var msg := JSON.stringify({"game": "petarena", "v": VERSION, "code": code}).to_utf8_buffer()
+		var msg := JSON.stringify({"game": "petarena", "v": VERSION, "code": code, "token": token}).to_utf8_buffer()
 		var ip := local_ip()
 		if ip != "127.0.0.1":
 			var subnet := ip.substr(0, ip.rfind(".")) + ".255"
@@ -456,9 +441,9 @@ func _process(delta: float) -> void:
 			var data: Variant = JSON.parse_string(packet.get_string_from_utf8())
 			if data is Dictionary and data.get("game") == "petarena" and int(data.get("v", -1)) == VERSION:
 				var room_code := str(data.get("code", "")).strip_edges().to_upper()
-				if not decode_code(room_code).is_empty():
+				if room_code.length() == 3 and int(data.get("token", -1)) >= 0:
 					changed = changed or not rooms.has(room_code)
-					rooms[room_code] = {"seen": Time.get_ticks_msec(), "ip": _listener.get_packet_ip()}
+					rooms[room_code] = {"seen": Time.get_ticks_msec(), "ip": _listener.get_packet_ip(), "token": int(data.get("token", -1))}
 		for k in rooms.keys():
 			if Time.get_ticks_msec() - rooms[k].seen > 3500:
 				rooms.erase(k)

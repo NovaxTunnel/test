@@ -110,7 +110,7 @@ func _down(finger: int, p: Vector2) -> void:
 		return
 	if p.x < canvas.size.x * 0.45:
 		stick_finger = finger
-		stick_origin = p
+		stick_origin = _fixed_stick_origin() if bool(Save.data.settings.get("stick_fixed", false)) else p
 		stick_value = Vector2.ZERO
 		return
 	# Tap on an enemy to lock it as the target.

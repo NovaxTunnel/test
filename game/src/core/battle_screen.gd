@@ -257,7 +257,22 @@ func on_back() -> void:
 
 func on_peer_left() -> void:
 	if cfg.mode == "host":
-		hud.banner("یک بازیکن از بازی خارج شد", 2.0)
+		# End the match only when no connected player remains on the opposing team.
+		var opposing_peer_remains := false
+		var roster: Array = cfg.get("players", [])
+		for slot_value in Net.peer_slots.values():
+			var slot := int(slot_value)
+			if slot >= 0 and slot < roster.size() and roster[slot] != null:
+				var p: Dictionary = roster[slot]
+				var team := int(p.get("team", slot % 2)) if bool(cfg.get("team_mode", false)) else slot % 2
+				if team != 0:
+					opposing_peer_remains = true
+					break
+		if not opposing_peer_remains and sim.state != "over":
+			sim.forfeit(1)
+			hud.banner("حریف از بازی خارج شد؛ پیروزی شما ثبت شد", 2.0)
+		else:
+			hud.banner("یک بازیکن از بازی خارج شد", 2.0)
 	elif sim.state != "over":
 		_finished = true
 		hud.disconnected(Net.last_status)

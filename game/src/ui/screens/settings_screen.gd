@@ -6,9 +6,13 @@ var confirm_reset := false
 
 func _ready() -> void:
 	var v := UI.page(self, "تنظیمات", on_back)
+	var content := UI.vbox(14)
+	var scroll := UI.scroll(content)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(scroll)
 	var p := UI.panel()
 	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(p)
+	content.add_child(p)
 	var box := UI.vbox(14)
 	box.custom_minimum_size.x = 760
 	p.add_child(box)

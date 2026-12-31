@@ -15,7 +15,7 @@ var arena_button: Button
 var ai_label: Label
 var difficulty_label: Label
 var picker: Control
-var selected_ai := 0
+var selected_ai := 0\nvar team_mode_button: Button\nvar team_color_buttons: Array[Button] = []
 
 func _ready() -> void:
 	var idx := Net.my_index()
@@ -125,7 +125,7 @@ func _open_ai_picker() -> void:
 	v.add_child(browser)
 	add_child(picker)
 
-func _cycle_color(team: int) -> void:
+func _toggle_team_mode() -> void:\n\tif Net.role == "host":\n\t\tNet.set_lobby_option("team_mode", not bool(Net.lobby.team_mode))\n\nfunc _cycle_color(team: int) -> void:
 	if Net.role != "host":
 		return
 	var colors: Array = Net.lobby.team_colors.duplicate()
@@ -157,7 +157,7 @@ func _push() -> void:
 	_refresh()
 
 func _refresh() -> void:
-	arena_button.text = "میدان: " + ArenaDefs.get_def(Net.lobby.arena).name
+	arena_button.text = "میدان: " + ArenaDefs.get_def(Net.lobby.arena).name\n\tteam_mode_button.text = "تیمی: " + ("روشن" if Net.lobby.team_mode else "خاموش")\n\tteam_color_buttons[0].text = "رنگ تیم ۱: " + SKINS[int(Net.lobby.team_colors[0])]\n\tteam_color_buttons[1].text = "رنگ تیم ۲: " + SKINS[int(Net.lobby.team_colors[1])]
 	ai_label.text = "تعداد هوش مصنوعی: %s" % Fa.num(int(Net.lobby.ai_count))
 	difficulty_label.text = "سختی AI: " + DIFFICULTIES[clampi(int(Net.lobby.difficulty), 0, 3)]
 	for card in cards:
@@ -175,7 +175,7 @@ func _refresh() -> void:
 			card.pet.text = PetDB.get_pet(int(prof.pet)).display_name
 			card.state.text = "آماده ✓" if prof.ready else "در حال انتخاب"
 			card.state.add_theme_color_override("font_color", Color(0.45, 1.0, 0.55) if prof.ready else UI.MUTED)
-			card.team.text = "تیم %s" % Fa.num(int(prof.team) + 1)
+			card.team.text = "تیم %s · %s" % [Fa.num(int(prof.team) + 1), SKINS[int(Net.lobby.team_colors[int(prof.team)])]]
 	ready_button.text = "انصراف از آمادگی" if mine.ready else "آماده‌ام"
 	start_button.disabled = not Net.can_start()
 

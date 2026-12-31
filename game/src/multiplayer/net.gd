@@ -419,8 +419,13 @@ func start_discovery() -> void:
 	stop_discovery()
 	rooms = {}
 	_listener = PacketPeerUDP.new()
-	if _listener.bind(DISCOVERY_PORT) != OK:
+	# Android needs the receive socket to accept broadcast datagrams as well.
+	_listener.set_broadcast_enabled(true)
+	var err := _listener.bind(DISCOVERY_PORT, "0.0.0.0")
+	if err != OK:
+		_listener.close()
 		_listener = null
+		_status("جست‌وجوی خودکار شبکه در دسترس نیست؛ با کد اتاق می‌توانی دستی وصل شوی.")
 
 func stop_discovery() -> void:
 	if _listener:
@@ -437,17 +442,21 @@ func _process(delta: float) -> void:
 		_timer = 1.0
 		var msg := JSON.stringify({"game": "petarena", "v": VERSION, "code": code}).to_utf8_buffer()
 		var ip := local_ip()
-		var subnet := ip.substr(0, ip.rfind(".")) + ".255"
-		for target in ["255.255.255.255", subnet]:
-			if _broadcast.set_dest_address(target, DISCOVERY_PORT) == OK:
-				_broadcast.put_packet(msg)
+		if ip != "127.0.0.1":
+			var subnet := ip.substr(0, ip.rfind(".")) + ".255"
+			for target in [subnet, "255.255.255.255"]:
+				if _broadcast.set_dest_address(target, DISCOVERY_PORT) == OK:
+					_broadcast.put_packet(msg)
 	if _listener:
 		var changed := false
 		while _listener.get_available_packet_count() > 0:
-			var data: Variant = JSON.parse_string(_listener.get_packet().get_string_from_utf8())
-			if data is Dictionary and data.get("game") == "petarena" and not decode_code(str(data.get("code", ""))).is_empty():
-				changed = changed or not rooms.has(data.code)
-				rooms[data.code] = {"seen": Time.get_ticks_msec()}
+			var packet := _listener.get_packet()
+			var data: Variant = JSON.parse_string(packet.get_string_from_utf8())
+			if data is Dictionary and data.get("game") == "petarena" and int(data.get("v", -1)) == VERSION:
+				var room_code := str(data.get("code", "")).strip_edges().to_upper()
+				if not decode_code(room_code).is_empty():
+					changed = changed or not rooms.has(room_code)
+					rooms[room_code] = {"seen": Time.get_ticks_msec(), "ip": _listener.get_packet_ip()}
 		for k in rooms.keys():
 			if Time.get_ticks_msec() - rooms[k].seen > 3500:
 				rooms.erase(k)

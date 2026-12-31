@@ -29,11 +29,17 @@ func _ready() -> void:
 		team_mode_button.text = "تیمی" if team_mode else "تکی"
 	, UI.VIOLET, 24)
 	mode_row.add_child(team_mode_button)
-	var row := UI.hbox(24)
+	# On phones the two panels must stack vertically; a horizontal row
+	# places the join panel outside the visible viewport.
+	var compact := get_viewport_rect().size.x < 1050.0
+	var row: BoxContainer = UI.vbox(18) if compact else UI.hbox(24)
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(row)
 	var host_panel := UI.panel()
 	host_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if compact:
+		host_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(host_panel)
 	var h := UI.vbox(18)
 	host_panel.add_child(h)
@@ -49,6 +55,9 @@ func _ready() -> void:
 	, UI.PINK, 40, Vector2(340, 110)))
 	var join_panel := UI.panel()
 	join_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if compact:
+		join_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.move_child(join_panel, 0)
 	row.add_child(join_panel)
 	var j := UI.vbox(14)
 	join_panel.add_child(j)

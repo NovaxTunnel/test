@@ -8,7 +8,7 @@ func _ready() -> void:
 	grid.add_theme_constant_override("v_separation", 16)
 	v.add_child(UI.scroll(grid))
 	for a in ArenaDefs.LIST:
-		var open: bool = Save.player_level() >= a.unlock or Game.setup.mode == "practice"
+		var local_match: bool = Game.setup.mode == "local" and Net.role == "host"\n\t\tvar open: bool = Save.player_level() >= a.unlock or Game.setup.mode == "practice" or local_match
 		var p := UI.panel((a.a as Color).darkened(0.35))
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var box := UI.vbox(8)

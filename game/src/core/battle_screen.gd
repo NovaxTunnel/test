@@ -118,6 +118,8 @@ func _setup_network() -> void:
 		var side := Vector2(-sin(angle), cos(angle))
 		var spawn := center + side * (float(member_index) - float(member_count - 1) * 0.5) * 1.45
 		var f := sim.add_fighter(PetDB.get_pet(int(p.pet)), team, spawn, int(p.get("level", Net.FAIR_LEVEL)), int(p.get("stage", Net.FAIR_STAGE)), bool(p.get("alt", false)))
+		while sim.score.size() <= team:
+			sim.score.append(0)
 		f.set_meta("lobby_slot", slot)
 		view.cosmetics[f.id] = p.get("cos", {})
 		if slot == local_slot:

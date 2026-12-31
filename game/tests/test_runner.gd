@@ -44,7 +44,9 @@ func test_loading(dir: String) -> void:
 		test_loading(dir + "/" + d)
 
 func test_persian() -> void:
-	var font: Font = load("res://assets/fonts/Vazirmatn.ttf")
+	var font := FontFile.new()
+	var font_error := font.load_dynamic_font("res://assets/fonts/Vazirmatn.ttf")
+	check(font_error == OK, "Vazirmatn font loads directly")
 	for c in "ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیآأئؤ۰۱۲۳۴۵۶۷۸۹،؛؟«»":
 		check(font.has_char(c.unicode_at(0)), "font glyph " + c)
 	check(Fa.num("12.5") == "۱۲٫۵" and Fa.clock(65) == "۱:۰۵", "Persian numbers")

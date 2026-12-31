@@ -5,6 +5,8 @@ var code_edit: LineEdit
 var rooms_box: VBoxContainer
 var player_count := 4
 var count_label: Label
+var team_mode := false
+var team_mode_button: Button
 
 func _ready() -> void:
 	Net.leave()
@@ -17,6 +19,16 @@ func _ready() -> void:
 	count_row.add_child(count_label)
 	for n in range(2, 9):
 		count_row.add_child(UI.button(Fa.num(n), func(): _set_player_count(n), UI.BLUE, 24))
+
+	var mode_row := UI.hbox(12)
+	mode_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(mode_row)
+	mode_row.add_child(UI.label("قانون بازی:", 24, UI.GOLD))
+	team_mode_button = UI.button("تکی", func():
+		team_mode = not team_mode
+		team_mode_button.text = "تیمی" if team_mode else "تکی"
+	, UI.VIOLET, 24)
+	mode_row.add_child(team_mode_button)
 	var row := UI.hbox(24)
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(row)
@@ -30,6 +42,7 @@ func _ready() -> void:
 	h.add_child(UI.spacer())
 	h.add_child(UI.button("ساخت اتاق", func():
 		if Net.host(_profile(), player_count):
+			Net.set_lobby_option("team_mode", team_mode)
 			Game.goto("lobby")
 		else:
 			Audio.ui("error")

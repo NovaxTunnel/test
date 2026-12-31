@@ -22,7 +22,7 @@ func _ready() -> void:
 	menu.add_child(title)
 	var entries := [
 		["شروع مبارزه", func(): Game.goto("modes"), UI.PINK],
-		["بازی دونفره", func(): Game.goto("multiplayer"), UI.BLUE],
+		["بازی دوستانه", func(): Game.goto("multiplayer"), UI.BLUE],
 		["مجموعه‌ی پت‌ها", func(): Game.goto("collection"), UI.VIOLET],
 		["دستاوردها و آمار", func(): Game.goto("achievements"), UI.GREEN],
 	]

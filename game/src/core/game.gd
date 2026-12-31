@@ -157,7 +157,7 @@ func _on_net_match(config: Dictionary) -> void:
 		"ai_count": int(config.get("ai_count", 0)),
 		"ai_pets": config.get("ai_pets", []).duplicate(true),
 		"team_mode": bool(config.get("team_mode", false)),
-		"team_colors": config.get("team_colors", [0, 2]).duplicate(true)
+		"team_colors": config.get("team_colors", [0, 1, 2, 3, 4, 5, 6, 7]).duplicate(true)
 	}
 	goto("battle", cfg)
 

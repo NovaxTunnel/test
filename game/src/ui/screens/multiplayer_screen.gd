@@ -2,36 +2,44 @@ extends Control
 
 var status: Label
 var code_edit: LineEdit
-var rooms_box: VBoxContainer\nvar player_count := 4\nvar count_label: Label
+var rooms_box: VBoxContainer
+var player_count := 4
+var count_label: Label
 
 func _ready() -> void:
 	Net.leave()
-	var v := UI.page(self, "بازی دونفره روی وای‌فای", on_back)
-	v.add_child(UI.paragraph("همه‌ی گوشی‌ها باید روی یک وای‌فای یا هات‌اسپات باشند. میزبان ظرفیت اتاق را از ۲ تا ۸ نفر انتخاب می‌کند؛ اینترنت لازم نیست.", 24))\n\tvar count_row := UI.hbox(12)\n\tcount_row.alignment = BoxContainer.ALIGNMENT_CENTER\n\tv.add_child(count_row)\n\tcount_label = UI.label("ظرفیت اتاق: ۴ نفر", 28, UI.GOLD)\n\tcount_row.add_child(count_label)\n\tfor n in range(2, 9):\n\t\tcount_row.add_child(UI.button(Fa.num(n), func(): player_count = n; count_label.text = "ظرفیت اتاق: %s نفر" % Fa.num(player_count), UI.BLUE, 24))
+	var v := UI.page(self, "بازی محلی روی وای‌فای", on_back)
+	v.add_child(UI.paragraph("همه‌ی گوشی‌ها باید به یک وای‌فای یا هات‌اسپات وصل باشند. میزبان ظرفیت اتاق را از ۲ تا ۸ نفر انتخاب می‌کند؛ اینترنت لازم نیست.", 24))
+	var count_row := UI.hbox(12)
+	count_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(count_row)
+	count_label = UI.label("ظرفیت اتاق: ۴ نفر", 28, UI.GOLD)
+	count_row.add_child(count_label)
+	for n in range(2, 9):
+		count_row.add_child(UI.button(Fa.num(n), func(): _set_player_count(n), UI.BLUE, 24))
 	var row := UI.hbox(24)
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(row)
-
 	var host_panel := UI.panel()
 	host_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(host_panel)
 	var h := UI.vbox(18)
 	host_panel.add_child(h)
-	h.add_child(UI.label("بازیکن اول", 34, UI.GOLD))
-	h.add_child(UI.paragraph("تعداد بازیکنان را انتخاب کن، اتاق بساز و کد را برای دوستانت بفرست.", 24))
+	h.add_child(UI.label("میزبان", 34, UI.GOLD))
+	h.add_child(UI.paragraph("ظرفیت را انتخاب کن، اتاق بساز و کد را برای دوستانت بفرست.", 24))
 	h.add_child(UI.spacer())
 	h.add_child(UI.button("ساخت اتاق", func():
 		if Net.host(_profile(), player_count):
 			Game.goto("lobby")
 		else:
-			Audio.ui("error"), UI.PINK, 40, Vector2(340, 110)))
-
+			Audio.ui("error")
+	, UI.PINK, 40, Vector2(340, 110)))
 	var join_panel := UI.panel()
 	join_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(join_panel)
 	var j := UI.vbox(14)
 	join_panel.add_child(j)
-	j.add_child(UI.label("بازیکن دوم", 34, UI.GOLD))
+	j.add_child(UI.label("پیوستن به اتاق", 34, UI.GOLD))
 	code_edit = LineEdit.new()
 	code_edit.placeholder_text = "کد هشت‌نویسه‌ای اتاق"
 	code_edit.max_length = 8
@@ -39,11 +47,10 @@ func _ready() -> void:
 	code_edit.custom_minimum_size.y = 76
 	code_edit.add_theme_font_size_override("font_size", 36)
 	j.add_child(code_edit)
-	j.add_child(UI.button("پیوستن به اتاق", func(): _join(code_edit.text), UI.BLUE, 36, Vector2(340, 90)))
+	j.add_child(UI.button("پیوستن", func(): _join(code_edit.text), UI.BLUE, 36, Vector2(340, 90)))
 	j.add_child(UI.label("اتاق‌های پیدا‌شده در شبکه:", 24, UI.MUTED))
 	rooms_box = UI.vbox(8)
 	j.add_child(UI.scroll(rooms_box))
-
 	status = UI.label("", 28, Color(1.0, 0.75, 0.75), HORIZONTAL_ALIGNMENT_CENTER)
 	v.add_child(status)
 	Net.status_changed.connect(_on_status)
@@ -52,13 +59,20 @@ func _ready() -> void:
 	Net.start_discovery()
 	_rooms()
 
+func _set_player_count(value: int) -> void:
+	player_count = clampi(value, 2, 8)
+	count_label.text = "ظرفیت اتاق: %s نفر" % Fa.num(player_count)
+
 func _exit_tree() -> void:
 	Net.stop_discovery()
 
 func _profile() -> Dictionary:
 	var id: int = Save.data.selected
 	var c := Save.cosmetic(id)
-	return Net.profile(id, c, c.alt)
+	var p := Net.profile(id, c, c.alt)
+	p.level = Save.pet_level(id)
+	p.stage = Save.pet_stage(id)
+	return p
 
 func _join(code: String) -> void:
 	if not Net.join(code, _profile()):
@@ -69,14 +83,14 @@ func _rooms() -> void:
 		c.queue_free()
 	if Net.rooms.is_empty():
 		rooms_box.add_child(UI.label("در حال جست‌وجو…", 22, UI.MUTED))
-	for code in Net.rooms:
-		rooms_box.add_child(UI.button("ورود به اتاق " + code, func(): _join(code), UI.GREEN, 26))
+	for room_code in Net.rooms:
+		rooms_box.add_child(UI.button("ورود به اتاق " + room_code, func(): _join(room_code), UI.GREEN, 26))
 
 func _on_status(text: String) -> void:
 	status.text = text
 
 func _on_lobby() -> void:
-	if Net.role == "client" and Net.lobby.players[0] != null:
+	if Net.role == "client" and not Net.lobby.players.is_empty() and Net.lobby.players[0] != null:
 		Game.goto("lobby")
 
 func on_back() -> void:

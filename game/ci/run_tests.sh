@@ -5,8 +5,13 @@ cd "$(dirname "$0")/.."
 : "${GODOT:?set GODOT to the Godot binary}"
 mkdir -p build
 
-"$GODOT" --headless --path . --import > build/import.log 2>&1
-"$GODOT" --headless --path . --import >> build/import.log 2>&1
+"$GODOT" --headless --editor --path . --import --quit > build/import.log 2>&1
+if grep -E "SCRIPT ERROR|Parse Error" build/import.log; then
+  echo "::error::project import or scripts failed"; exit 1
+fi
+if [ ! -s ".godot/imported/Vazirmatn.ttf-7b3df7d3981ae772c4bc1ad4774b5428.fontdata" ]; then
+  echo "::error::Vazirmatn font was not imported"; cat build/import.log; exit 1
+fi
 if grep -E "SCRIPT ERROR|Parse Error" build/import.log; then
   echo "::error::project scripts failed to validate"; exit 1
 fi

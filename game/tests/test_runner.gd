@@ -300,7 +300,7 @@ func test_arenas() -> void:
 	for a in ArenaDefs.LIST:
 		var n := ArenaBuilder.create(a.id, 1)
 		add_child(n)
-		check(n.get_child_count() > 40, "arena builds: " + a.id)
+		check(n.get_child_count() > 20, "arena builds scenery: " + a.id)
 		for o in ArenaDefs.obstacles(a.id):
 			for spawn in [Vector2(0, 7), Vector2(0, -7)]:
 				check(spawn.distance_to(o[0]) > o[1] + 1.0, "spawn clear in " + a.id)

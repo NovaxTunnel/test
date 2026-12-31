@@ -12,7 +12,7 @@ const PORT := 24517
 const DISCOVERY_PORT := 24518
 const VERSION := 3
 const MAX_PLAYERS := 8
-const ALPHABET := "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
+const ALPHABET := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 const FAIR_LEVEL := 10
 const FAIR_STAGE := 2
 
@@ -64,21 +64,23 @@ static func encode_code(ip: String, tok: int) -> String:
 		v = (v << 8) | int(p)
 	v = (v << 8) | (tok & 255)
 	var out := ""
-	for i in 8:
-		out = ALPHABET[v & 31] + out
-		v >>= 5
+	for i in 7:
+		out = ALPHABET[v % 62] + out
+		v /= 62
 	return out
 
 static func decode_code(text: String) -> Dictionary:
-	text = text.strip_edges().to_upper()
-	if text.length() != 8:
+	text = text.strip_edges()
+	if text.length() != 7:
 		return {}
-	var v := 0
+	var v: int = 0
 	for c in text:
 		var i := ALPHABET.find(c)
 		if i < 0:
 			return {}
-		v = (v << 5) | i
+		v = v * 62 + i
+	if v >= (1 << 40):
+		return {}
 	return {"ip": "%d.%d.%d.%d" % [(v >> 32) & 255, (v >> 24) & 255, (v >> 16) & 255, (v >> 8) & 255], "token": v & 255}
 
 static func local_ip() -> String:
@@ -136,7 +138,7 @@ func join(text: String, prof: Dictionary, port := PORT) -> bool:
 	leave()
 	var target := decode_code(text)
 	if target.is_empty():
-		_status("کد اتاق نادرست است؛ کد ۸ نویسه دارد.")
+		_status("کد اتاق نادرست است؛ کد ۷ نویسه دارد.")
 		return false
 	var peer := ENetMultiplayerPeer.new()
 	if peer.create_client(target.ip, port) != OK:

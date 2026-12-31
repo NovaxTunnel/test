@@ -89,13 +89,33 @@ func _setup_network() -> void:
 	var roster: Array = cfg.get("players", [])
 	var count := maxi(2, roster.size())
 	var team_mode := bool(cfg.get("team_mode", false))
+	var team_ids: Array[int] = []
+	for p in roster:
+		if p is Dictionary:
+			var tid := int(p.get("team", 0)) if team_mode else int(roster.find(p)) % 2
+			if not team_ids.has(tid):
+				team_ids.append(tid)
+	team_ids.sort()
 	for slot in count:
 		var p: Variant = roster[slot]
 		if p == null or not p is Dictionary:
 			continue
 		var team := int(p.get("team", slot % 2)) if team_mode else slot % 2
-		var angle := TAU * float(slot) / float(count)
-		var spawn := Vector2(cos(angle), sin(angle)) * 7.2
+		var team_rank := team_ids.find(team)
+		var member_index := 0
+		var member_count := 0
+		for j in count:
+			var other: Variant = roster[j]
+			if other is Dictionary:
+				var other_team := int(other.get("team", j % 2)) if team_mode else j % 2
+				if other_team == team:
+					if j < slot:
+						member_index += 1
+					member_count += 1
+		var angle := TAU * float(maxi(0, team_rank)) / float(maxi(1, team_ids.size())) - PI / 2.0
+		var center := Vector2(cos(angle), sin(angle)) * 6.8
+		var side := Vector2(-sin(angle), cos(angle))
+		var spawn := center + side * (float(member_index) - float(member_count - 1) * 0.5) * 1.45
 		var f := sim.add_fighter(PetDB.get_pet(int(p.pet)), team, spawn, int(p.get("level", Net.FAIR_LEVEL)), int(p.get("stage", Net.FAIR_STAGE)), bool(p.get("alt", false)))
 		f.set_meta("lobby_slot", slot)
 		view.cosmetics[f.id] = p.get("cos", {})

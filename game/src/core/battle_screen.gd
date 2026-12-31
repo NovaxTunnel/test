@@ -29,7 +29,7 @@ func _ready() -> void:
 	add_child(view)
 	view.setup(sim, cfg.arena, int(Save.data.settings.quality))
 	if cfg.mode in ["host", "client"]:
-\t\tview.team_colors = cfg.get("team_colors", [0, 2])
+		view.team_colors = cfg.get("team_colors", [0, 2])
 	if cfg.mode in ["host", "client"]:
 		_setup_network()
 	else:

@@ -97,7 +97,7 @@ func _pine(p: Vector2, s: float) -> void:
 
 func _mushroom(p: Vector2, s: float) -> void:
 	draw_rect(Rect2(p.x-3*s,p.y-15*s,6*s,15*s),Color(0.95,0.88,0.72))
-	draw_ellipse(Rect2(p.x-15*s,p.y-26*s,30*s,17*s),Color(0.88,0.25,0.35))
+	_oval(Rect2(p.x-15*s,p.y-26*s,30*s,17*s),Color(0.88,0.25,0.35))
 
 func _crystal(p: Vector2, s: float, c: Color) -> void:
 	var poly := PackedVector2Array([p+Vector2(0,-42*s),p+Vector2(13*s,-18*s),p+Vector2(9*s,0),p+Vector2(-10*s,0),p+Vector2(-14*s,-18*s)])
@@ -115,7 +115,7 @@ func _mountain(p: Vector2, s: float, c: Color) -> void:
 	draw_colored_polygon(PackedVector2Array([p+Vector2(0,-65*s),p+Vector2(-17*s,-40*s),p+Vector2(12*s,-42*s)]),Color(1.0,0.45,0.12))
 
 func _cloud(p: Vector2) -> void:
-	draw_ellipse(Rect2(p.x-30,p.y-8,60,20),Color(0.95,0.98,1.0,0.85))
+	_oval(Rect2(p.x-30,p.y-8,60,20),Color(0.95,0.98,1.0,0.85))
 	draw_circle(p+Vector2(-12,-5),12,Color(0.95,0.98,1.0,0.9))
 	draw_circle(p+Vector2(8,-9),15,Color(0.95,0.98,1.0,0.9))
 
@@ -139,3 +139,10 @@ func _castle(p: Vector2) -> void:
 	for x in [-39,-13,13,39]:
 		draw_rect(Rect2(p.x+float(x)-9,p.y-58,18,25),c.lightened(0.12))
 		draw_colored_polygon(PackedVector2Array([Vector2(p.x+float(x)-11,p.y-58),Vector2(p.x+float(x),p.y-72),Vector2(p.x+float(x)+11,p.y-58)]),Color(0.68,0.3,0.35))
+
+func _oval(rect: Rect2, color: Color) -> void:
+	var points := PackedVector2Array()
+	for i in 20:
+		var angle := TAU * float(i) / 20.0
+		points.append(rect.position + rect.size * 0.5 + Vector2(cos(angle) * rect.size.x * 0.5, sin(angle) * rect.size.y * 0.5))
+	draw_colored_polygon(points, color)

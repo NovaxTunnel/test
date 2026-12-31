@@ -92,7 +92,7 @@ func _setup_network() -> void:
 	var team_ids: Array[int] = []
 	for p in roster:
 		if p is Dictionary:
-			var tid := int(p.get("team", 0)) if team_mode else int(roster.find(p)) % 2
+			var tid := int(p.get("team", 0)) if team_mode else roster.find(p)
 			if not team_ids.has(tid):
 				team_ids.append(tid)
 	team_ids.sort()
@@ -100,14 +100,14 @@ func _setup_network() -> void:
 		var p: Variant = roster[slot]
 		if p == null or not p is Dictionary:
 			continue
-		var team := int(p.get("team", slot % 2)) if team_mode else slot % 2
+		var team := int(p.get("team", slot)) if team_mode else slot
 		var team_rank := team_ids.find(team)
 		var member_index := 0
 		var member_count := 0
 		for j in count:
 			var other: Variant = roster[j]
 			if other is Dictionary:
-				var other_team := int(other.get("team", j % 2)) if team_mode else j % 2
+				var other_team := int(other.get("team", j)) if team_mode else j
 				if other_team == team:
 					if j < slot:
 						member_index += 1
@@ -276,7 +276,7 @@ func on_peer_left() -> void:
 			var slot := int(slot_value)
 			if slot >= 0 and slot < roster.size() and roster[slot] != null:
 				var p: Dictionary = roster[slot]
-				var team := int(p.get("team", slot % 2)) if bool(cfg.get("team_mode", false)) else slot % 2
+				var team := int(p.get("team", slot)) if bool(cfg.get("team_mode", false)) else slot
 				if team != 0:
 					opposing_peer_remains = true
 					break

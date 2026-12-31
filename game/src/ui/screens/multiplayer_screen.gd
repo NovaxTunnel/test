@@ -2,12 +2,12 @@ extends Control
 
 var status: Label
 var code_edit: LineEdit
-var rooms_box: VBoxContainer
+var rooms_box: VBoxContainer\nvar player_count := 4\nvar count_label: Label
 
 func _ready() -> void:
 	Net.leave()
 	var v := UI.page(self, "بازی دونفره روی وای‌فای", on_back)
-	v.add_child(UI.paragraph("هر دو گوشی باید به یک وای‌فای وصل باشند، یا یکی نقطه‌ی اتصال (هات‌اسپات) بسازد و دیگری به آن وصل شود. اینترنت لازم نیست.", 24))
+	v.add_child(UI.paragraph("همه‌ی گوشی‌ها باید روی یک وای‌فای یا هات‌اسپات باشند. میزبان ظرفیت اتاق را از ۲ تا ۸ نفر انتخاب می‌کند؛ اینترنت لازم نیست.", 24))\n\tvar count_row := UI.hbox(12)\n\tcount_row.alignment = BoxContainer.ALIGNMENT_CENTER\n\tv.add_child(count_row)\n\tcount_label = UI.label("ظرفیت اتاق: ۴ نفر", 28, UI.GOLD)\n\tcount_row.add_child(count_label)\n\tfor n in range(2, 9):\n\t\tcount_row.add_child(UI.button(Fa.num(n), func(): player_count = n; count_label.text = "ظرفیت اتاق: %s نفر" % Fa.num(player_count), UI.BLUE, 24))
 	var row := UI.hbox(24)
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(row)
@@ -18,10 +18,10 @@ func _ready() -> void:
 	var h := UI.vbox(18)
 	host_panel.add_child(h)
 	h.add_child(UI.label("بازیکن اول", 34, UI.GOLD))
-	h.add_child(UI.paragraph("اتاق بساز، کد اتاق را به دوستت بده و منتظر بمان.", 24))
+	h.add_child(UI.paragraph("تعداد بازیکنان را انتخاب کن، اتاق بساز و کد را برای دوستانت بفرست.", 24))
 	h.add_child(UI.spacer())
 	h.add_child(UI.button("ساخت اتاق", func():
-		if Net.host(_profile()):
+		if Net.host(_profile(), player_count):
 			Game.goto("lobby")
 		else:
 			Audio.ui("error"), UI.PINK, 40, Vector2(340, 110)))

@@ -20,7 +20,7 @@ func _draw() -> void:
 	var far := PackedVector2Array([Vector2(0, ground_y + 5), Vector2(w * 0.18, ground_y - 20), Vector2(w * 0.38, ground_y + 2), Vector2(w * 0.62, ground_y - 25), Vector2(w * 0.82, ground_y - 3), Vector2(w, ground_y - 18), Vector2(w, h), Vector2(0, h)])
 	draw_colored_polygon(far, a.a.darkened(0.12))
 	# Arena platform and foreground.
-	draw_ellipse(Rect2(w * 0.08, h * 0.56, w * 0.84, h * 0.37), a.b)
+	_oval(Rect2(w * 0.08, h * 0.56, w * 0.84, h * 0.37), a.b)
 	draw_arc(Vector2(w * 0.5, h * 0.745), w * 0.42, PI, TAU, 48, a.c.lightened(0.15), 3.0, true)
 	var center := Vector2(w * 0.5, h * 0.73)
 	match arena_id:

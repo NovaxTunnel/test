@@ -4,7 +4,7 @@ extends Node3D
 ## Purely presentational; it never changes the simulation.
 
 var sim: BattleSim
-var team_colors: Array = [0, 2]
+var team_colors: Array = [0, 2, 3, 4, 5, 6, 7, 1]
 const TEAM_PALETTE := [Color(0.25, 0.8, 1.0, 0.9), Color(1.0, 0.3, 0.3, 0.9), Color(0.72, 0.38, 1.0, 0.9), Color(1.0, 0.82, 0.2, 0.9), Color(0.3, 1.0, 0.45, 0.9), Color(1.0, 0.55, 0.2, 0.9), Color(1.0, 0.4, 0.75, 0.9), Color(0.25, 1.0, 0.85, 0.9)]
 var local_id := -1
 var arena: ArenaBuilder
@@ -580,7 +580,7 @@ func _update_camera(delta: float) -> void:
 		var k := sin(clampf(cine, 0.0, 1.0) * PI)
 		dist -= k * 2.5
 		look = focus.lerp(cine_focus, k * 0.3)
-	if me and me.team == 1:
+	if me and me.team != 0:
 		yaw += PI
 	var offset := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)) * dist
 	shake = maxf(0.0, shake - delta * 1.4)

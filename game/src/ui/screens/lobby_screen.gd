@@ -139,6 +139,7 @@ func _toggle_team(slot: int) -> void:
 		if slot == Net.local_slot:
 			mine.team = next_team
 			mine.ready = false
+			Net.set_profile(mine)
 	elif slot == Net.local_slot:
 		mine.team = next_team
 		_push()

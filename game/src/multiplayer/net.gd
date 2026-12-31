@@ -366,14 +366,15 @@ func all_loaded() -> bool:
 			return false
 	return true
 
-func send_input(mv: Vector2, held: int) -> void:
+func send_input(mv: Vector2, held: int, pressed: int = 0) -> void:
 	if role == "client" and peer_id != 0:
-		_input_state.rpc_id(1, local_slot, mv, held)
+		_input_state.rpc_id(1, local_slot, mv, held, pressed)
 
 @rpc("any_peer", "unreliable_ordered", "call_remote", 1)
-func _input_state(slot: int, mv: Vector2, held: int) -> void:
+func _input_state(slot: int, mv: Vector2, held: int, pressed: int) -> void:
 	if role == "host" and peer_slots.get(multiplayer.get_remote_sender_id(), -1) == slot:
-		remote_inputs[slot] = {"mv": mv.limit_length(1.0), "btn": held & 1}
+		remote_inputs[slot] = {"mv": mv.limit_length(1.0), "btn": held & 1, "pressed": pressed & 62}
+		remote_presses[slot] = int(remote_presses.get(slot, 0)) | (pressed & 62)
 
 func input_for_slot(slot: int) -> Dictionary:
 	return remote_inputs.get(slot, {"mv": Vector2.ZERO, "btn": 0})

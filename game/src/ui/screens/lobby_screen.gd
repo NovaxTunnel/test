@@ -4,7 +4,6 @@ extends Control
 const SKINS := ["آبی", "قرمز", "بنفش", "زرد", "سبز", "نارنجی", "صورتی", "فیروزه‌ای"]
 const HATS := ["none", "crown", "cap", "flower", "halo", "scarf", "glasses"]
 const HAT_NAMES := ["هیچ", "تاج", "کلاه", "گل", "هاله", "شال", "عینک"]
-const DIFFICULTIES := ["آسان", "معمولی", "سخت", "افسانه‌ای"]
 
 var mine: Dictionary
 var cards: Array = []
@@ -12,8 +11,6 @@ var status: Label
 var start_button: Button
 var ready_button: Button
 var arena_button: Button
-var ai_label: Label
-var difficulty_label: Label
 var picker: Control
 var selected_ai := 0
 var team_mode_button: Button
@@ -41,23 +38,11 @@ func _ready() -> void:
 	var opts := UI.panel()
 	v.add_child(opts)
 	var oh := UI.hbox(12)
-	opts.add_child(oh)
-	ai_label = UI.label("", 24, UI.GOLD)
-	oh.add_child(ai_label)
-	oh.add_child(UI.button("AI −", func(): _set_ai(maxi(0, int(Net.lobby.ai_count) - 1)), UI.BLUE, 22))
-	oh.add_child(UI.button("AI +", func(): _set_ai(mini(6, int(Net.lobby.ai_count) + 1)), UI.BLUE, 22))
-	oh.add_child(UI.button("انتخاب پت AI", _open_ai_picker, UI.VIOLET, 20))
-	difficulty_label = UI.label("", 24, UI.GOLD)
-	oh.add_child(difficulty_label)
-	for i in 4:
-		oh.add_child(UI.button(DIFFICULTIES[i], func(): Net.set_lobby_option("difficulty", i), [UI.GREEN, UI.BLUE, UI.VIOLET, UI.PINK][i], 20))
-	team_mode_button = UI.button("تیمی: " + ("روشن" if Net.lobby.team_mode else "خاموش"), func():
-		Net.set_lobby_option("team_mode", not bool(Net.lobby.team_mode)), UI.GOLD, 22)
+	team_mode_button = UI.button("تیمی" if Net.lobby.team_mode else "تکی", func():
+		Net.set_lobby_option("team_mode", not bool(Net.lobby.team_mode)), UI.GOLD, 24)
 	oh.add_child(team_mode_button)
-	team_color_buttons.append(UI.button("رنگ تیم ۱", func(): _cycle_color(0), UI.BLUE, 20))
-	team_color_buttons.append(UI.button("رنگ تیم ۲", func(): _cycle_color(1), UI.PINK, 20))
-	oh.add_child(team_color_buttons[0])
-	oh.add_child(team_color_buttons[1])
+	oh.add_child(UI.paragraph("در حالت تیمی، بازیکنانی که رنگ یکسان دارند هم‌تیمی‌اند. رنگ هر کارت را جداگانه انتخاب کنید تا تیم‌ها با اندازه‌های دلخواه ساخته شوند.", 20, UI.MUTED))
+	opts.add_child(oh)
 	var grid := GridContainer.new()
 	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", 12)
@@ -71,20 +56,22 @@ func _ready() -> void:
 		panel.add_child(box)
 		var title := UI.label("", 23, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 		box.add_child(title)
-		var pet := UI.label("", 25, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+		var preview := PetPreview.new()
+		preview.custom_minimum_size = Vector2(150, 150)
+		box.add_child(preview)
+		var pet := UI.label("", 22, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 		box.add_child(pet)
 		var state := UI.label("", 21, UI.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
 		box.add_child(state)
 		var team := UI.button("", func(): _toggle_team(slot), UI.BLUE, 20)
 		box.add_child(team)
-		cards.append({"title": title, "pet": pet, "state": state, "team": team, "slot": slot})
+		cards.append({"title": title, "preview": preview, "pet": pet, "state": state, "team": team, "slot": slot, "last_pet": -1})
 		grid.add_child(panel)
 	var bottom := UI.hbox(12)
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(bottom)
 	bottom.add_child(UI.button("انتخاب پت خودم", _open_picker, UI.VIOLET, 24))
 	bottom.add_child(UI.button("زیور", func(): _change("hat", HATS[(HATS.find(mine.cos.get("hat", "none")) + 1) % HATS.size()]), UI.VIOLET, 22))
-	bottom.add_child(UI.button("تیم من", func(): _change_team(), UI.BLUE, 22))
 	ready_button = UI.button("آماده‌ام", func():
 		mine.ready = not mine.ready
 		Net.set_profile(mine)
@@ -144,16 +131,14 @@ func _cycle_color(team: int) -> void:
 	Net.set_lobby_option("team_colors", colors)
 
 func _toggle_team(slot: int) -> void:
-	if slot < 0 or slot >= Net.lobby.players.size() or Net.lobby.players[slot] == null:
+	if not bool(Net.lobby.team_mode) or slot < 0 or slot >= Net.lobby.players.size() or Net.lobby.players[slot] == null:
 		return
+	var next_team := (int(Net.lobby.players[slot].team) + 1) % 8
 	if Net.role == "host":
-		Net.assign_team(slot, 1 - int(Net.lobby.players[slot].team))
+		Net.assign_team(slot, next_team)
 	elif slot == Net.local_slot:
-		_change_team()
-
-func _change_team() -> void:
-	mine.team = 1 - int(mine.get("team", 0))
-	_push()
+		mine.team = next_team
+		_push()
 
 func _change(key: String, value: Variant) -> void:
 	mine.cos = mine.cos.duplicate()
@@ -168,26 +153,28 @@ func _push() -> void:
 func _refresh() -> void:
 	arena_button.text = "میدان: " + ArenaDefs.get_def(Net.lobby.arena).name
 	team_mode_button.text = "تیمی: " + ("روشن" if Net.lobby.team_mode else "خاموش")
-	team_color_buttons[0].text = "رنگ تیم ۱: " + SKINS[int(Net.lobby.team_colors[0])]
-	team_color_buttons[1].text = "رنگ تیم ۲: " + SKINS[int(Net.lobby.team_colors[1])]
-	ai_label.text = "تعداد هوش مصنوعی: %s" % Fa.num(int(Net.lobby.ai_count))
-	difficulty_label.text = "سختی AI: " + DIFFICULTIES[clampi(int(Net.lobby.difficulty), 0, 3)]
 	for card in cards:
 		var slot: int = card.slot
 		var prof: Variant = mine if slot == Net.my_index() else Net.lobby.players[slot]
 		card.team.visible = bool(Net.lobby.team_mode) and prof != null
-		card.team.disabled = Net.role != "host" and slot != Net.local_slot
+		card.team.disabled = prof == null or (Net.role != "host" and slot != Net.local_slot)
 		if prof == null:
 			card.title.text = "جایگاه %s" % Fa.num(slot + 1)
+			card.preview.visible = false
 			card.pet.text = "در انتظار بازیکن"
 			card.state.text = "خالی"
 			card.team.text = "تیم"
 		else:
 			card.title.text = ("میزبان" if slot == 0 else "بازیکن %s" % Fa.num(slot + 1)) + (" · شما" if slot == Net.my_index() else "")
-			card.pet.text = PetDB.get_pet(int(prof.pet)).display_name
+			card.preview.visible = true
+			var pet_id := int(prof.pet)
+			card.pet.text = PetDB.get_pet(pet_id).display_name
+			if int(card.last_pet) != pet_id:
+				card.preview.show_pet(PetDB.get_pet(pet_id), int(prof.get("stage", 1)), prof.get("cos", {}))
+				card.last_pet = pet_id
 			card.state.text = "آماده ✓" if prof.ready else "در حال انتخاب"
 			card.state.add_theme_color_override("font_color", Color(0.45, 1.0, 0.55) if prof.ready else UI.MUTED)
-			card.team.text = "تیم %s · %s" % [Fa.num(int(prof.team) + 1), SKINS[int(Net.lobby.team_colors[int(prof.team)])]]
+			card.team.text = "رنگ تیم: " + SKINS[clampi(int(prof.team), 0, 7)]
 	ready_button.text = "انصراف از آمادگی" if mine.ready else "آماده‌ام"
 	start_button.disabled = not Net.can_start()
 

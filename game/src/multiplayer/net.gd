@@ -10,7 +10,7 @@ signal rooms_changed
 
 const PORT := 24517
 const DISCOVERY_PORT := 24518
-const VERSION := 2
+const VERSION := 3
 const MAX_PLAYERS := 8
 const ALPHABET := "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
 const FAIR_LEVEL := 10

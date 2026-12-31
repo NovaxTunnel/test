@@ -1,12 +1,13 @@
 extends Node
-## Runs one match: simulation (offline / host) or mirroring (client).
+## Host simulates all fighters; remote peers only send inputs and render snapshots.
 
 var cfg: Dictionary
 var sim: BattleSim
 var view: BattleView
 var hud: BattleHud
-var ais := {} # fighter id -> AIController
+var ais := {}
 var local_id := -1
+var local_slot := 0
 var remote_id := -1
 var is_client := false
 var paused := false
@@ -20,6 +21,7 @@ var _finished := false
 func _ready() -> void:
 	cfg = Game.args
 	is_client = cfg.mode == "client"
+	local_slot = Net.local_slot if is_client else 0
 	sim = BattleSim.new()
 	sim.radius = ArenaDefs.RADIUS
 	sim.obstacles = ArenaDefs.obstacles(cfg.arena)
@@ -61,7 +63,6 @@ func _setup_offline() -> void:
 			var e: Dictionary = cfg.foe
 			var foe := sim.add_fighter(PetDB.get_pet(e.pet), 1, Vector2(0, -7), e.level, e.stage, e.alt)
 			var diff: int = cfg.difficulty
-			# Practice mode is a passive dummy: never attach an AI controller.
 			if cfg.mode != "practice":
 				ais[foe.id] = AIController.new(diff)
 			if diff == 0:
@@ -83,27 +84,40 @@ func _setup_offline() -> void:
 				sim.rounds_to_win = 2
 
 func _setup_network() -> void:
-	var spawns := [Vector2(0, 7), Vector2(0, -7)]
-	for i in 2:
-		var p: Dictionary = cfg.players[i]
-		var f := sim.add_fighter(PetDB.get_pet(p.pet), i, spawns[i], Net.FAIR_LEVEL, Net.FAIR_STAGE, p.alt)
-		view.cosmetics[f.id] = p.cos
-		if (i == 0) == (cfg.mode == "host"):
+	var roster: Array = cfg.get("players", [])
+	var count := maxi(2, roster.size())
+	var team_mode := bool(cfg.get("team_mode", false))
+	for slot in count:
+		var p: Variant = roster[slot]
+		if p == null or not p is Dictionary:
+			continue
+		var team := int(p.get("team", slot % 2)) if team_mode else slot % 2
+		var angle := TAU * float(slot) / float(count)
+		var spawn := Vector2(cos(angle), sin(angle)) * 7.2
+		var f := sim.add_fighter(PetDB.get_pet(int(p.pet)), team, spawn, int(p.get("level", Net.FAIR_LEVEL)), int(p.get("stage", Net.FAIR_STAGE)), bool(p.get("alt", false)))
+		f.set_meta("lobby_slot", slot)
+		view.cosmetics[f.id] = p.get("cos", {})
+		if slot == local_slot:
 			local_id = f.id
-		else:
+		elif slot == 0:
 			remote_id = f.id
+	var ai_count := clampi(int(cfg.get("ai_count", 0)), 0, 6)
+	var ai_pets: Array = cfg.get("ai_pets", [])
+	for i in ai_count:
+		var pet_id := int(ai_pets[i]) if i < ai_pets.size() else Net.FAIR_LEVEL % PetDB.count()
+		pet_id = clampi(pet_id, 0, PetDB.count() - 1)
+		var team := (i + count) % 2
+		var angle := TAU * float(count + i) / float(count + ai_count)
+		var f := sim.add_fighter(PetDB.get_pet(pet_id), team, Vector2(cos(angle), sin(angle)) * 7.2, Net.FAIR_LEVEL, Net.FAIR_STAGE, false)
+		ais[f.id] = AIController.new(int(cfg.get("difficulty", 1)))
 
 func _physics_process(delta: float) -> void:
 	if paused or _finished:
 		return
 	var me := sim.get_fighter(local_id)
-	# Survival waves spawn new fighters dynamically; register an AI for every new enemy.
-	for f in sim.fighters:
-		if f.team == 1 and not f.is_summon and not ais.has(f.id):
-			ais[f.id] = AIController.new(int(cfg.get("difficulty", 1)))
 	var mv := hud.move_vector()
 	if me and me.team == 1:
-		mv = -mv # that player's camera is rotated by 180 degrees
+		mv = -mv
 	var pressed := hud.take_presses()
 	var held := hud.held_bits()
 	if is_client:
@@ -116,12 +130,17 @@ func _physics_process(delta: float) -> void:
 		if f:
 			ais[id].update(sim, f, delta)
 	if cfg.mode == "host":
-		var r := sim.get_fighter(remote_id)
-		if r:
-			r.input = {"mv": Net.remote_input.mv, "btn": int(Net.remote_input.btn) | Net.remote_presses, "aim": Vector2.ZERO, "target": -1}
-			Net.remote_presses = 0
-		if not Net.remote_loaded and sim.state == "countdown" and sim.round_no == 1:
-			return # wait until the guest has loaded the arena
+		for slot in range(1, cfg.get("players", []).size()):
+			var prof: Variant = cfg.players[slot]
+			if prof == null:
+				continue
+			var f := _fighter_for_slot(slot)
+			if f == null:
+				continue
+			var inp := Net.input_for_slot(slot)
+			f.input = {"mv": inp.mv, "btn": int(inp.btn) | Net.take_presses(slot), "aim": Vector2.ZERO, "target": -1}
+		if not Net.all_loaded() and sim.state == "countdown" and sim.round_no == 1:
+			return
 	sim.step(delta)
 	_max_wave = maxi(_max_wave, sim.wave)
 	var events := sim.take_events()
@@ -131,24 +150,30 @@ func _physics_process(delta: float) -> void:
 			Net.send_events(events, sim.snapshot() if sim.state == "over" else [])
 		_send_t -= delta
 		if _send_t <= 0.0:
-			_send_t = 1.0 / 30.0
+			_send_t = 1.0 / 60.0
 			Net.send_snapshot(sim.snapshot())
 	_check_over(delta)
+
+func _fighter_for_slot(slot: int) -> Fighter:
+	var roster: Array = cfg.get("players", [])
+	if slot >= roster.size() or roster[slot] == null:
+		return null
+	for f in sim.fighters:
+		if not f.is_summon and f.pet.id == int(roster[slot].pet) and f.get_meta("lobby_slot", -1) == slot:
+			return f
+	return null
 
 func _client_step(delta: float, me: Fighter, mv: Vector2, held: int, pressed: int) -> void:
 	if pressed != 0:
 		Net.send_press(pressed)
-	_send_t -= delta
-	if _send_t <= 0.0:
-		_send_t = 1.0 / 30.0
-		Net.send_input(mv, held)
+	# Inputs are sent every physics tick for responsiveness; movement is unreliable-ordered.
+	Net.send_input(mv, held)
 	if Net.snapshot_serial != _serial and not Net.latest_snapshot.is_empty():
 		_serial = Net.snapshot_serial
 		sim.apply_snapshot(Net.latest_snapshot)
 		view.snapshot_age = 0.0
 	me = sim.get_fighter(local_id)
 	if me:
-		# Predict own movement, then ease toward the authoritative position.
 		if sim.state == "fight" and me.alive:
 			var speed := me.move_speed()
 			_pred_vel = _pred_vel.move_toward(mv.limit_length(1.0) * speed, me.accel() * delta)
@@ -216,9 +241,10 @@ func _finish() -> void:
 
 func toggle_pause() -> void:
 	if cfg.mode in ["host", "client"]:
-		return # a networked match cannot be frozen
+		return
 	paused = not paused
 	view.process_mode = Node.PROCESS_MODE_DISABLED if paused else Node.PROCESS_MODE_INHERIT
+
 func quit_match() -> void:
 	if cfg.mode in ["host", "client"]:
 		Net.leave()
@@ -231,9 +257,7 @@ func on_back() -> void:
 
 func on_peer_left() -> void:
 	if cfg.mode == "host":
-		if sim.state != "over":
-			sim.forfeit(1)
-			hud.banner("حریف از بازی خارج شد", 2.0)
+		hud.banner("یک بازیکن از بازی خارج شد", 2.0)
 	elif sim.state != "over":
 		_finished = true
 		hud.disconnected(Net.last_status)

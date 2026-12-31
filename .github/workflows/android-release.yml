@@ -57,7 +57,7 @@ jobs:
       - name: Export debug APK
         run: |
           mkdir -p build
-          godot --headless --path godot --export-debug "Android" build/fanoosban.apk
+          godot --headless --path godot --export-debug "Android" ../build/fanoosban.apk
           test -s build/fanoosban.apk
 
       - name: Publish APK directly to GitHub Release

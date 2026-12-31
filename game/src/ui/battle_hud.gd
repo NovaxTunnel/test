@@ -228,7 +228,7 @@ func _draw_hud() -> void:
 				canvas.draw_circle(Vector2(w / 2 - 130 - i * 30, 46), 10, Color(1.0, 0.35, 0.35) if sim.score[1 - my_team] > i else Color(1, 1, 1, 0.25))
 
 	# Joystick.
-	var origin := stick_origin if stick_finger >= 0 else Vector2(200, canvas.size.y - 160)
+	var origin := _fixed_stick_origin() if bool(Save.data.settings.get("stick_fixed", false)) else (stick_origin if stick_finger >= 0 else _fixed_stick_origin())
 	canvas.draw_circle(origin, 108, Color(0.1, 0.06, 0.25, 0.35))
 	canvas.draw_arc(origin, 108, 0, TAU, 48, Color(1, 1, 1, 0.45), 4, true)
 	canvas.draw_circle(origin + stick_value * 80.0, 48, Color(1, 1, 1, 0.75 if stick_finger >= 0 else 0.45))

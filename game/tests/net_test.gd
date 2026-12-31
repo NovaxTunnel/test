@@ -69,7 +69,7 @@ func run_client() -> void:
 	check(await wait_for(func(): return FileAccess.file_exists(code_file)), "code received")
 	var code := FileAccess.get_file_as_string(code_file)
 	check(Net.join(code, Net.profile(40)), "join room")
-	check(await wait_for(func(): return Net.lobby.players[0] != null), "lobby received")
+	check(await wait_for(func(): return Net.lobby.players.size() > 0 and Net.lobby.players[0] != null), "lobby received")
 	check(Net.lobby.players[0].pet == 5, "host pet visible")
 	await sleep(0.3)
 	var me := Net.profile(40)

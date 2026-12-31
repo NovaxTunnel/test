@@ -125,7 +125,7 @@ func host(prof: Dictionary, max_players := MAX_PLAYERS, port := PORT) -> bool:
 	roster.resize(host_player_count)
 	roster.fill(null)
 	roster[0] = _valid(prof)
-	lobby = {"players": roster, "arena": "forest", "ai_count": 0, "difficulty": 1, "team_mode": false, "team_colors": [0, 2]}
+	lobby = {"players": roster, "arena": "forest", "ai_count": 0, "difficulty": 1, "team_mode": false, "team_colors": [0, 1, 2, 3, 4, 5, 6, 7]}
 	_broadcast = PacketPeerUDP.new()
 	_broadcast.set_broadcast_enabled(true)
 	_status("اتاق ساخته شد؛ کد را برای دوستان بفرست.")
@@ -165,7 +165,7 @@ func leave() -> void:
 	remote_presses.clear()
 	in_match = false
 	_connect_timeout = 0.0
-	lobby = {"players": [], "arena": "forest", "ai_count": 0, "difficulty": 1, "team_mode": false, "team_colors": [0, 2]}
+	lobby = {"players": [], "arena": "forest", "ai_count": 0, "difficulty": 1, "team_mode": false, "team_colors": [0, 1, 2, 3, 4, 5, 6, 7]}
 	if _broadcast:
 		_broadcast.close()
 		_broadcast = null

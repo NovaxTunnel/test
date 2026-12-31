@@ -90,9 +90,10 @@ func _setup_network() -> void:
 	var count := maxi(2, roster.size())
 	var team_mode := bool(cfg.get("team_mode", false))
 	var team_ids: Array[int] = []
-	for p in roster:
+	for slot_index in roster.size():
+		var p: Variant = roster[slot_index]
 		if p is Dictionary:
-			var tid := int(p.get("team", 0)) if team_mode else roster.find(p)
+			var tid := int(p.get("team", 0)) if team_mode else slot_index
 			if not team_ids.has(tid):
 				team_ids.append(tid)
 	team_ids.sort()

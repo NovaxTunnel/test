@@ -10,7 +10,7 @@ signal rooms_changed
 
 const PORT := 24517
 const DISCOVERY_PORT := 24518
-const VERSION := 1
+const VERSION := 2\nconst MAX_PLAYERS := 8
 const ALPHABET := "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
 const FAIR_LEVEL := 10
 const FAIR_STAGE := 2
@@ -33,7 +33,7 @@ var last_status := ""
 var _broadcast: PacketPeerUDP
 var _listener: PacketPeerUDP
 var _timer := 0.0
-var _connect_timeout := 0.0
+var _connect_timeout := 0.0\nvar _join_profile := {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS

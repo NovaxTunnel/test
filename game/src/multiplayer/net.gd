@@ -23,7 +23,7 @@ var peer_id := 0
 var local_slot := 0
 var host_player_count := MAX_PLAYERS
 var peer_slots: Dictionary = {}
-var lobby: Dictionary = {"players": [], "arena": "forest", "ai_count": 0, "difficulty": 1, "team_mode": false, "team_colors": [0, 2]}
+var lobby: Dictionary = {"players": [], "arena": "forest", "ai_count": 0, "difficulty": 1, "team_mode": false, "team_colors": [0, 2, 3, 4, 5, 6, 7, 1]}
 var in_match := false
 var loaded_peers: Dictionary = {}
 var remote_inputs: Dictionary = {}
@@ -209,7 +209,7 @@ func _valid(prof: Variant) -> Dictionary:
 	var cos: Variant = prof.get("cos", {})
 	var p := profile(id, cos if cos is Dictionary else {}, bool(prof.get("alt", false)))
 	p.ready = bool(prof.get("ready", false))
-	p.team = clampi(int(prof.get("team", 0)), 0, 1)
+	p.team = clampi(int(prof.get("team", 0)), 0, 7)
 	p.level = clampi(int(prof.get("level", FAIR_LEVEL)), 1, 20)
 	p.stage = clampi(int(prof.get("stage", FAIR_STAGE)), 1, 3)
 	return p
@@ -294,7 +294,7 @@ func set_arena(id: String) -> void:
 func set_lobby_option(key: String, value: Variant) -> void:
 	if role != "host" or in_match:
 		return
-	if key in ["ai_count", "difficulty", "team_mode", "team_colors", "ai_pets"]:
+	if key in ["team_mode", "team_colors"]:
 		lobby[key] = value
 		for p in lobby.players:
 			if p != null:
@@ -304,7 +304,7 @@ func set_lobby_option(key: String, value: Variant) -> void:
 func assign_team(slot: int, team: int) -> void:
 	if role != "host" or slot < 0 or slot >= lobby.players.size() or lobby.players[slot] == null:
 		return
-	lobby.players[slot].team = clampi(team, 0, 1)
+	lobby.players[slot].team = clampi(team, 0, 7)
 	lobby.players[slot].ready = false
 	_sync_lobby()
 

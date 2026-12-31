@@ -223,9 +223,17 @@ func _draw_hud() -> void:
 			_text(center, "نبرد غول", 34, Color(1.0, 0.5, 0.4))
 		_:
 			_text(center, Fa.clock(sim.time_left), 40, Color.WHITE if sim.time_left > 15 else Color(1.0, 0.4, 0.35))
-			for i in sim.rounds_to_win:
-				canvas.draw_circle(Vector2(w / 2 + 130 + i * 30, 46), 10, Color(0.35, 0.95, 0.45) if sim.score[my_team] > i else Color(1, 1, 1, 0.25))
-				canvas.draw_circle(Vector2(w / 2 - 130 - i * 30, 46), 10, Color(1.0, 0.35, 0.35) if sim.score[1 - my_team] > i else Color(1, 1, 1, 0.25))
+			if sim.score.size() <= 2:
+				for i in sim.rounds_to_win:
+					canvas.draw_circle(Vector2(w / 2 + 130 + i * 30, 46), 10, Color(0.35, 0.95, 0.45) if sim.score[my_team] > i else Color(1, 1, 1, 0.25))
+					var foe_team := 1 - my_team
+					canvas.draw_circle(Vector2(w / 2 - 130 - i * 30, 46), 10, Color(1.0, 0.35, 0.35) if foe_team < sim.score.size() and sim.score[foe_team] > i else Color(1, 1, 1, 0.25))
+			else:
+				for team in sim.score.size():
+					var x := w / 2.0 + (float(team) - float(sim.score.size() - 1) * 0.5) * 42.0
+					var col: Color = BattleView.TEAM_PALETTE[team % BattleView.TEAM_PALETTE.size()]
+					for round_index in sim.rounds_to_win:
+						canvas.draw_circle(Vector2(x, 46 + round_index * 22), 8, col if sim.score[team] > round_index else Color(col.r, col.g, col.b, 0.22))
 
 	# Joystick.
 	var origin := _fixed_stick_origin() if bool(Save.data.settings.get("stick_fixed", false)) else (stick_origin if stick_finger >= 0 else _fixed_stick_origin())

@@ -18,7 +18,11 @@ func _ready() -> void:
 		sky.custom_minimum_size = Vector2(0, 18)
 		sky.color = a.horizon
 		box.add_child(sky)
-		var preview := MapPreview.new()\n\t\tpreview.arena_id = a.id\n\t\tpreview.custom_minimum_size = Vector2(220, 150)\n\t\tbox.add_child(preview)\n\t\tbox.add_child(UI.label(a.name, 30))
+		var preview := MapPreview.new()
+		preview.arena_id = a.id
+		preview.custom_minimum_size = Vector2(220, 150)
+		box.add_child(preview)
+		box.add_child(UI.label(a.name, 30))
 		var d := UI.paragraph(a.desc, 20, Color(0.93, 0.93, 1.0))
 		d.custom_minimum_size.y = 62
 		box.add_child(d)

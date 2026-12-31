@@ -95,6 +95,10 @@ func _physics_process(delta: float) -> void:
 	if paused or _finished:
 		return
 	var me := sim.get_fighter(local_id)
+	# Survival waves spawn new fighters dynamically; register an AI for every new enemy.
+	for f in sim.fighters:
+		if f.team == 1 and not f.is_summon and not ais.has(f.id):
+			ais[f.id] = AIController.new(int(cfg.get("difficulty", 1)))
 	var mv := hud.move_vector()
 	if me and me.team == 1:
 		mv = -mv # that player's camera is rotated by 180 degrees

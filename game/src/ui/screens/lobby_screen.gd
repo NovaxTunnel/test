@@ -33,15 +33,10 @@ func _ready() -> void:
 	arena_button = UI.button("انتخاب میدان", _open_arenas, UI.VIOLET, 24, Vector2(280, 64))
 	arena_button.disabled = Net.role != "host"
 	top.add_child(arena_button)
-	var opts := UI.panel()
-	v.add_child(opts)
-	var oh := UI.hbox(12)
 	team_mode_button = UI.button("تیمی" if Net.lobby.team_mode else "تکی", func():
-		Net.set_lobby_option("team_mode", not bool(Net.lobby.team_mode)), UI.GOLD, 24)
+		Net.set_lobby_option("team_mode", not bool(Net.lobby.team_mode)), UI.GOLD, 22, Vector2(150, 64))
 	team_mode_button.disabled = Net.role != "host"
-	oh.add_child(team_mode_button)
-	oh.add_child(UI.paragraph("در حالت تیمی، بازیکنانی که رنگ یکسان دارند هم‌تیمی‌اند. رنگ هر کارت را جداگانه انتخاب کنید تا تیم‌ها با اندازه‌های دلخواه ساخته شوند.", 20, UI.MUTED))
-	opts.add_child(oh)
+	top.add_child(team_mode_button)
 	var grid := GridContainer.new()
 	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", 12)
@@ -56,7 +51,7 @@ func _ready() -> void:
 		var title := UI.label("", 23, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 		box.add_child(title)
 		var preview := PetPreview.new()
-		preview.custom_minimum_size = Vector2(150, 150)
+		preview.custom_minimum_size = Vector2(180, 180)
 		box.add_child(preview)
 		var pet := UI.label("", 22, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 		box.add_child(pet)

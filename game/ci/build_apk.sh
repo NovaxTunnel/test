@@ -1,17 +1,37 @@
 #!/usr/bin/env bash
-# Exports a signed Android APK. Used by GitHub Actions and local builds.
-# Required: GODOT (binary path), ANDROID_HOME, JAVA_HOME, export templates installed.
-# Optional signing (GitHub Secrets): ANDROID_KEYSTORE_BASE64, ANDROID_KEY_ALIAS,
-# ANDROID_KEY_PASSWORD. Without them a throwaway key is used and the file is
-# labelled "testkey": it installs, but cannot update a differently signed copy.
+# Exports an Android APK signed with the permanent release keystore.
+# Required GitHub Secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEY_ALIAS,
+# ANDROID_KEY_PASSWORD. Never publish an APK with a temporary signing key.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${GODOT:?set GODOT to the Godot binary}"
 : "${ANDROID_HOME:?}"
 : "${JAVA_HOME:?}"
 
+# Fail closed: all permanent signing secrets must be present.
+for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+  if [ -z "${!name:-}" ]; then
+    echo "::error::Required GitHub Secret $name is missing. Configure all Android signing secrets before building."
+    exit 1
+  fi
+done
+
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
+
+# Decode and validate the permanent keystore before exporting.
+if ! printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$WORK/key.jks"; then
+  echo "::error::ANDROID_KEYSTORE_BASE64 is not valid Base64."
+  exit 1
+fi
+if [ ! -s "$WORK/key.jks" ]; then
+  echo "::error::Decoded Android keystore is empty."
+  exit 1
+fi
+if ! "$JAVA_HOME/bin/keytool" -list -keystore "$WORK/key.jks" -storepass "$ANDROID_KEY_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null 2>&1; then
+  echo "::error::Keystore, alias, or password is invalid. Check the three Android signing secrets."
+  exit 1
+fi
 
 SETTINGS="${XDG_CONFIG_HOME:-$HOME/.config}/godot/editor_settings-4.4.tres"
 mkdir -p "$(dirname "$SETTINGS")"
@@ -21,20 +41,10 @@ fi
 sed -i '/^export\/android\/\(android_sdk_path\|java_sdk_path\|debug_keystore\)/d' "$SETTINGS"
 printf 'export/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" >> "$SETTINGS"
 
-if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] && [ -n "${ANDROID_KEY_ALIAS:-}" ] && [ -n "${ANDROID_KEY_PASSWORD:-}" ]; then
-  echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$WORK/key.jks"
-  export GODOT_ANDROID_KEYSTORE_RELEASE_USER="$ANDROID_KEY_ALIAS"
-  export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$ANDROID_KEY_PASSWORD"
-  LABEL="release"
-else
-  echo "::warning::Signing secrets are not configured; signing with a temporary test key."
-  "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$WORK/key.jks" -storepass petarena-test -keypass petarena-test \
-    -alias testkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Pet Arena Test" >/dev/null 2>&1
-  export GODOT_ANDROID_KEYSTORE_RELEASE_USER="testkey"
-  export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="petarena-test"
-  LABEL="testkey"
-fi
 export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$WORK/key.jks"
+export GODOT_ANDROID_KEYSTORE_RELEASE_USER="$ANDROID_KEY_ALIAS"
+export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$ANDROID_KEY_PASSWORD"
+LABEL="release"
 
 mkdir -p build
 rm -f build/*.apk build/*.idsig

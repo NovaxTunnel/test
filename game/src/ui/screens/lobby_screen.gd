@@ -118,7 +118,7 @@ func _open_ai_picker() -> void:
 	picker = Control.new()
 	var v := UI.page(picker, "پت هوش مصنوعی شماره %s" % Fa.num(selected_ai + 1), func(): picker.queue_free())
 	var pets: Array = Net.lobby.get("ai_pets", [])
-	var current := int(pets[selected_ai]) if selected_ai < pets.size() else Save.data.selected
+	var current: int = int(pets[selected_ai]) if selected_ai < pets.size() else int(Save.data.selected)
 	var browser := PetBrowser.new().setup(current, {"columns": 8, "show_lock": false})
 	browser.picked.connect(func(id):
 		var selected: Array = Net.lobby.get("ai_pets", []).duplicate()

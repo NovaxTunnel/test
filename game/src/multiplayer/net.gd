@@ -107,7 +107,7 @@ static func local_ip() -> String:
 	return best if best != "" else "127.0.0.1"
 
 static func profile(pet_id: int, cosmetic := {}, alt := false) -> Dictionary:
-	return {"pet": pet_id, "cos": cosmetic, "alt": alt, "ready": false, "team": 0}
+	return {"pet": pet_id, "cos": cosmetic, "alt": alt, "ready": false, "team": 0, "level": 1, "stage": 1}
 
 func host(prof: Dictionary, max_players := MAX_PLAYERS, port := PORT) -> bool:
 	leave()
@@ -292,7 +292,7 @@ func set_arena(id: String) -> void:
 func set_lobby_option(key: String, value: Variant) -> void:
 	if role != "host" or in_match:
 		return
-	if key in ["ai_count", "difficulty", "team_mode", "team_colors"]:
+	if key in ["ai_count", "difficulty", "team_mode", "team_colors", "ai_pets"]:
 		lobby[key] = value
 		for p in lobby.players:
 			if p != null:

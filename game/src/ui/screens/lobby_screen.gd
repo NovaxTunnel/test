@@ -38,6 +38,7 @@ func _ready() -> void:
 	var oh := UI.hbox(12)
 	team_mode_button = UI.button("تیمی" if Net.lobby.team_mode else "تکی", func():
 		Net.set_lobby_option("team_mode", not bool(Net.lobby.team_mode)), UI.GOLD, 24)
+	team_mode_button.disabled = Net.role != "host"
 	oh.add_child(team_mode_button)
 	oh.add_child(UI.paragraph("در حالت تیمی، بازیکنانی که رنگ یکسان دارند هم‌تیمی‌اند. رنگ هر کارت را جداگانه انتخاب کنید تا تیم‌ها با اندازه‌های دلخواه ساخته شوند.", 20, UI.MUTED))
 	opts.add_child(oh)

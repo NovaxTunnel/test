@@ -66,7 +66,7 @@ static func encode_code(ip: String, tok: int) -> String:
 	var out := ""
 	for i in 7:
 		out = ALPHABET[v % 62] + out
-		v /= 62
+		v = int(v / 62)
 	return out
 
 static func decode_code(text: String) -> Dictionary:
@@ -146,7 +146,7 @@ func join(text: String, prof: Dictionary, port := PORT) -> bool:
 		return false
 	multiplayer.multiplayer_peer = peer
 	role = "client"
-	code = text.strip_edges().to_upper()
+	code = text.strip_edges()
 	token = target.token
 	_join_profile = _valid(prof)
 	_connect_timeout = 8.0

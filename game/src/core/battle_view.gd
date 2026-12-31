@@ -4,6 +4,8 @@ extends Node3D
 ## Purely presentational; it never changes the simulation.
 
 var sim: BattleSim
+var team_colors: Array = [0, 2]
+const TEAM_PALETTE := [Color(0.25, 0.8, 1.0, 0.9), Color(1.0, 0.3, 0.3, 0.9), Color(0.72, 0.38, 1.0, 0.9), Color(1.0, 0.82, 0.2, 0.9), Color(0.3, 1.0, 0.45, 0.9), Color(1.0, 0.55, 0.2, 0.9), Color(1.0, 0.4, 0.75, 0.9), Color(0.25, 1.0, 0.85, 0.9)]
 var local_id := -1
 var arena: ArenaBuilder
 var camera: Camera3D
@@ -218,11 +220,8 @@ func _add_model(f: Fighter) -> void:
 	node.position = world(f.pos)
 	node.rotation.y = atan2(f.facing.x, f.facing.y)
 	add_child(node)
-	var col := Color(0.25, 0.8, 1.0, 0.85) if f.team == 0 else Color(1.0, 0.3, 0.3, 0.85)
-	if sim_local_team() == 1:
-		col = Color(1.0, 0.3, 0.3, 0.85) if f.team == 0 else Color(0.25, 0.8, 1.0, 0.85)
-	if f.id == local_id:
-		col = Color(0.3, 1.0, 0.45, 0.95)
+	var palette_index := int(team_colors[clampi(f.team, 0, team_colors.size() - 1)]) if not team_colors.is_empty() else f.team
+	var col: Color = TEAM_PALETTE[clampi(palette_index, 0, TEAM_PALETTE.size() - 1)]
 	var ring := _mi(_torus(f.radius * 1.15, f.radius * 1.35), mat(col))
 	add_child(ring)
 	var c := Elements.color(f.pet.element)

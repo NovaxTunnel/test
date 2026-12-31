@@ -1,5 +1,10 @@
 name: PET ARENA Android APK
 
+# Serialize release uploads to prevent concurrent asset replacement.
+concurrency:
+  group: pet-arena-android-release-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -78,7 +83,12 @@ jobs:
           APK="$(find game/build -maxdepth 1 -type f -name '*.apk' -print -quit)"
           test -n "$APK" && test -s "$APK"
           if gh release view android-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload android-latest "$APK" --repo "$GITHUB_REPOSITORY" --clobber
+            for attempt in 1 2 3; do
+              if gh release upload android-latest "$APK" --repo "$GITHUB_REPOSITORY" --clobber; then exit 0; fi
+              sleep $((attempt * 5))
+            done
+            echo "::error::Could not replace APK asset after three attempts"
+            exit 1
           else
             gh release create android-latest "$APK" --repo "$GITHUB_REPOSITORY" --title "PET ARENA: LEGENDS - Latest Android APK" --notes "Latest successful Android build from main. Install the APK on an Android device."
           fi

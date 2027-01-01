@@ -289,11 +289,13 @@ func test_save() -> void:
 	check(Save.daily().list.size() == 3, "three daily challenges")
 
 func test_room_codes() -> void:
-	for ip in ["192.168.43.1", "10.0.0.7", "172.20.10.4", "255.255.255.254"]:
-		var code := Net.encode_code(ip, 201)
-		var d := Net.decode_code(code.to_lower())
-		check(code.length() == 8 and d.ip == ip and d.token == 201, "room code round trip " + ip)
-	check(Net.decode_code("abc").is_empty() and Net.decode_code("OOOOOOOO").is_empty(), "bad codes rejected")
+	var seen := {}
+	for i in 100:
+		var short_code: String = Net.make_room_code()
+		check(short_code.length() == 3, "room code has three letters")
+		check(short_code.is_valid_identifier(), "room code uses letters only")
+		seen[short_code] = true
+	check(seen.size() > 80, "room codes have enough variation")
 
 func test_arenas() -> void:
 	check(ArenaDefs.LIST.size() >= 12, "twelve arenas")

@@ -42,7 +42,7 @@ func run_host() -> void:
 	DirAccess.remove_absolute(code_file)
 	check(Net.host(Net.profile(5)), "create room")
 	var f := FileAccess.open(code_file + ".tmp", FileAccess.WRITE)
-	f.store_string(Net.code)
+	f.store_string(JSON.stringify({"code": Net.code, "ip": Net.local_ip(), "token": Net.token}))
 	f.close()
 	DirAccess.rename_absolute(code_file + ".tmp", code_file)
 	check(await wait_for(func(): return Net.lobby.players[1] != null), "guest joined")
@@ -67,7 +67,9 @@ func run_host() -> void:
 
 func run_client() -> void:
 	check(await wait_for(func(): return FileAccess.file_exists(code_file)), "code received")
-	var code := FileAccess.get_file_as_string(code_file)
+	var room: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(code_file))
+	var code: String = str(room.get("code", ""))
+	Net.rooms[code] = {"ip": str(room.get("ip", "127.0.0.1")), "token": int(room.get("token", -1)), "seen": Time.get_ticks_msec()}
 	check(Net.join(code, Net.profile(40)), "join room")
 	check(await wait_for(func(): return Net.lobby.players.size() > 0 and Net.lobby.players[0] != null), "lobby received")
 	check(Net.lobby.players[0].pet == 5, "host pet visible")

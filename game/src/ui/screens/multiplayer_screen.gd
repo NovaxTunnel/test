@@ -1,114 +1,104 @@
 extends Control
 
+var page: VBoxContainer
+var body: VBoxContainer
 var status: Label
 var code_edit: LineEdit
 var rooms_box: VBoxContainer
 var player_count := 4
-var count_label: Label
-var team_mode := false
-var team_mode_button: Button
+var selected_team_mode := false
+var step := "home"
 
 func _ready() -> void:
 	Net.leave()
-	var v := UI.page(self, "بازی محلی روی وای‌فای", on_back)
-	var compact := get_viewport_rect().size.x < 1050.0
-	var body_scroll := ScrollContainer.new()
-	body_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	body_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_child(body_scroll)
-	var body := UI.vbox(12 if compact else 16)
+	page = UI.page(self, "بازی با دوستان", on_back)
+	body = UI.vbox(18)
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body_scroll.add_child(body)
-	body.add_child(UI.paragraph("همه‌ی گوشی‌ها باید به یک وای‌فای یا هات‌اسپات وصل باشند. اینترنت لازم نیست.", 18 if compact else 24))
-	rooms_box = UI.vbox(6)
-	if compact:
-		body.add_child(UI.label("اتاق‌های پیدا‌شده در شبکه:", 20, UI.MUTED))
-		var room_scroll := UI.scroll(rooms_box)
-		room_scroll.custom_minimum_size.y = 90
-		room_scroll.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		body.add_child(room_scroll)
-	var count_row: Container = GridContainer.new() if compact else UI.hbox(12)
-	if compact:
-		(count_row as GridContainer).columns = 4
-	else:
-		(count_row as HBoxContainer).alignment = BoxContainer.ALIGNMENT_CENTER
-	body.add_child(count_row)
-	count_label = UI.label("ظرفیت اتاق: ۴ نفر", 22 if compact else 28, UI.GOLD)
-	count_row.add_child(count_label)
-	for n in range(2, 9):
-		count_row.add_child(UI.button(Fa.num(n), func(): _set_player_count(n), UI.BLUE, 20 if compact else 24, Vector2(76, 54) if compact else Vector2(180, 76)))
-
-	var mode_row := UI.hbox(12)
-	mode_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	body.add_child(mode_row)
-	mode_row.add_child(UI.label("قانون بازی:", 24, UI.GOLD))
-	team_mode_button = UI.button("تکی", func():
-		team_mode = not team_mode
-		team_mode_button.text = "تیمی" if team_mode else "تکی"
-	, UI.VIOLET, 24)
-	mode_row.add_child(team_mode_button)
-	# On phones the two panels must stack vertically; a horizontal row
-	# places the join panel outside the visible viewport.
-	var row: BoxContainer = UI.vbox(18) if compact else UI.hbox(24)
-	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_child(row)
-	var host_panel := UI.panel()
-	host_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if compact:
-		host_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	row.add_child(host_panel)
-	var h := UI.vbox(18)
-	host_panel.add_child(h)
-	h.add_child(UI.label("میزبان", 34, UI.GOLD))
-	h.add_child(UI.paragraph("ظرفیت را انتخاب کن، اتاق بساز و کد را برای دوستانت بفرست.", 24))
-	h.add_child(UI.spacer())
-	h.add_child(UI.button("ساخت اتاق", func():
-		if Net.host(_profile(), player_count):
-			Net.set_lobby_option("team_mode", team_mode)
-			Game.goto("lobby")
-		else:
-			Audio.ui("error")
-	, UI.PINK, 40, Vector2(340, 110)))
-	var join_panel := UI.panel()
-	join_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if compact:
-		join_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	row.add_child(join_panel)
-	if compact:
-		row.move_child(join_panel, 0)
-	var j := UI.vbox(14)
-	join_panel.add_child(j)
-	j.add_child(UI.label("پیوستن به اتاق", 34, UI.GOLD))
-	code_edit = LineEdit.new()
-	code_edit.placeholder_text = "کد ۳ حرفی اتاق"
-	code_edit.max_length = 3
-	code_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	code_edit.custom_minimum_size.y = 62 if compact else 76
-	code_edit.add_theme_font_size_override("font_size", 28 if compact else 36)
-	var room_scroll := UI.scroll(rooms_box)
-	room_scroll.custom_minimum_size.y = 116 if compact else 150
-	room_scroll.size_flags_vertical = Control.SIZE_SHRINK_BEGIN if compact else Control.SIZE_EXPAND_FILL
-	j.add_child(code_edit)
-	j.add_child(UI.button("پیوستن", func(): _join(code_edit.text), UI.BLUE, 30 if compact else 36, Vector2(280, 72) if compact else Vector2(340, 90)))
-	if not compact:
-		j.add_child(UI.label("اتاق‌های پیدا‌شده در شبکه:", 24, UI.MUTED))
-		j.add_child(room_scroll)
-	status = UI.label("", 28, Color(1.0, 0.75, 0.75), HORIZONTAL_ALIGNMENT_CENTER)
-	body.add_child(status)
+	page.add_child(body)
+	status = UI.label("", 24, Color(1.0, 0.75, 0.75), HORIZONTAL_ALIGNMENT_CENTER)
+	page.add_child(status)
 	Net.status_changed.connect(_on_status)
 	Net.lobby_changed.connect(_on_lobby)
 	Net.rooms_changed.connect(_rooms)
 	Net.start_discovery()
-	_rooms()
+	_render()
 
-func _set_player_count(value: int) -> void:
-	player_count = clampi(value, 2, 8)
-	count_label.text = "ظرفیت اتاق: %s نفر" % Fa.num(player_count)
+func _clear_body() -> void:
+	for child in body.get_children():
+		child.queue_free()
 
-func _exit_tree() -> void:
-	Net.stop_discovery()
+func _render() -> void:
+	_clear_body()
+	match step:
+		"home":
+			body.add_child(UI.spacer())
+			body.add_child(UI.button("ساخت اتاق", func():
+				step = "count"
+				_render(), UI.PINK, 36, Vector2(420, 100)))
+			body.add_child(UI.button("جوین شدن", func():
+				step = "join"
+				_render(), UI.BLUE, 36, Vector2(420, 100)))
+			body.add_child(UI.spacer())
+		"count":
+			body.add_child(UI.label("چند نفره؟", 36, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+			var grid := GridContainer.new()
+			grid.columns = 4
+			grid.add_theme_constant_override("h_separation", 12)
+			grid.add_theme_constant_override("v_separation", 12)
+			body.add_child(grid)
+			for n in range(2, 9):
+				var count := n
+				var b := UI.button(Fa.num(count) + " نفر", func():
+					player_count = count
+					_render(), UI.BLUE, 27, Vector2(150, 76))
+				b.modulate = Color.WHITE if player_count == count else Color(0.7, 0.7, 0.78)
+				grid.add_child(b)
+			body.add_child(UI.label("ظرفیت انتخاب‌شده: %s نفر" % Fa.num(player_count), 26, UI.MUTED, HORIZONTAL_ALIGNMENT_CENTER))
+			body.add_child(UI.button("تأیید", func():
+				step = "team"
+				_render(), UI.GREEN, 32, Vector2(300, 82)))
+		"team":
+			body.add_child(UI.label("نوع مسابقه را انتخاب کن", 34, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+			var row := UI.hbox(16)
+			row.alignment = BoxContainer.ALIGNMENT_CENTER
+			body.add_child(row)
+			var solo := UI.button("تکی", func():
+				selected_team_mode = false
+				_render(), UI.BLUE, 32, Vector2(220, 86))
+			var team := UI.button("تیمی", func():
+				selected_team_mode = true
+				_render(), UI.VIOLET, 32, Vector2(220, 86))
+			solo.modulate = Color.WHITE if not selected_team_mode else Color(0.65, 0.65, 0.72)
+			team.modulate = Color.WHITE if selected_team_mode else Color(0.65, 0.65, 0.72)
+			row.add_child(solo)
+			row.add_child(team)
+			body.add_child(UI.label("انتخاب: " + ("تیمی" if selected_team_mode else "تکی"), 26, UI.MUTED, HORIZONTAL_ALIGNMENT_CENTER))
+			body.add_child(UI.button("تأیید و ساخت اتاق", _create_room, UI.GREEN, 30, Vector2(360, 84)))
+		"join":
+			body.add_child(UI.label("کد سه‌رقمی اتاق را وارد کن", 32, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER))
+			code_edit = LineEdit.new()
+			code_edit.placeholder_text = "مثلاً ۴۲۷"
+			code_edit.max_length = 3
+			code_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
+			code_edit.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
+			code_edit.custom_minimum_size.y = 76
+			code_edit.add_theme_font_size_override("font_size", 36)
+			body.add_child(code_edit)
+			body.add_child(UI.button("پیوستن به اتاق", func(): _join(code_edit.text), UI.BLUE, 30, Vector2(340, 82)))
+			body.add_child(UI.label("اتاق‌های پیدا‌شده در همین شبکه", 24, UI.MUTED))
+			rooms_box = UI.vbox(8)
+			var scroll := UI.scroll(rooms_box)
+			scroll.custom_minimum_size.y = 120
+			body.add_child(scroll)
+			_rooms()
+
+func _create_room() -> void:
+	if Net.host(_profile(), player_count):
+		Net.set_lobby_option("team_mode", selected_team_mode)
+		Game.goto("lobby")
+	else:
+		Audio.ui("error")
 
 func _profile() -> Dictionary:
 	var id: int = Save.data.selected
@@ -118,24 +108,31 @@ func _profile() -> Dictionary:
 	p.stage = Save.pet_stage(id)
 	return p
 
-func _join(code: String) -> void:
-	if not Net.join(code, _profile()):
+func _join(value: String) -> void:
+	var numeric := value.strip_edges()
+	if numeric.length() != 3 or not numeric.is_valid_int():
+		_on_status("کد باید دقیقاً سه رقم باشد.")
+		Audio.ui("error")
+		return
+	if not Net.join(numeric, _profile()):
 		Audio.ui("error")
 
 func _rooms() -> void:
-	for c in rooms_box.get_children():
-		c.queue_free()
+	if not is_instance_valid(rooms_box):
+		return
+	for child in rooms_box.get_children():
+		child.queue_free()
 	if Net.rooms.is_empty():
-		rooms_box.add_child(UI.label("در حال جست‌وجو…", 22, UI.MUTED))
-	for room_code in Net.rooms:
-		rooms_box.add_child(UI.button("ورود به اتاق " + room_code, func(): _join(room_code), UI.GREEN, 26))
+		rooms_box.add_child(UI.label("هنوز اتاقی پیدا نشده است…", 20, UI.MUTED))
+		return
+	for room_code in Net.rooms.keys():
+		var code := str(room_code)
+		rooms_box.add_child(UI.button("پیوستن به اتاق " + code, func(): _join(code), UI.GREEN, 24))
 
-func _on_status(text: String) -> void:
-	status.text = text
+func _on_status(message: String) -> void:
+	status.text = message
 
 func _on_lobby() -> void:
-	# Defer scene replacement until the incoming RPC/signal has fully returned.
-	# This avoids freeing this screen from inside its own signal callback.
 	if Net.role == "client" and not Net.lobby.players.is_empty() and Net.lobby.players[0] != null:
 		call_deferred("_enter_joined_lobby")
 
@@ -150,5 +147,10 @@ func _enter_joined_lobby() -> void:
 		Game.goto("lobby")
 
 func on_back() -> void:
+	if step != "home":
+		step = "home"
+		status.text = ""
+		_render()
+		return
 	Net.leave()
 	Game.goto("menu")

@@ -1,51 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
 <defs>
-<linearGradient id="b" x2="0.8" y2="1"><stop stop-color="#153c76"/><stop offset=".55" stop-color="#34226f"/><stop offset="1" stop-color="#10142f"/></linearGradient>
-<linearGradient id="i" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#a8eaff"/><stop offset="1" stop-color="#478de5"/></linearGradient>
-<linearGradient id="f" x2="0" y2="1"><stop stop-color="#fff1a4"/><stop offset=".55" stop-color="#ffad38"/><stop offset="1" stop-color="#df4938"/></linearGradient>
-<linearGradient id="d" x2="0" y2="1"><stop stop-color="#a4ffe0"/><stop offset=".55" stop-color="#36c8b3"/><stop offset="1" stop-color="#176f9d"/></linearGradient>
-<linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff4b3"/><stop offset="1" stop-color="#d98b2a"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#36a5ff"/><stop offset=".48" stop-color="#6255bd"/><stop offset="1" stop-color="#171c4c"/></linearGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#9caed1"/><stop offset="1" stop-color="#384d80"/></linearGradient>
+ <linearGradient id="fur" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dceaff"/><stop offset="1" stop-color="#8eacd9"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#55eaff"/><stop offset="1" stop-color="#1769d2"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff8a79"/><stop offset="1" stop-color="#c92e52"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff2a2"/><stop offset="1" stop-color="#d68a27"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="20"/></filter>
 </defs>
-<rect width="1024" height="1024" rx="210" fill="url(#b)"/>
-<circle cx="512" cy="450" r="390" fill="#42caff" opacity=".12"/>
-<g fill="none" stroke="#9bdcff" stroke-width="14" opacity=".55"><path d="M75 530V340Q75 150 265 150H759Q949 150 949 340V530"/><path d="M145 500V360Q145 220 285 220H739Q879 220 879 360V500"/></g>
-<g fill="#e9b65a"><path d="M120 250h95v190h-95zM809 250h95v190h-95z"/><path d="M512 100l65 80H447z"/></g>
-<ellipse cx="512" cy="830" rx="405" ry="100" fill="#080d24" opacity=".7"/>
-<path d="M110 790Q512 660 914 790L860 900Q512 990 164 900Z" fill="#253d72" stroke="#8bdcff" stroke-width="16"/>
-<path d="M165 820Q512 715 859 820" fill="none" stroke="#f4cb73" stroke-width="14"/>
-<!-- left fire companion -->
-<g transform="translate(245 540)">
-<path d="M-125 50Q-220 -60 -145 -165L-60 -125L-15 -240L45 -130L135 -190Q205 -65 125 65L100 195H-105Z" fill="url(#f)" stroke="#8e3f40" stroke-width="15"/>
-<ellipse cy="35" rx="125" ry="145" fill="#f3a34d" stroke="#8e3f40" stroke-width="15"/>
-<ellipse cx="-45" cy="20" rx="18" ry="27" fill="#3c2a43"/><ellipse cx="45" cy="20" rx="18" ry="27" fill="#3c2a43"/>
-<path d="M-25 78Q0 98 25 78Q15 125 0 128Q-15 125 -25 78" fill="#583044"/>
-<path d="M-90 160Q0 215 90 160L112 240H-112Z" fill="#b53e57" stroke="#6b2947" stroke-width="12"/>
-<path d="M0 166l43 45-43 43-43-43z" fill="url(#g)" stroke="#fff1b1" stroke-width="8"/>
+<rect width="1024" height="1024" rx="205" fill="url(#sky)"/>
+<circle cx="510" cy="390" r="360" fill="#a7f2ff" opacity=".14"/>
+<g fill="#fff" opacity=".7"><path d="M90 245q50-65 110 0q70-90 140 0q45 45-20 55H125q-65-5-35-55z"/><path d="M710 190q45-60 90 0q65-75 120 0q45 45-15 55H735q-55-5-25-55z"/></g>
+<path d="M0 585L160 430 265 540 410 360 570 535 720 395 1024 610V1024H0Z" fill="#293d70" opacity=".75"/>
+<g fill="#1c315d" stroke="#b2c6ed" stroke-width="18">
+ <path d="M55 610V340L160 255 265 340V610Z"/><path d="M760 610V340L865 255 970 340V610Z"/>
+ <path d="M90 355H230M795 355H935" fill="none"/>
 </g>
-<!-- right dragon -->
-<g transform="translate(778 535)">
-<path d="M-40 30Q-195 -80 -145 -210Q-55 -165 -8 -85Q70 -200 150 -145Q130 -25 60 40" fill="#197f9c" stroke="#104e7b" stroke-width="16"/>
-<path d="M-95 -40L-125 -185L-20 -125L12 -245L65 -125L145 -165L115 -20" fill="url(#d)" stroke="#104e7b" stroke-width="15" stroke-linejoin="round"/>
-<ellipse cy="50" rx="125" ry="145" fill="url(#d)" stroke="#104e7b" stroke-width="15"/>
-<path d="M-90 40Q0 90 90 40L68 145Q0 195 -68 145Z" fill="#d9fff1"/>
-<ellipse cx="-48" cy="8" rx="18" ry="26" fill="#302b67"/><ellipse cx="48" cy="8" rx="18" ry="26" fill="#302b67"/>
-<path d="M-28 85Q0 105 28 85" fill="none" stroke="#15546b" stroke-width="12" stroke-linecap="round"/>
-<path d="M-88 168Q0 212 88 168L112 240H-112Z" fill="#155b80" stroke="#104e7b" stroke-width="12"/>
-<path d="M0 172l42 44-42 44-42-44z" fill="url(#g)" stroke="#fff1b1" stroke-width="8"/>
+<path d="M0 680Q512 570 1024 680V1024H0Z" fill="#203b66"/>
+<path d="M0 810Q512 700 1024 810" fill="none" stroke="#f3c46d" stroke-width="22" opacity=".9"/>
+<ellipse cx="512" cy="900" rx="330" ry="65" fill="#070e2d" opacity=".7" filter="url(#shadow)"/>
+<path d="M130 850Q512 720 894 850L850 970Q512 1040 174 970Z" fill="url(#stone)" stroke="#9bdcff" stroke-width="16"/>
+<path d="M175 875Q512 765 849 875" fill="none" stroke="#f4d17c" stroke-width="15"/>
+<!-- heroic wolf mascot -->
+<g transform="translate(512 540)">
+ <!-- tail -->
+ <path d="M-130 270Q-310 260 -330 120Q-285 70 -230 125Q-190 160 -130 165Z" fill="url(#fur)" stroke="#506caa" stroke-width="18"/>
+ <path d="M-300 130Q-255 115 -225 170Q-250 225 -305 205Z" fill="#fff"/>
+ <!-- ears -->
+ <path d="M-185 -105L-220 -365Q-90 -310 -35 -195L35 -195Q90 -310 220 -365L185 -105" fill="url(#fur)" stroke="#506caa" stroke-width="20" stroke-linejoin="round"/>
+ <path d="M-174 -160L-190 -300L-95 -218Z M174 -160L190 -300L95 -218Z" fill="#ee8e9c"/>
+ <!-- body -->
+ <path d="M-185 70Q-220 185 -190 350L-130 410H130L190 350Q220 185 185 70Z" fill="url(#fur)" stroke="#506caa" stroke-width="20"/>
+ <path d="M-120 290Q-150 370 -120 435L-55 435L-30 320M120 290Q150 370 120 435L55 435L30 320" fill="#d7e6fa" stroke="#506caa" stroke-width="16"/>
+ <!-- head -->
+ <path d="M-215 -95Q-190 -250 0 -255Q190 -250 215 -95Q235 85 120 175Q0 245 -120 175Q-235 85 -215 -95Z" fill="url(#fur)" stroke="#506caa" stroke-width="20"/>
+ <path d="M-170 -85Q-95 -145 -30 -80M30 -80Q95 -145 170 -85" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+ <!-- eyes -->
+ <path d="M-150 -42Q-95 -110 -35 -55Q-45 35 -105 40Q-150 20 -150 -42Z" fill="#fff"/>
+ <path d="M150 -42Q95 -110 35 -55Q45 35 105 40Q150 20 150 -42Z" fill="#fff"/>
+ <ellipse cx="-92" cy="-20" rx="28" ry="39" fill="url(#blue)"/><ellipse cx="92" cy="-20" rx="28" ry="39" fill="url(#blue)"/>
+ <circle cx="-82" cy="-34" r="11" fill="#fff"/><circle cx="102" cy="-34" r="11" fill="#fff"/>
+ <!-- muzzle -->
+ <path d="M-72 52Q0 20 72 52Q82 135 0 150Q-82 135 -72 52Z" fill="#fff"/>
+ <path d="M-28 55Q0 30 28 55Q23 83 0 86Q-23 83 -28 55Z" fill="#28385d"/>
+ <path d="M-45 112Q0 145 45 112" fill="none" stroke="#9d4866" stroke-width="13" stroke-linecap="round"/>
+ <!-- scarf -->
+ <path d="M-165 160Q0 215 165 160L140 230Q0 285 -140 230Z" fill="url(#red)" stroke="#87324f" stroke-width="13"/>
+ <path d="M-145 195Q-300 190 -350 285Q-250 315 -125 250Z" fill="#e94a5f" stroke="#87324f" stroke-width="12"/>
+ <!-- medal -->
+ <path d="M0 205L75 250L58 345L0 380L-58 345L-75 250Z" fill="url(#gold)" stroke="#9b6728" stroke-width="15"/>
+ <path d="M0 260q-30-42-48-8q-18 34 48 76q66-42 48-76q-18-34-48 8Z" fill="#fff0ad"/>
 </g>
-<!-- central ice fox -->
-<g transform="translate(512 610)">
-<path d="M-155 -75L-195 -305L-65 -220L0 -345L65 -220L195 -305L155 -75" fill="url(#i)" stroke="#477fca" stroke-width="18" stroke-linejoin="round"/>
-<path d="M-130 -115L-145 -245L-70 -185Z M130 -115L145 -245L70 -185Z" fill="#42caff"/>
-<ellipse cy="25" rx="180" ry="205" fill="url(#i)" stroke="#477fca" stroke-width="18"/>
-<path d="M-130 110Q-230 225 -150 285Q-30 260 15 170Q100 295 200 245Q245 175 130 80Q65 130 0 135Q-65 130 -130 110" fill="#effdff" stroke="#70b8f4" stroke-width="15"/>
-<path d="M-90 -25Q-45 -65 -12 -25M12 -25Q45 -65 90 -25" fill="none" stroke="#4a78b8" stroke-width="14" stroke-linecap="round"/>
-<ellipse cx="-62" cy="10" rx="25" ry="34" fill="#1377c7"/><ellipse cx="62" cy="10" rx="25" ry="34" fill="#1377c7"/>
-<circle cx="-55" cy="0" r="9" fill="#fff"/><circle cx="69" cy="0" r="9" fill="#fff"/>
-<path d="M-20 66Q0 82 20 66Q12 95 0 100Q-12 95 -20 66" fill="#354a75"/>
-<path d="M-58 120Q0 160 58 120" fill="none" stroke="#5b83bb" stroke-width="12" stroke-linecap="round"/>
-<path d="M-92 165Q0 205 92 165L115 250H-115Z" fill="#234c83" stroke="#477fca" stroke-width="12"/>
-<path d="M0 170l48 48-48 48-48-48z" fill="url(#g)" stroke="#fff1b1" stroke-width="10"/>
-<path d="M0 -200l22 48-22 35-22-35z" fill="#25d8ff" stroke="#fff" stroke-width="7"/>
-</g>
+<g fill="#ffe18b"><circle cx="155" cy="500" r="15"/><circle cx="865" cy="490" r="12"/><path d="M320 220l18 38 42 6-30 28 7 42-37-20-37 20 7-42-30-28 42-6z"/></g>
 </svg>

@@ -1,6 +1,6 @@
 extends Control
 
-const QUALITY := ["کم", "متوسط", "زیاد"]
+const QUALITY := ["خیلی کم", "کم", "متوسط", "زیاد"]
 const FPS := [0, 60, 90, 120]
 var confirm_reset := false
 
@@ -19,7 +19,7 @@ func _ready() -> void:
 	var s: Dictionary = Save.data.settings
 	_slider(box, "صدای موسیقی", "music")
 	_slider(box, "صدای جلوه‌ها", "sfx")
-	_option(box, "کیفیت گرافیک", QUALITY[int(s.quality)], func(): s.quality = (int(s.quality) + 1) % 3)
+	_option(box, "کیفیت گرافیک", QUALITY[clampi(int(s.quality), 0, QUALITY.size() - 1)], func(): s.quality = (int(s.quality) + 1) % QUALITY.size())
 	_option(box, "نرخ فریم", "هماهنگ با نمایشگر" if int(s.fps) == 0 else Fa.num(int(s.fps)), func():
 		s.fps = FPS[(FPS.find(int(s.fps)) + 1) % FPS.size()]
 		Game.apply_fps())

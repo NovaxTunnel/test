@@ -27,7 +27,7 @@ func _ready() -> void:
 	sim.obstacles = ArenaDefs.obstacles(cfg.arena)
 	view = BattleView.new()
 	add_child(view)
-	view.setup(sim, cfg.arena, int(Save.data.settings.quality))
+	view.setup(sim, cfg.arena, clampi(int(Save.data.settings.quality), 0, 3))
 	if cfg.mode in ["host", "client"]:
 		view.team_colors = cfg.get("team_colors", [0, 1, 2, 3, 4, 5, 6, 7])
 	if cfg.mode in ["host", "client"]:

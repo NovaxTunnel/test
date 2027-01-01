@@ -36,6 +36,7 @@ mkdir -p build
 rm -f build/PetArena-AndroidTV.apk build/PetArena-AndroidTV.apk.idsig
 rm -rf android/build
 "$GODOT" --headless --path . --import
+"$GODOT" --headless --path . --install-android-build-template
 OUT="build/PetArena-AndroidTV.apk"
 "$GODOT" --headless --path . --export-release "Android TV" "$OUT" 2>&1 | tee build/export-tv.log
 test -s "$OUT"

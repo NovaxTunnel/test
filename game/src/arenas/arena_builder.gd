@@ -72,7 +72,7 @@ func _environment() -> void:
 	env.fog_light_color = def.fog
 	env.fog_density = def.density
 	env.fog_sky_affect = 0.15
-	env.glow_enabled = quality > 0
+	env.glow_enabled = quality > 1
 	env.glow_intensity = 0.45
 	env.glow_bloom = 0.0
 	env.glow_hdr_threshold = 1.15
@@ -83,7 +83,7 @@ func _environment() -> void:
 	sun.light_color = def.sun
 	sun.light_energy = def.energy * 0.76
 	sun.rotation_degrees = def.angle
-	sun.shadow_enabled = quality > 0
+	sun.shadow_enabled = quality > 1
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.directional_shadow_max_distance = 45.0
 	sun.shadow_blur = 1.6
@@ -122,7 +122,7 @@ func _floor() -> void:
 	if def.liquid != null:
 		var plane := PlaneMesh.new()
 		plane.size = Vector2(160, 160)
-		plane.subdivide_width = 60 if quality > 0 else 20
+		plane.subdivide_width = 60 if quality > 1 else 20
 		plane.subdivide_depth = plane.subdivide_width
 		var lm := ShaderMaterial.new()
 		lm.shader = LIQUID

@@ -65,6 +65,15 @@ jobs:
           mkdir -p "$DEST"
           unzip -qj templates.tpz templates/android_debug.apk templates/android_release.apk templates/version.txt -d "$DEST"
 
+      - name: Render launcher icon from the actual 3D game character
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+          xvfb-run -a "$GODOT" --path game res://tools/screenshots.tscn -- game/assets icon
+          test -s game/assets/icon.png
+          file game/assets/icon.png
+
       - name: Run project and multiplayer tests
         run: bash game/ci/run_tests.sh
 

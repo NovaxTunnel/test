@@ -12,7 +12,8 @@ const PORT := 24517
 const DISCOVERY_PORT := 24518
 const VERSION := 4
 const MAX_PLAYERS := 8
-const ALPHABET := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+const ROOM_CODE_MIN := 100
+const ROOM_CODE_MAX := 999
 const FAIR_LEVEL := 10
 const FAIR_STAGE := 2
 
@@ -55,14 +56,16 @@ func _status(text: String) -> void:
 	last_status = text
 	status_changed.emit(text)
 
-static func make_room_code() -> String:
-	var alphabet := "ABCDEFGHJKLMNPQRSTUVWXYZ"
-	var value := randi()
-	var out := ""
-	for i in 3:
-		out += alphabet[value % alphabet.length()]
-		value = int(value / alphabet.length())
-	return out
+static func make_room_code(avoid: Dictionary = {}) -> String:
+	# Three-digit codes are salted with the local network address and a random
+	# value. Discovery lets a host avoid codes already advertised on this LAN.
+	var ip := local_ip()
+	var seed_value := hash(ip + ":" + str(randi()) + ":" + str(Time.get_ticks_usec()))
+	for attempt in 1000:
+		var candidate := str(ROOM_CODE_MIN + posmod(seed_value + attempt * 137, ROOM_CODE_MAX - ROOM_CODE_MIN + 1))
+		if not avoid.has(candidate):
+			return candidate
+	return str(randi_range(ROOM_CODE_MIN, ROOM_CODE_MAX))
 
 static func decode_code(text: String) -> Dictionary:
 	return {}
@@ -106,7 +109,8 @@ func host(prof: Dictionary, max_players := MAX_PLAYERS, port := PORT) -> bool:
 	role = "host"
 	local_slot = 0
 	token = randi() % 256
-	code = make_room_code()
+	start_discovery()
+	code = make_room_code(rooms)
 	var roster: Array = []
 	roster.resize(host_player_count)
 	roster.fill(null)
@@ -120,9 +124,9 @@ func host(prof: Dictionary, max_players := MAX_PLAYERS, port := PORT) -> bool:
 
 func join(text: String, prof: Dictionary, port := PORT) -> bool:
 	leave()
-	var room_code := text.strip_edges().to_upper()
+	var room_code := text.strip_edges()
 	var target: Dictionary = rooms.get(room_code, {})
-	if room_code.length() != 3 or target.is_empty():
+	if room_code.length() != 3 or not room_code.is_valid_int() or target.is_empty():
 		_status("کد سه‌حرفی پیدا نشد؛ هر دو گوشی باید روی یک شبکه باشند.")
 		return false
 	var peer := ENetMultiplayerPeer.new()
@@ -441,7 +445,7 @@ func _process(delta: float) -> void:
 			var data: Variant = JSON.parse_string(packet.get_string_from_utf8())
 			if data is Dictionary and data.get("game") == "petarena" and int(data.get("v", -1)) == VERSION:
 				var room_code := str(data.get("code", "")).strip_edges().to_upper()
-				if room_code.length() == 3 and int(data.get("token", -1)) >= 0:
+				if room_code.length() == 3 and room_code.is_valid_int() and int(data.get("token", -1)) >= 0:
 					changed = changed or not rooms.has(room_code)
 					rooms[room_code] = {"seen": Time.get_ticks_msec(), "ip": _listener.get_packet_ip(), "token": int(data.get("token", -1))}
 		for k in rooms.keys():

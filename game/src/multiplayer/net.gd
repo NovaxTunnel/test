@@ -109,7 +109,8 @@ func host(prof: Dictionary, max_players := MAX_PLAYERS, port := PORT) -> bool:
 	role = "host"
 	local_slot = 0
 	token = randi() % 256
-	start_discovery()
+	if _listener == null:
+		start_discovery()
 	code = make_room_code(rooms)
 	var roster: Array = []
 	roster.resize(host_player_count)

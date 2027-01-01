@@ -68,8 +68,7 @@ jobs:
       - name: Render launcher icon from the actual 3D game character
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y xvfb
+          command -v xvfb-run
           xvfb-run -a "$GODOT" --path game res://tools/screenshots.tscn -- game/assets icon
           test -s game/assets/icon.png
           file game/assets/icon.png

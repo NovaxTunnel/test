@@ -36,7 +36,7 @@ func defaults() -> Dictionary:
 		"version": 1, "coins": 500, "xp": 0, "selected": owned[0], "owned": owned, "levels": {}, "stages": {},
 		"cosmetics": {}, "achievements": [], "history": [], "daily": {}, "tutorial_seen": false,
 		"stats": {"matches": 0, "wins": 0, "losses": 0, "damage": 0, "ultimates": 0, "evolutions": 0, "boss_wins": 0, "best_wave": 0, "tournaments": 0, "mp_matches": 0},
-		"settings": {"music": 0.6, "sfx": 0.8, "quality": 0, "fps": 0, "shake": true, "numbers": true, "stick_fixed": true},
+		"settings": {"music": 0.6, "sfx": 0.8, "quality": 1, "fps": 0, "shake": true, "numbers": true, "stick_fixed": true},
 	}
 
 func load_game() -> void:
@@ -50,6 +50,9 @@ func load_game() -> void:
 			break
 	# JSON turns every number into a float.
 	data.owned = data.owned.map(func(x): return int(x))
+	# Migrate the former default low preset (0) to the new low preset (1).
+	if int(data.settings.get("quality", 1)) == 0:
+		data.settings.quality = 1
 	data.selected = int(data.selected)
 	data.coins = int(data.coins)
 	data.xp = int(data.xp)

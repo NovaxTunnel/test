@@ -114,7 +114,7 @@ func gallery() -> void:
 
 func icon() -> void:
 	var vp := SubViewport.new()
-	vp.size = Vector2i(512, 512)
+	vp.size = Vector2i(1024, 1024)
 	vp.own_world_3d = true
 	vp.transparent_bg = true
 	vp.msaa_3d = Viewport.MSAA_4X
@@ -122,7 +122,7 @@ func icon() -> void:
 	add_child(vp)
 	var holder := PetPreview.studio(vp, false)
 	var cam: Camera3D = vp.find_children("*", "Camera3D", true, false)[0]
-	cam.position = Vector3(0, 1.7, 3.9)
+	cam.position = Vector3(0, 1.65, 3.35)
 	cam.look_at(Vector3(0, 0.95, 0))
 	var m := PetModel.create(PetDB.get_pet(2), 1)
 	holder.add_child(m)
@@ -131,11 +131,11 @@ func icon() -> void:
 	await frames(8)
 	await RenderingServer.frame_post_draw
 	var img := vp.get_texture().get_image()
-	var bg := Image.create(512, 512, false, img.get_format())
-	for y in 512:
-		for x in 512:
-			var d := Vector2(x - 256, y - 230).length() / 340.0
+	var bg := Image.create(1024, 1024, false, img.get_format())
+	for y in 1024:
+		for x in 1024:
+			var d := Vector2(x - 512, y - 460).length() / 680.0
 			bg.set_pixel(x, y, Color(0.98, 0.5, 0.45).lerp(Color(0.2, 0.1, 0.45), clampf(d, 0.0, 1.0)))
-	bg.blend_rect(img, Rect2i(0, 0, 512, 512), Vector2i.ZERO)
+	bg.blend_rect(img, Rect2i(0, 0, 1024, 1024), Vector2i.ZERO)
 	bg.save_png("res://assets/icon.png")
 	print("icon saved")

@@ -17,7 +17,10 @@ func _init() -> void:
 	viewport = SubViewport.new()
 	viewport.own_world_3d = true
 	viewport.transparent_bg = true
-	viewport.msaa_3d = Viewport.MSAA_2X
+	viewport.msaa_3d = Viewport.MSAA_DISABLED if Game.is_tv_build() else Viewport.MSAA_2X
+	if Game.is_tv_build():
+		viewport.size = Vector2i(128, 128)
+	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(viewport)
 	holder = studio(viewport)
 
@@ -55,16 +58,24 @@ static func studio(vp: SubViewport, pedestal := true) -> Node3D:
 		vp.add_child(mi)
 	return h
 
+func set_active(active: bool) -> void:
+	visible = active
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS if active else SubViewport.UPDATE_DISABLED
+
 func show_pet(def: PetDef, stage := 1, cosmetic := {}) -> void:
+	set_active(true)
 	if model:
 		model.queue_free()
 	model = PetModel.create(def, stage, cosmetic)
 	holder.add_child(model)
 	holder.rotation.y = 0.45
-	model.cast()
+	if not Game.is_tv_build():
+		model.cast()
+	else:
+		model.animate(0.0, 0.0)
 
 func _process(delta: float) -> void:
-	if model == null:
+	if Game.is_tv_build() or model == null:
 		return
 	holder.rotation.y += delta * spin
 	_demo_t -= delta

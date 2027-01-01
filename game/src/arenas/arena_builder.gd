@@ -21,7 +21,7 @@ var _prop_cache := {}
 static func create(id: String, quality_level := 1) -> ArenaBuilder:
 	var a := ArenaBuilder.new()
 	a.def = ArenaDefs.get_def(id)
-	a.quality = quality_level
+	a.quality = 0 if Game.is_tv_build() else clampi(quality_level, 0, 3)
 	a._build()
 	return a
 
@@ -68,7 +68,7 @@ func _environment() -> void:
 	env.ambient_light_energy = 0.38
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 0.95
-	env.fog_enabled = true
+	env.fog_enabled = not Game.is_tv_build()
 	env.fog_light_color = def.fog
 	env.fog_density = def.density
 	env.fog_sky_affect = 0.15
@@ -113,8 +113,9 @@ func _floor() -> void:
 	add_child(mi)
 	# Boundary stones.
 	var k := MeshKit.new()
-	for i in 52:
-		var a := TAU * i / 52
+	var boundary_count := 24 if Game.is_tv_build() else 52
+	for i in boundary_count:
+		var a := TAU * i / boundary_count
 		var p := Vector3(cos(a), 0, sin(a)) * (r + 0.55)
 		var s := rng.randf_range(0.22, 0.42)
 		k.ellipsoid(p, Vector3(s, s * 0.75, s), def.a.lerp(Color(0.55, 0.52, 0.6), 0.55), Basis(Vector3.UP, a), 5, 7)
@@ -122,7 +123,7 @@ func _floor() -> void:
 	if def.liquid != null:
 		var plane := PlaneMesh.new()
 		plane.size = Vector2(160, 160)
-		plane.subdivide_width = 60 if quality > 1 else 20
+		plane.subdivide_width = 6 if Game.is_tv_build() else (60 if quality > 1 else 20)
 		plane.subdivide_depth = plane.subdivide_width
 		var lm := ShaderMaterial.new()
 		lm.shader = LIQUID
@@ -291,7 +292,7 @@ func _obstacles() -> void:
 
 func _scenery() -> void:
 	var r := ArenaDefs.RADIUS
-	var count: int = [14, 26, 38, 46][clampi(quality, 0, 3)] if def.id == "forest" else [10, 18, 30, 38][clampi(quality, 0, 3)]
+	var count: int = (4 if def.id == "forest" else 3) if Game.is_tv_build() else ([14, 26, 38, 46][clampi(quality, 0, 3)] if def.id == "forest" else [10, 18, 30, 38][clampi(quality, 0, 3)])
 	for i in count:
 		var kind: String = def.props[i % def.props.size()]
 		var a: float = TAU * i / count + rng.randf_range(-0.05, 0.05)
@@ -318,7 +319,7 @@ func _scenery() -> void:
 		_prop(kind, Vector3(cos(a) * dist, y, sin(a) * dist), s)
 
 func _grass() -> void:
-	if def.grass == null:
+	if Game.is_tv_build() or def.grass == null:
 		return
 	var k := MeshKit.new()
 	var c: Color = def.grass
@@ -342,6 +343,8 @@ func _grass() -> void:
 	add_child(mmi)
 
 func _particles() -> void:
+	if Game.is_tv_build():
+		return
 	var cfg: Array = {
 		"fireflies": [Color(1.0, 0.95, 0.4), 0.07, Vector3(0, 0.1, 0), 0.5, 2.0], "snow": [Color(1, 1, 1), 0.06, Vector3(0.2, -1.0, 0), 0.3, 6.0],
 		"embers": [Color(1.0, 0.45, 0.05), 0.07, Vector3(0.1, 0.8, 0), 0.5, 1.0], "leaves": [Color(0.6, 0.8, 0.25), 0.11, Vector3(0.6, -0.5, 0.2), 0.4, 5.0],
@@ -377,6 +380,8 @@ func _particles() -> void:
 	add_child(p)
 
 func _process(delta: float) -> void:
+	if Game.is_tv_build():
+		return
 	time += delta
 	for f in floating:
 		f[0].position.y = f[1] + sin(time * 0.7 + f[2]) * 0.45

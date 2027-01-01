@@ -51,7 +51,8 @@ func _ready() -> void:
 		var title := UI.label("", 23, UI.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 		box.add_child(title)
 		var preview := PetPreview.new()
-		preview.custom_minimum_size = Vector2(180, 180)
+		preview.custom_minimum_size = Vector2(128, 128) if Game.is_tv_build() else Vector2(180, 180)
+		preview.set_active(false)
 		box.add_child(preview)
 		var pet := UI.label("", 22, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 		box.add_child(pet)
@@ -115,13 +116,13 @@ func _refresh() -> void:
 		card.team.disabled = prof == null or (Net.role != "host" and slot != Net.local_slot)
 		if prof == null:
 			card.title.text = "جایگاه %s" % Fa.num(slot + 1)
-			card.preview.visible = false
+			card.preview.set_active(false)
 			card.pet.text = "در انتظار بازیکن"
 			card.state.text = "خالی"
 			card.team.text = "تیم"
 		else:
 			card.title.text = ("میزبان" if slot == 0 else "بازیکن %s" % Fa.num(slot + 1)) + (" · شما" if slot == Net.my_index() else "")
-			card.preview.visible = true
+			card.preview.set_active(true)
 			var pet_id := int(prof.pet)
 			card.pet.text = PetDB.get_pet(pet_id).display_name
 			if int(card.last_pet) != pet_id:

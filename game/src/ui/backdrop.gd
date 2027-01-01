@@ -8,12 +8,16 @@ var motes: Array = []
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if Game.is_tv_build():
+		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	for i in 34:
 		motes.append([rng.randf(), rng.randf(), rng.randf_range(3, 11), rng.randf_range(0.01, 0.05), Elements.color(Elements.ORDER[i % 12])])
 
 func _process(delta: float) -> void:
+	if Game.is_tv_build():
+		return
 	t += delta
 	queue_redraw()
 

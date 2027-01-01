@@ -35,13 +35,22 @@ var tournament := {}
 var last_config := {}
 var _fade: ColorRect
 
+func is_tv_build() -> bool:
+	return OS.has_feature("android_tv")
+
+func performance_quality() -> int:
+	return 0 if is_tv_build() else clampi(int(Save.data.settings.quality), 0, 3)
+
 func _ready() -> void:
 	var hz := DisplayServer.screen_get_refresh_rate()
-	Engine.max_fps = int(hz) if hz > 30.0 else 60
+	Engine.max_fps = 30 if is_tv_build() else (int(hz) if hz > 30.0 else 60)
 	Net.match_starting.connect(_on_net_match)
 	Net.peer_left.connect(_on_peer_left)
 
 func apply_fps() -> void:
+	if is_tv_build():
+		Engine.max_fps = 30
+		return
 	var cap: int = int(Save.data.settings.fps)
 	var hz := DisplayServer.screen_get_refresh_rate()
 	Engine.max_fps = cap if cap > 0 else (int(hz) if hz > 30.0 else 60)

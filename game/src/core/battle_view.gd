@@ -33,8 +33,10 @@ var _meshes := {}
 
 func setup(s: BattleSim, arena_id: String, quality: int) -> void:
 	sim = s
-	self.quality = quality
-	arena = ArenaBuilder.create(arena_id, quality)
+	self.quality = 0 if Game.is_tv_build() else quality
+	if Game.is_tv_build():
+		intro = 0.0
+	arena = ArenaBuilder.create(arena_id, self.quality)
 	add_child(arena)
 	camera = Camera3D.new()
 	camera.fov = 40.0
@@ -195,7 +197,7 @@ func _sync_fighters(delta: float) -> void:
 		elif f.invuln > 0.0 and fmod(time, 0.14) < 0.07:
 			tint = Color(1.5, 1.5, 1.7)
 		var spd := f.vel.length() / maxf(1.0, f.speed)
-		node.animate(0.0 if f.has("freeze") else delta, clampf(spd, 0.0, 1.0), tint)
+		node.animate(0.0 if Game.is_tv_build() or f.has("freeze") else delta, clampf(spd, 0.0, 1.0), tint)
 		var ring: MeshInstance3D = m.ring
 		ring.position = Vector3(node.position.x, 0.05, node.position.z)
 		ring.visible = f.alive
@@ -203,7 +205,7 @@ func _sync_fighters(delta: float) -> void:
 		shield.visible = f.alive and (f.shield > 0.0 or f.has("mirror") or f.has("armor"))
 		if shield.visible:
 			shield.position = node.position + Vector3(0, 0.75, 0)
-			shield.scale = Vector3.ONE * (node.scale.x * (1.0 + sin(time * 7.0) * 0.04))
+			shield.scale = Vector3.ONE * node.scale.x * (1.0 if Game.is_tv_build() else (1.0 + sin(time * 7.0) * 0.04))
 	for id in models.keys():
 		if not seen.has(id):
 			var m: Dictionary = models[id]
@@ -352,6 +354,8 @@ func _zone_node(kind: String, el: String, hostile: bool) -> Node3D:
 # --- one-shot effects ------------------------------------------------------------
 
 func _burst_particles(at: Vector3, color: Color, amount: int, speed: float) -> void:
+	if Game.is_tv_build():
+		return
 	var p: CPUParticles3D = pool.take("burst", func():
 		var n := CPUParticles3D.new()
 		n.one_shot = true
@@ -379,12 +383,16 @@ func _burst_particles(at: Vector3, color: Color, amount: int, speed: float) -> v
 	timed.append({"n": p, "t": 0.0, "dur": 0.7, "kind": "particles"})
 
 func _ring_fx(at: Vector3, color: Color, size: float, dur := 0.4) -> void:
+	if Game.is_tv_build():
+		return
 	var n := pool.take("ring" + color.to_html(), func(): return _mi(_torus(0.86, 1.0), mat(Color(color.r, color.g, color.b, 0.8), true)))
 	n.position = at
 	n.scale = Vector3.ONE * 0.1
 	timed.append({"n": n, "t": 0.0, "dur": dur, "kind": "ring", "size": size})
 
 func _text(at: Vector3, text: String, color: Color, size := 64) -> void:
+	if Game.is_tv_build():
+		return
 	var l: Label3D = pool.take("label", func():
 		var n := Label3D.new()
 		n.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -405,6 +413,8 @@ func _text(at: Vector3, text: String, color: Color, size := 64) -> void:
 	timed.append({"n": l, "t": 0.0, "dur": 0.85, "kind": "text"})
 
 func _bolt_line(a: Vector3, b: Vector3, color: Color) -> void:
+	if Game.is_tv_build():
+		return
 	var prev := a
 	for i in range(1, 7):
 		var p := a.lerp(b, i / 6.0)
@@ -428,11 +438,12 @@ func handle_event(ev: Dictionary) -> void:
 			var f := sim.get_fighter(ev.id)
 			if m.is_empty() or f == null:
 				return
-			if ev.slot == 0:
-				m.node.attack()
-			else:
-				m.node.cast(0.55 if ev.slot == 4 else 0.35)
-				_ring_fx(m.node.position + Vector3(0, 0.1, 0), Elements.color(f.pet.element), 1.3)
+			if not Game.is_tv_build():
+				if ev.slot == 0:
+					m.node.attack()
+				else:
+					m.node.cast(0.55 if ev.slot == 4 else 0.35)
+					_ring_fx(m.node.position + Vector3(0, 0.1, 0), Elements.color(f.pet.element), 1.3)
 			if ev.slot != 0 or ev.id == local_id:
 				Audio.ability(f.pet, ev.k, -12.0 if ev.slot == 0 else -7.0)
 		"dodge":
@@ -445,15 +456,16 @@ func handle_event(ev: Dictionary) -> void:
 		"ultimate":
 			var f := sim.get_fighter(ev.id)
 			if f:
-				cine = 0.9
-				cine_focus = world(f.pos)
+				if not Game.is_tv_build():
+					cine = 0.9
+					cine_focus = world(f.pos)
 				_text(world(f.pos, 2.9), ev.name, Elements.color2(f.pet.element), 48)
 				_ring_fx(world(f.pos, 0.2), Elements.color2(f.pet.element), 4.0, 0.7)
 				Audio.voice(f.pet, 0.0)
 		"hit":
 			var m: Dictionary = models.get(ev.id, {})
 			var at := world(ev.pos, 1.0)
-			if not m.is_empty() and ev.dmg > 4:
+			if not Game.is_tv_build() and not m.is_empty() and ev.dmg > 4:
 				m.node.hit()
 			_burst_particles(at, Elements.color(ev.el), 12, 3.0)
 			if Save.data.settings.numbers:
@@ -526,8 +538,9 @@ func handle_event(ev: Dictionary) -> void:
 			_burst_particles(world(ev.pos, 0.7), Color(1.0, 0.95, 0.6), 22, 5.0)
 			shake = 0.35
 			if f and not f.is_summon:
-				cine = 1.2
-				cine_focus = world(ev.pos)
+				if not Game.is_tv_build():
+					cine = 1.2
+					cine_focus = world(ev.pos)
 				Audio.voice(f.pet, -2.0)
 		"count":
 			Audio.ui("count")
@@ -590,7 +603,7 @@ func _update_camera(delta: float) -> void:
 	var offset := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)) * dist
 	shake = maxf(0.0, shake - delta * 1.4)
 	var jitter := Vector3.ZERO
-	if Save.data.settings.shake and shake > 0.0:
+	if not Game.is_tv_build() and Save.data.settings.shake and shake > 0.0:
 		jitter = Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * shake * 0.5
 	camera.position = look + offset + jitter
 	camera.look_at(look + Vector3(0, 0.6, 0) + jitter * 0.5, Vector3.UP)

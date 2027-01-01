@@ -94,9 +94,33 @@ func _input(event: InputEvent) -> void:
 		elif event is InputEventMouseMotion:
 			_drag(99, event.position)
 	if event is InputEventKey and event.pressed and not event.echo:
-		var i := KEYS.find(event.physical_keycode)
-		if i >= 0:
-			presses |= 1 << i
+		if Game.is_tv_build():
+			_handle_tv_key(event)
+		else:
+			var i := KEYS.find(event.physical_keycode)
+			if i >= 0:
+				presses |= 1 << i
+
+func _handle_tv_key(event: InputEventKey) -> void:
+	var code := int(event.keycode)
+	var physical := int(event.physical_keycode)
+	# Android TV remotes: D-pad moves; OK/Enter attacks; Menu triggers Ultimate.
+	if code in [KEY_ENTER, KEY_KP_ENTER] or physical in [KEY_ENTER, KEY_KP_ENTER]:
+		presses |= 1 << 0
+		return
+	if code == KEY_MENU or physical == KEY_MENU:
+		presses |= 1 << 4
+		return
+	# Standard Android TV colored-key codes (PROG_RED/GREEN/YELLOW/BLUE).
+	match code:
+		183: presses |= 1 << 5 # Red: dodge
+		184: presses |= 1 << 1 # Green: special
+		185: presses |= 1 << 2 # Yellow: defense
+		186: presses |= 1 << 3 # Blue: dash
+		KEY_ESCAPE, KEY_BACK:
+			screen.on_back()
+		_:
+			pass
 
 func _down(finger: int, p: Vector2) -> void:
 	for b in buttons:

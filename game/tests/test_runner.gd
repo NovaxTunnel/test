@@ -292,8 +292,8 @@ func test_room_codes() -> void:
 	var seen := {}
 	for i in 100:
 		var short_code: String = Net.make_room_code()
-		check(short_code.length() == 3, "room code has three letters")
-		check(short_code.is_valid_identifier(), "room code uses letters only")
+		check(short_code.length() == 3, "room code has three digits")
+		check(short_code.is_valid_int(), "room code uses digits only")
 		seen[short_code] = true
 	check(seen.size() > 80, "room codes have enough variation")
 

@@ -291,7 +291,7 @@ func _obstacles() -> void:
 
 func _scenery() -> void:
 	var r := ArenaDefs.RADIUS
-	var count: int = (26 if quality == 0 else 46) if def.id == "forest" else [18, 30, 38][clampi(quality, 0, 2)]
+	var count: int = [14, 26, 38, 46][clampi(quality, 0, 3)] if def.id == "forest" else [10, 18, 30, 38][clampi(quality, 0, 3)]
 	for i in count:
 		var kind: String = def.props[i % def.props.size()]
 		var a: float = TAU * i / count + rng.randf_range(-0.05, 0.05)
@@ -329,7 +329,7 @@ func _grass() -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = k.build()
-	mm.instance_count = ([120, 320, 560][quality]) if def.id == "forest" else [80, 180, 320][clampi(quality, 0, 2)]
+	mm.instance_count = ([60, 120, 320, 560][clampi(quality, 0, 3)]) if def.id == "forest" else [40, 80, 180, 320][clampi(quality, 0, 3)]
 	for i in mm.instance_count:
 		var a := rng.randf() * TAU
 		var d := sqrt(rng.randf()) * (ArenaDefs.RADIUS + 1.6)
@@ -360,7 +360,7 @@ func _particles() -> void:
 	mesh.material = m
 	var p := CPUParticles3D.new()
 	p.mesh = mesh
-	p.amount = (40 if quality == 0 else 90) if def.id == "forest" else [20, 40, 60][clampi(quality, 0, 2)]
+	p.amount = ([10, 40, 70, 90][clampi(quality, 0, 3)]) if def.id == "forest" else [10, 20, 40, 60][clampi(quality, 0, 3)]
 	p.lifetime = 8.0
 	p.preprocess = 8.0
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX

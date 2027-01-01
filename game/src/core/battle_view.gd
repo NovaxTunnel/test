@@ -4,6 +4,7 @@ extends Node3D
 ## Purely presentational; it never changes the simulation.
 
 var sim: BattleSim
+var quality := 1
 var team_colors: Array = [0, 2, 3, 4, 5, 6, 7, 1]
 const TEAM_PALETTE := [Color(0.25, 0.8, 1.0, 0.9), Color(1.0, 0.3, 0.3, 0.9), Color(0.72, 0.38, 1.0, 0.9), Color(1.0, 0.82, 0.2, 0.9), Color(0.3, 1.0, 0.45, 0.9), Color(1.0, 0.55, 0.2, 0.9), Color(1.0, 0.4, 0.75, 0.9), Color(0.25, 1.0, 0.85, 0.9)]
 var local_id := -1
@@ -32,6 +33,7 @@ var _meshes := {}
 
 func setup(s: BattleSim, arena_id: String, quality: int) -> void:
 	sim = s
+	self.quality = quality
 	arena = ArenaBuilder.create(arena_id, quality)
 	add_child(arena)
 	camera = Camera3D.new()
@@ -355,7 +357,7 @@ func _burst_particles(at: Vector3, color: Color, amount: int, speed: float) -> v
 		n.one_shot = true
 		n.explosiveness = 0.95
 		n.lifetime = 0.55
-		n.amount = 22
+		n.amount = 8 if quality == 0 else 22
 		n.mesh = _sphere(0.11)
 		n.spread = 180.0
 		n.gravity = Vector3(0, -5.0, 0)
@@ -436,7 +438,8 @@ func handle_event(ev: Dictionary) -> void:
 		"dodge":
 			var m: Dictionary = models.get(ev.id, {})
 			if not m.is_empty():
-				m.node.roll()
+				if quality > 0:
+					m.node.roll()
 				_burst_particles(m.node.position + Vector3(0, 0.2, 0), Color(0.95, 0.95, 1.0), 10, 2.0)
 				Audio.ability(sim.get_fighter(ev.id).pet, "dodge", -10.0)
 		"ultimate":
@@ -476,20 +479,20 @@ func handle_event(ev: Dictionary) -> void:
 		"burst":
 			var at := world(ev.pos, 0.3)
 			_ring_fx(at, Elements.color(ev.el), ev.r)
-			for i in (5 if ev.k == "nova" else 2):
+			for i in ((2 if quality == 0 else 5) if ev.k == "nova" else (1 if quality == 0 else 2)):
 				var off = Vector3.ZERO if i == 0 else Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)) * ev.r * 0.6
 				_burst_particles(at + off, Elements.color(ev.el) if i % 2 == 0 else Elements.color2(ev.el), 20, 4.0 + ev.r)
 			shake = maxf(shake, 0.12 + ev.r * 0.035)
 		"cone":
 			var at := world(ev.pos, 0.6)
 			var d := world(ev.dir)
-			for i in 4:
+			for i in (2 if quality == 0 else 4):
 				_burst_particles(at + d * (ev.r * (i + 1) / 4.5) + d.cross(Vector3.UP) * randf_range(-0.5, 0.5) * i * 0.4, Elements.color(ev.el) if i % 2 == 0 else Elements.color2(ev.el), 10, 1.8)
 		"beam":
 			var from := world(ev.from, 0.8)
 			var dir := world(ev.dir)
 			var to = from + dir * ev.len
-			for i in 3:
+			for i in (1 if quality == 0 else 3):
 				var w: float = ev.w * (1.0 - i * 0.3)
 				var c: Color = [Elements.color(ev.el), Elements.color2(ev.el), Color.WHITE][i]
 				var n := pool.take("beam" + c.to_html(), func():
@@ -506,16 +509,18 @@ func handle_event(ev: Dictionary) -> void:
 				n.look_at_from_position((from + to) * 0.5, to, Vector3.UP)
 				n.scale = Vector3(w * 0.8, w * 0.8, ev.len)
 				timed.append({"n": n, "t": 0.0, "dur": 0.4, "kind": "beam", "size": w * 0.8, "len": ev.len})
-			for i in 6:
+			for i in (2 if quality == 0 else 6):
 				_burst_particles(from + dir * (ev.len * i / 6.0), Elements.color(ev.el), 10, 2.5)
 			shake = 0.4
 		"chain":
-			_bolt_line(world(ev.from, 0.9), world(ev.to, 0.9), Elements.color2(ev.el))
 			_bolt_line(world(ev.from, 0.9), world(ev.to, 0.9), Elements.color(ev.el))
+			if quality > 0:
+				_bolt_line(world(ev.from, 0.9), world(ev.to, 0.9), Elements.color2(ev.el))
 		"blink":
 			for p in [ev.from, ev.to]:
-				_burst_particles(world(p, 0.7), Elements.color2(ev.el), 16, 2.5)
-				_ring_fx(world(p, 0.1), Elements.color(ev.el), 1.2, 0.3)
+				_burst_particles(world(p, 0.7), Elements.color2(ev.el), 8 if quality == 0 else 16, 2.5)
+				if quality > 0:
+					_ring_fx(world(p, 0.1), Elements.color(ev.el), 1.2, 0.3)
 		"ko":
 			var f := sim.get_fighter(ev.id)
 			_burst_particles(world(ev.pos, 0.7), Color(1.0, 0.95, 0.6), 22, 5.0)
